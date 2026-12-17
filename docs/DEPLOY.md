@@ -1,43 +1,48 @@
-# Deploying the web app (Cloudflare Pages)
+# Deploying the web app (Cloudflare)
 
 The app exports to static files (`bun run build:web` -> `dist/`), so any static host works.
-Cloudflare Pages is used here: free tier, unlimited bandwidth, commercial use allowed.
+Cloudflare (Workers static assets) is used here: free tier, unlimited bandwidth, commercial use allowed.
 API: `medios-api` on Render.
 
-## 1. Cloudflare Pages project
+## 1. Cloudflare project (Workers with static assets)
+
+`wrangler.jsonc` in the repo root serves `dist/` and falls back to `index.html` for deep links.
+Its `name` (`medios-app`) must match the project name in Cloudflare.
 
 1. Push this repo to GitHub.
-2. Cloudflare dashboard -> Workers & Pages -> Create -> Pages -> Connect to Git -> pick the repo.
-3. Build settings:
+2. Cloudflare dashboard -> Workers & Pages -> Create -> Import a repository -> pick the repo.
+3. Settings:
 
-   | Setting                | Value                |
-   | ---------------------- | -------------------- |
-   | Framework preset       | None                 |
-   | Build command          | `bun run build:web`  |
-   | Build output directory | `dist`               |
-   | Root directory         | (leave empty)        |
-   | Production branch      | `main`               |
+   | Field                              | Value                                  |
+   | ---------------------------------- | -------------------------------------- |
+   | Project name                       | `medios-app`                           |
+   | Production branch                  | `main`                                 |
+   | Build command                      | `bun install --frozen-lockfile && bun run build:web` |
+   | Deploy command                     | `npx wrangler deploy`                  |
+   | Non-production branch deploy cmd   | `npx wrangler versions upload`         |
+   | Path (root directory)              | `/`                                    |
+   | API token                          | leave the default (Cloudflare creates one for builds) |
+   | API token name                     | keep the suggested name                |
 
-4. Environment variables (Production, and Preview if you use it):
+4. Build variables (variable name -> value):
 
-   | Name                           | Value                                                    |
-   | ------------------------------ | -------------------------------------------------------- |
-   | `EXPO_PUBLIC_BACKEND_URL`      | `https://medios-api-6z9n.onrender.com` (no trailing `/`) |
-   | `EXPO_PUBLIC_GOOGLE_CLIENT_ID` | the web OAuth client ID used by the API                  |
-   | `BUN_VERSION`                  | `1.4.4` (matches `packageManager`; only if the default build image's Bun fails the install) |
+   | Name                           | Value                                                                  |
+   | ------------------------------ | ---------------------------------------------------------------------- |
+   | `EXPO_PUBLIC_BACKEND_URL`      | `https://medios-api-6z9n.onrender.com` (no trailing `/`)               |
+   | `EXPO_PUBLIC_GOOGLE_CLIENT_ID` | the web OAuth client ID used by the API                                |
+   | `BUN_VERSION`                  | `1.4.4` (only if the default Bun fails the install)                    |
 
    `EXPO_PUBLIC_*` values are baked in at build time. Changing one needs a new deploy.
 
-5. Save and deploy. Note the URL, e.g. `https://medios-app.pages.dev`.
-
-Deep links such as `/patient/123` work with no extra config: Pages serves `index.html` for unknown paths
-when there is no `404.html`, and the export is a single-page app.
+5. Leave "Protect with Cloudflare Access" off for the production URL. Users must reach the login page.
+   Turning it on for preview URLs is optional; previews cannot sign in with Google anyway (see below).
+6. Save and deploy. Note the URL, e.g. `https://medios-app.<your-subdomain>.workers.dev`.
 
 ## 2. Allow the site in Google sign-in
 
 Google Cloud Console -> APIs & Services -> Credentials -> the Web OAuth client:
 
-- Authorized JavaScript origins: add `https://medios-app.pages.dev` (and your custom domain later).
+- Authorized JavaScript origins: add `https://medios-app.<your-subdomain>.workers.dev` (and your custom domain later).
   Keep `http://localhost:8081` for local work.
 - No redirect URIs are needed (the app uses the Google ID-token button, not a redirect flow).
 - Changes can take a few minutes to apply.
@@ -47,12 +52,12 @@ Google Cloud Console -> APIs & Services -> Credentials -> the Web OAuth client:
 Render dashboard -> `medios-api` -> Environment:
 
 - Set `CORS_ORIGINS` to the comma-separated origins, no trailing slashes:
-  `https://medios-app.pages.dev` (add `,http://localhost:8081` if you want local dev against prod).
+  `https://medios-app.<your-subdomain>.workers.dev` (add `,http://localhost:8081` if you want local dev against prod).
 - Save. Render redeploys the service.
 
 ## 4. Verify
 
-1. Open the Pages URL. The login screen shows the Google button.
+1. Open the deployed URL. The login screen shows the Google button.
 2. Sign in. The browser should call `POST /api/auth/google` on the Render URL and return 200.
 3. Open a deep link (e.g. `/patients`), refresh the page, and confirm it loads.
 4. Browser console shows no CORS errors.

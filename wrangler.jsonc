@@ -5,6 +5,6 @@
   "assets": {
     "directory": "./dist",
     // Serve index.html for unknown paths so deep links like /patient/123 work.
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+  },
 }

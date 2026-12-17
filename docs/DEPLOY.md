@@ -18,8 +18,8 @@ Its `name` (`medios-app`) must match the project name in Cloudflare.
    | Project name                       | `medios-app`                           |
    | Production branch                  | `main`                                 |
    | Build command                      | `bun install --frozen-lockfile && bun run build:web` |
-   | Deploy command                     | `npx wrangler deploy`                  |
-   | Non-production branch deploy cmd   | `npx wrangler versions upload`         |
+   | Deploy command                     | `bunx wrangler deploy`                  |
+   | Non-production branch deploy cmd   | `bunx wrangler versions upload`         |
    | Path (root directory)              | `/`                                    |
    | API token                          | leave the default (Cloudflare creates one for builds) |
    | API token name                     | keep the suggested name                |

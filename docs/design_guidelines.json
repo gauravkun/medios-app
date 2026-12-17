@@ -1,0 +1,185 @@
+{
+  "app_name": "MediOS",
+  "personality": "1 iOS-Native Clean (fused with Linear's precision and Apple Health's clarity)",
+  "personality_one_liner": "A premium, distraction-free clinical operating system that minimizes cognitive load through progressive disclosure and precise data-entry workflows.",
+  "color": {
+    "surface": "#FFFFFF",
+    "onSurface": "#0F172A",
+    "surfaceSecondary": "#F8FAFC",
+    "onSurfaceSecondary": "#1E293B",
+    "surfaceTertiary": "#F1F5F9",
+    "onSurfaceTertiary": "#334155",
+    "surfaceInverse": "#0A192F",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#0A192F",
+    "brandPrimary": "#0A192F",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#EFF6FF",
+    "onBrandSecondary": "#0A192F",
+    "brandTertiary": "#E2E8F0",
+    "onBrandTertiary": "#0F172A",
+    "success": "#059669",
+    "onSuccess": "#FFFFFF",
+    "warning": "#D97706",
+    "onWarning": "#FFFFFF",
+    "error": "#DC2626",
+    "onError": "#FFFFFF",
+    "info": "#0284C7",
+    "onInfo": "#FFFFFF",
+    "border": "#E2E8F0",
+    "borderStrong": "#CBD5E1",
+    "divider": "#F1F5F9",
+    "muted": "#64748B",
+    "onBrand": "#FFFFFF"
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Inter",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Maintain generous breathing room to avoid clinical clutter. Group related medical data tightly, but separate distinct sections with `xl` or `2xl` spacing.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 16,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Feather",
+  "glassmorphism": {
+    "enabled": "true",
+    "do's": [
+      "Use glassmorphism for sticky action buttons at the bottom of forms",
+      "Apply to bottom tab bar and bottom-sheet headers to maintain context over medical records"
+    ],
+    "dont's": [
+      "Never use on form inputs, data cards, or dense clinical lists where readability is critical"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Onboarding",
+      "purpose": "A welcoming workspace setup that feels like an exclusive professional tool, collecting name, specialization, and doc style.",
+      "states": {
+        "loading": "Spinner centered.",
+        "empty": "N/A",
+        "error": "Standard alert toast."
+      },
+      "layout": "Full-bleed white surface. Clean, large typography welcoming the doctor. Progressively disclosed inputs (name -> specialty). Sticky CTA at the bottom inside a KeyboardAvoidingView."
+    },
+    {
+      "name": "Home Dashboard",
+      "purpose": "Command center for the doctor, providing immediate access to today's patients, pending drafts, and primary actions.",
+      "states": {
+        "loading": "Skeleton loaders for patient cards and stats.",
+        "empty": "Illustration of a clean desk with 'No patients scheduled today'.",
+        "error": "Error banner with 'Tap to retry'."
+      },
+      "layout": "Header with 'Good morning, Dr. [Name]' and date. A 2-column grid for Quick Action cards (New Encounter, HOPI, etc.) with tinted icon containers. Below, a scrollable list of today's patients and pending documents. Tab bar at the bottom."
+    },
+    {
+      "name": "Patients & Profile",
+      "purpose": "Patient list and detailed patient charts spanning history, medications, and encounters.",
+      "states": {
+        "loading": "List skeleton.",
+        "empty": "No patients found (Search empty state).",
+        "error": "Failed to load patient records."
+      },
+      "layout": "List view with robust search. Detail view uses Apple Health-style horizontal segmented controls for tabs (Overview, Encounters, Meds). Cards for each clinical section with soft borders."
+    },
+    {
+      "name": "New Encounter Flow (Core)",
+      "purpose": "The primary clinical documentation hub to log complaints and vitals rapidly with minimal typing.",
+      "states": {
+        "loading": "Loading encounter structure.",
+        "empty": "Start by adding a chief complaint.",
+        "error": "Failed to sync to database."
+      },
+      "layout": "Encounter header with patient metadata. Prominent 'Add Chief Complaint' button. Structured summary cards for added complaints with edit/delete actions. Sticky 'Complete Encounter' CTA anchored at the bottom. Tapping to edit opens a Bottom Sheet."
+    },
+    {
+      "name": "Complaint Picker & Assessment Bottom Sheet",
+      "purpose": "Selectable, categorized checklists for chief complaints and their deep-dive assessments (e.g., SOCRATES).",
+      "states": {
+        "loading": "Loading categories.",
+        "empty": "No matching complaints.",
+        "error": "N/A"
+      },
+      "layout": "Search bar at top. Horizontal scroll for recent chips. Vertical list of categories. Selecting a complaint triggers a Bottom Sheet for structured assessment (SOCRATES): site, onset, 0-10 slider for severity, multi-select chips for character/radiation. Sticky Save button in the sheet footer."
+    },
+    {
+      "name": "Medication Upload",
+      "purpose": "AI-assisted medication logging via document/prescription photo capture.",
+      "states": {
+        "loading": "Processing image... AI extracting medications.",
+        "empty": "Camera viewfinder ready.",
+        "error": "Couldn't read text, manual entry required."
+      },
+      "layout": "Camera/Upload view. Followed by a split-screen or stacked view: image preview at top, AI-extracted list of medications below with Confirm/Edit buttons. Linear, step-by-step workflow."
+    },
+    {
+      "name": "Document Editor",
+      "purpose": "Reviewing and editing the AI-generated clinical note before final sign-off.",
+      "states": {
+        "loading": "Generating draft...",
+        "empty": "No document content.",
+        "error": "Generation failed."
+      },
+      "layout": "Clean, rich-text interface. Top banner clearly stating 'AI-generated draft — clinician review required' (using warning colors). Unobtrusive autosave indicator ('Saved ✓') in the header. Full-width text area. Floating or sticky 'Export/Sign' action."
+    }
+  ],
+  "images": {
+    "doctor_avatar_fallback": {
+      "url": "https://images.unsplash.com/photo-1642975967602-653d378f3b5b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAxODF8MHwxfHNlYXJjaHwyfHxkb2N0b3IlMjBpbiUyMG1vZGVybiUyMGNsaW5pYyUyMGxvb2tpbmclMjBhdCUyMHRhYmxldHxlbnwwfHx8fDE3ODg3NTA1Njh8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Doctor portrait"
+    },
+    "medication_placeholder": {
+      "url": "https://images.unsplash.com/photo-1635442962671-584193cdf451?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwyfHxjbGVhbiUyMG1lZGljYWwlMjBwcmVzY3JpcHRpb24lMjBwYXBlciUyMGRvY3VtZW50fGVufDB8fHx8MTc4ODc1MDU2N3ww&ixlib=rb-4.1.0&q=85",
+      "alt": "Clean medical prescription paper stack"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the color palette to maintain a premium, trustworthy medical feel. The primary color is a Deep Navy as explicitly requested, with no other blues outside the provided tokens.",
+    "Implement the 'New Encounter Flow' using Bottom Sheets (@gorhom/bottom-sheet) for all deep-dive medical assessments (like the SOCRATES pain form). Never navigate to a full new screen just to answer a few structured questions about a symptom.",
+    "Rely heavily on multi-select chips and segmented controls instead of tiny checkboxes or dropdowns. Ensure touch targets are min 44x44 for fast-paced clinical environments.",
+    "The Document Editor MUST include an autosave indicator ('Saving...' / 'Saved ✓') positioned cleanly in the header or toolbar, and a distinct 'AI-generated draft' warning banner.",
+    "For the central 'New Encounter' tab in the bottom navigation bar, visually emphasize it (e.g., using the brandPrimary color as the icon/button background) while keeping the other 4 tabs standard outlined/filled.",
+    "Apply progressive disclosure in all forms. Present only the most critical fields initially, revealing deeper questions (like exacerbating/relieving factors) conditionally based on previous selections.",
+    "Ensure the layout mimics the structured, high-contrast, linear precision of apps like Linear and Apple Health, using `surfaceSecondary` and `surfaceTertiary` to distinguish cards and chips softly from the white `surface` canvas."
+  ],
+  "haptics": {
+    "primary_button_press": "impactLight",
+    "chip_toggle": "selection",
+    "bottom_sheet_open": "impactMedium",
+    "save_success": "notificationSuccess",
+    "tab_change": "selection"
+  }
+}

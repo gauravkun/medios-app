@@ -1,0 +1,6 @@
+dist
+.expo
+node_modules
+bun.lock
+docs
+*.md

@@ -51,7 +51,7 @@ Google Cloud Console -> APIs & Services -> Credentials -> the Web OAuth client:
 
 Render dashboard -> `medios-api` -> Environment:
 
-- Set `CORS_ORIGINS` to the comma-separated origins, no trailing slashes:
+- Set `CORS_ORIGINS` (with an S; `CORS_ORIGIN` is ignored) to the comma-separated origins, no trailing slashes:
   `https://medios-app.<your-subdomain>.workers.dev` (add `,http://localhost:8081` if you want local dev against prod).
 - Save. Render redeploys the service.
 
@@ -68,7 +68,7 @@ Render dashboard -> `medios-api` -> Environment:
 | ---------------------------------------------------- | ---------------------------------------------------------------------------- |
 | Build fails: `Missing EXPO_PUBLIC_BACKEND_URL`       | Variable not set for that environment (Production vs Preview)               |
 | Google button missing, "not configured" toast        | `EXPO_PUBLIC_GOOGLE_CLIENT_ID` unset at build time                           |
-| Google popup: `origin_mismatch` / button blank       | Site origin not in Authorized JavaScript origins (step 2)                    |
+| Google popup: `origin_mismatch`, or `invalid_client` / "no registered origin" | Site origin not saved under Authorized JavaScript origins on the same OAuth client the API uses (step 2); can take minutes to apply |
 | Sign-in fails with a CORS error in the console       | Origin missing from `CORS_ORIGINS` on Render (step 3)                        |
 | Sign-in returns 401 "Invalid Google sign-in"         | API `GOOGLE_CLIENT_ID` differs from the one in the app                       |
 | First request after a while is very slow             | Render free tier sleeps when idle and takes ~30-60 s to wake                 |

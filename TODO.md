@@ -39,7 +39,7 @@ Tick the box and note the commit when done.
       Preferred: HttpOnly, Secure, SameSite cookie, which needs an API change in `medios-api` (set cookie on `/auth/google`, read it in `get_current_user`,
       CSRF consideration, CORS `allow_credentials`). At minimum: ship a strict CSP (next item) and keep the token out of URLs
       (`fileUrl`/`pdfUrl` in `src/lib/api.ts` currently put it in a `?token=` query string; consider the API's signed-URL scheme instead).
-- [ ] **Security headers.** Add `public/_headers` (Cloudflare) with a Content-Security-Policy (allow `accounts.google.com/gsi/`, the API origin,
+- [x] **Security headers** (`public/_headers`; confirm Google sign-in on the live site after deploy, the API origin is hardcoded there). Add `public/_headers` (Cloudflare) with a Content-Security-Policy (allow `accounts.google.com/gsi/`, the API origin,
       `'self'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `frame-ancestors 'none'` (Google's button
       iframe is framed by Google, not by us, so this is safe). Verify Google sign-in still works after.
 - [ ] **Error monitoring** (e.g. Sentry for Expo/web) with source maps; scrub PHI from events. There is an `error-boundary` component to hook into.

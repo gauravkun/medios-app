@@ -22,11 +22,6 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
-
 # macOS
 .DS_Store
 *.pem
@@ -41,4 +36,7 @@ app-example
 
 # env files
 .env
-.env.example
+# local AI / editor tooling
+.agents/
+.claude/
+.tabnine/

@@ -1,0 +1,2695 @@
+{
+ "id": "stroke_type",
+ "title": "Acute stroke syndrome: ischaemic, intracerebral haemorrhage, subarachnoid haemorrhage or venous thrombosis",
+ "source": "Harrison 21e Ch 426 to 429 (stroke algorithm, intracranial haemorrhage, SAH) ",
+ "input": "history and examination text (presentation only)",
+ "classes": {
+  "ischaemic_stroke": {
+   "next_tests": [
+    "Non-contrast CT head at once (exclude haemorrhage)",
+    "CT angiography head and neck for large-vessel occlusion",
+    "Glucose",
+    "ECG and rhythm monitoring for atrial fibrillation",
+    "MRI diffusion if diagnosis uncertain",
+    "Echocardiogram, lipids, HbA1c for cause"
+   ],
+   "label_pattern_used_for_testing": "isch(?:a)?emic stroke|cerebral infarct|brain infarct|(?:middle|anterior|posterior) cerebral artery (?:occlusion|infarct|stroke|territory)|lacunar|basilar artery (?:occlusion|thrombosis)|embolic stroke|cardioembolic|large vessel occlusion|cerebellar infarct|thalamic infarct|pontine infarct|medullary infarct|wallenberg"
+  },
+  "intracerebral_haemorrhage": {
+   "next_tests": [
+    "Non-contrast CT head at once",
+    "CT angiography (spot sign, vascular malformation)",
+    "Platelets, PT/INR, aPTT; reverse anticoagulation",
+    "Blood pressure monitoring",
+    "MRI with susceptibility imaging later for amyloid angiopathy or cavernoma",
+    "Toxicology screen in the young"
+   ],
+   "label_pattern_used_for_testing": "intracerebral h(?:a)?emorrhage|intraparenchymal h(?:a)?em|(?:spontaneous |hypertensive )?(?:cerebral|cerebellar|pontine|thalamic|putaminal|basal ganglia|lobar|brain ?stem|intracranial) h(?:a)?emorrhage|h(?:a)?emorrhagic stroke|intracerebral h(?:a)?ematoma|amyloid angiopathy"
+  },
+  "subarachnoid_haemorrhage": {
+   "next_tests": [
+    "Non-contrast CT head (most sensitive in first 6 to 12 h)",
+    "Lumbar puncture for xanthochromia if CT negative",
+    "CT angiography, then catheter angiography",
+    "ECG, troponin, sodium",
+    "Transcranial Doppler for vasospasm from day 3"
+   ],
+   "label_pattern_used_for_testing": "subarachnoid h(?:a)?emorrhage|ruptured (?:\\w+ ){0,3}(?:cerebral|intracranial|communicating|carotid|basilar|vertebral|cerebellar)\\w* (?:\\w+ ){0,2}aneurysm"
+  },
+  "venous_sinus_thrombosis": {
+   "next_tests": [
+    "MR venography or CT venography",
+    "MRI brain (venous infarct, haemorrhage)",
+    "Thrombophilia screen, pregnancy test",
+    "Fundoscopy for papilloedema",
+    "D-dimer is only supportive"
+   ],
+   "label_pattern_used_for_testing": "(?:cerebral|dural|sagittal|transverse|sigmoid|cavernous) (?:venous )?sinus thrombosis|cerebral ven(?:ous|ous sinus) thrombosis|cortical vein thrombosis|sinovenous thrombosis|\\bcvst\\b"
+  }
+ },
+ "rules": [
+  {
+   "id": "sudden_focal_deficit",
+   "pattern": "sudden(?:ly)?(?: onset)?(?: of)? (?:\\w+ ){0,4}(?:weakness|hemipar|hemipleg|aphasi|dysarthri|speech|numbness|facial droop|visual loss|hemianop)",
+   "harrison_weights": {
+    "ischaemic_stroke": 2,
+    "intracerebral_haemorrhage": 1
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": 0.73,
+    "intracerebral_haemorrhage": 0.26,
+    "subarachnoid_haemorrhage": -0.75,
+    "venous_sinus_thrombosis": -0.24
+   },
+   "performance": [
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 42,
+     "FP": 16,
+     "FN": 433,
+     "TN": 642,
+     "sensitivity": 8.8,
+     "specificity": 97.6,
+     "PPV": 72.4,
+     "NPV": 59.7,
+     "LR_pos": 3.57
+    },
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 5,
+     "FN": 205,
+     "TN": 272,
+     "sensitivity": 6.4,
+     "specificity": 98.2,
+     "PPV": 73.7,
+     "NPV": 57.0,
+     "LR_pos": 3.33
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 11,
+     "FP": 47,
+     "FN": 248,
+     "TN": 827,
+     "sensitivity": 4.2,
+     "specificity": 94.6,
+     "PPV": 19.0,
+     "NPV": 76.9,
+     "LR_pos": 0.81
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 16,
+     "FN": 104,
+     "TN": 373,
+     "sensitivity": 2.8,
+     "specificity": 95.9,
+     "PPV": 15.8,
+     "NPV": 78.2,
+     "LR_pos": 0.77
+    }
+   ]
+  },
+  {
+   "id": "focal_deficit",
+   "pattern": "hemipar|hemipleg|aphasi|facial (?:droop|palsy|weakness)|dysarthri|slurred speech|hemianop|neglect|gaze (?:deviation|preference)",
+   "harrison_weights": {
+    "ischaemic_stroke": 2,
+    "intracerebral_haemorrhage": 1
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": 0.73,
+    "intracerebral_haemorrhage": -0.02,
+    "subarachnoid_haemorrhage": -0.48,
+    "venous_sinus_thrombosis": -0.22
+   },
+   "performance": [
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 229,
+     "FP": 126,
+     "FN": 246,
+     "TN": 532,
+     "sensitivity": 48.2,
+     "specificity": 80.9,
+     "PPV": 64.5,
+     "NPV": 68.4,
+     "LR_pos": 2.51
+    },
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 100,
+     "FP": 53,
+     "FN": 119,
+     "TN": 224,
+     "sensitivity": 45.7,
+     "specificity": 80.9,
+     "PPV": 65.4,
+     "NPV": 65.3,
+     "LR_pos": 2.37
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 63,
+     "FP": 292,
+     "FN": 196,
+     "TN": 582,
+     "sensitivity": 24.3,
+     "specificity": 66.6,
+     "PPV": 17.7,
+     "NPV": 74.8,
+     "LR_pos": 0.73
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 27,
+     "FP": 126,
+     "FN": 80,
+     "TN": 263,
+     "sensitivity": 25.2,
+     "specificity": 67.6,
+     "PPV": 17.6,
+     "NPV": 76.7,
+     "LR_pos": 0.79
+    }
+   ]
+  },
+  {
+   "id": "embolic_source",
+   "pattern": "atrial fibrillation|prosthetic valve|endocarditis|patent foramen|carotid stenosis|transient isch|amaurosis|recent myocardial|dissection|atheroscler|smok|diabet|hyperlipid|dyslipid",
+   "harrison_weights": {
+    "ischaemic_stroke": 2
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": 0.44,
+    "intracerebral_haemorrhage": -0.33,
+    "subarachnoid_haemorrhage": -0.04,
+    "venous_sinus_thrombosis": -0.07
+   },
+   "performance": [
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 153,
+     "FP": 100,
+     "FN": 322,
+     "TN": 558,
+     "sensitivity": 32.2,
+     "specificity": 84.8,
+     "PPV": 60.5,
+     "NPV": 63.4,
+     "LR_pos": 2.11
+    },
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 75,
+     "FP": 36,
+     "FN": 144,
+     "TN": 241,
+     "sensitivity": 34.2,
+     "specificity": 87.0,
+     "PPV": 67.6,
+     "NPV": 62.6,
+     "LR_pos": 2.61
+    }
+   ]
+  },
+  {
+   "id": "on_waking",
+   "pattern": "(?:on|upon) (?:waking|awakening)|woke (?:up )?with|last (?:seen|known) (?:well|normal)|nihss",
+   "harrison_weights": {
+    "ischaemic_stroke": 2
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": 1.38,
+    "intracerebral_haemorrhage": -0.2,
+    "subarachnoid_haemorrhage": -0.78,
+    "venous_sinus_thrombosis": -0.4
+   },
+   "performance": [
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 104,
+     "FP": 16,
+     "FN": 371,
+     "TN": 642,
+     "sensitivity": 21.9,
+     "specificity": 97.6,
+     "PPV": 86.7,
+     "NPV": 63.4,
+     "LR_pos": 8.77
+    },
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 44,
+     "FP": 6,
+     "FN": 175,
+     "TN": 271,
+     "sensitivity": 20.1,
+     "specificity": 97.8,
+     "PPV": 88.0,
+     "NPV": 60.8,
+     "LR_pos": 8.65
+    }
+   ]
+  },
+  {
+   "id": "no_headache_alert",
+   "pattern": "\\balert\\b|fully conscious|conscious and oriented",
+   "harrison_weights": {
+    "ischaemic_stroke": 1
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": 0.05,
+    "intracerebral_haemorrhage": -0.32,
+    "subarachnoid_haemorrhage": 0.04,
+    "venous_sinus_thrombosis": 0.23
+   },
+   "performance": [
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 45,
+     "FP": 53,
+     "FN": 430,
+     "TN": 605,
+     "sensitivity": 9.5,
+     "specificity": 91.9,
+     "PPV": 45.9,
+     "NPV": 58.5,
+     "LR_pos": 1.18
+    },
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 21,
+     "FN": 205,
+     "TN": 256,
+     "sensitivity": 6.4,
+     "specificity": 92.4,
+     "PPV": 40.0,
+     "NPV": 55.5,
+     "LR_pos": 0.85
+    }
+   ]
+  },
+  {
+   "id": "crossed_or_vertebrobasilar",
+   "pattern": "vertigo|diplopia|ataxi|crossed|dysphagi|horner|nystagmus",
+   "harrison_weights": {
+    "ischaemic_stroke": 1
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": 1.08,
+    "intracerebral_haemorrhage": 0.15,
+    "subarachnoid_haemorrhage": -0.61,
+    "venous_sinus_thrombosis": -0.62
+   },
+   "performance": [
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 57,
+     "FP": 32,
+     "FN": 418,
+     "TN": 626,
+     "sensitivity": 12.0,
+     "specificity": 95.1,
+     "PPV": 64.0,
+     "NPV": 60.0,
+     "LR_pos": 2.45
+    },
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 27,
+     "FP": 10,
+     "FN": 192,
+     "TN": 267,
+     "sensitivity": 12.3,
+     "specificity": 96.4,
+     "PPV": 73.0,
+     "NPV": 58.2,
+     "LR_pos": 3.31
+    }
+   ]
+  },
+  {
+   "id": "hypertension",
+   "pattern": "hypertensi|blood pressure (?:was |of )?(?:1[89]\\d|2\\d\\d)/",
+   "harrison_weights": {
+    "intracerebral_haemorrhage": 2
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": 0.01,
+    "intracerebral_haemorrhage": 0.64,
+    "subarachnoid_haemorrhage": 0.06,
+    "venous_sinus_thrombosis": -0.72
+   },
+   "performance": [
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 86,
+     "FP": 206,
+     "FN": 173,
+     "TN": 668,
+     "sensitivity": 33.2,
+     "specificity": 76.4,
+     "PPV": 29.5,
+     "NPV": 79.4,
+     "LR_pos": 1.41
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 29,
+     "FP": 90,
+     "FN": 78,
+     "TN": 299,
+     "sensitivity": 27.1,
+     "specificity": 76.9,
+     "PPV": 24.4,
+     "NPV": 79.3,
+     "LR_pos": 1.18
+    }
+   ]
+  },
+  {
+   "id": "headache_vomit_coma",
+   "pattern": "vomit|decreased (?:level of )?consciousness|altered (?:level of )?consciousness|coma|stupor|gcs (?:score )?(?:of |was )?(?:[3-9]|1[0-2])\\b|unresponsive|obtund|letharg",
+   "harrison_weights": {
+    "intracerebral_haemorrhage": 2,
+    "subarachnoid_haemorrhage": 1
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.56,
+    "intracerebral_haemorrhage": 0.28,
+    "subarachnoid_haemorrhage": 0.12,
+    "venous_sinus_thrombosis": 0.16
+   },
+   "performance": [
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 109,
+     "FP": 268,
+     "FN": 150,
+     "TN": 606,
+     "sensitivity": 42.1,
+     "specificity": 69.3,
+     "PPV": 28.9,
+     "NPV": 80.2,
+     "LR_pos": 1.37
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 42,
+     "FP": 110,
+     "FN": 65,
+     "TN": 279,
+     "sensitivity": 39.3,
+     "specificity": 71.7,
+     "PPV": 27.6,
+     "NPV": 81.1,
+     "LR_pos": 1.39
+    },
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 86,
+     "FP": 291,
+     "FN": 129,
+     "TN": 627,
+     "sensitivity": 40.0,
+     "specificity": 68.3,
+     "PPV": 22.8,
+     "NPV": 82.9,
+     "LR_pos": 1.26
+    },
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 32,
+     "FP": 120,
+     "FN": 64,
+     "TN": 280,
+     "sensitivity": 33.3,
+     "specificity": 70.0,
+     "PPV": 21.1,
+     "NPV": 81.4,
+     "LR_pos": 1.11
+    }
+   ]
+  },
+  {
+   "id": "anticoagulant",
+   "pattern": "warfarin|anticoagul|rivaroxaban|apixaban|dabigatran|heparin|antiplatelet|thrombocytop|coagulopath|h(?:a)?emophil|leuk(?:a)?emia|cocaine|amphetamine|cirrhosis|h(?:a)?emodialysis",
+   "harrison_weights": {
+    "intracerebral_haemorrhage": 2
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.18,
+    "intracerebral_haemorrhage": 0.1,
+    "subarachnoid_haemorrhage": -0.63,
+    "venous_sinus_thrombosis": 0.72
+   },
+   "performance": [
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 33,
+     "FP": 106,
+     "FN": 226,
+     "TN": 768,
+     "sensitivity": 12.7,
+     "specificity": 87.9,
+     "PPV": 23.7,
+     "NPV": 77.3,
+     "LR_pos": 1.06
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 7,
+     "FP": 67,
+     "FN": 100,
+     "TN": 322,
+     "sensitivity": 6.5,
+     "specificity": 82.8,
+     "PPV": 9.5,
+     "NPV": 76.3,
+     "LR_pos": 0.4
+    }
+   ]
+  },
+  {
+   "id": "progress_minutes",
+   "pattern": "progress\\w+ (?:over|within) (?:minutes|\\d+ min|an hour|hours)|rapid(?:ly)? deteriorat|worsen\\w+ (?:over|within) (?:minutes|hours)",
+   "harrison_weights": {
+    "intracerebral_haemorrhage": 2
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": 0.43,
+    "intracerebral_haemorrhage": -0.19,
+    "subarachnoid_haemorrhage": -0.22,
+    "venous_sinus_thrombosis": -0.01
+   },
+   "performance": [
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 0,
+     "FP": 1,
+     "FN": 259,
+     "TN": 873,
+     "sensitivity": 0.0,
+     "specificity": 99.9,
+     "PPV": 0.0,
+     "NPV": 77.1,
+     "LR_pos": 1.12
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 1,
+     "FP": 0,
+     "FN": 106,
+     "TN": 389,
+     "sensitivity": 0.9,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 78.6,
+     "LR_pos": 10.83
+    }
+   ]
+  },
+  {
+   "id": "thunderclap",
+   "pattern": "thunderclap|worst headache|sudden(?:[- ]onset)?,? (?:severe |intense |explosive |excruciating )+headache|sudden headache|explosive headache|severe headache of sudden|abrupt(?:-onset)? (?:severe )?headache",
+   "harrison_weights": {
+    "subarachnoid_haemorrhage": 3
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.2,
+    "intracerebral_haemorrhage": -0.37,
+    "subarachnoid_haemorrhage": 0.9,
+    "venous_sinus_thrombosis": -0.33
+   },
+   "performance": [
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 20,
+     "FP": 19,
+     "FN": 195,
+     "TN": 899,
+     "sensitivity": 9.3,
+     "specificity": 97.9,
+     "PPV": 51.3,
+     "NPV": 82.2,
+     "LR_pos": 4.47
+    },
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 11,
+     "FP": 5,
+     "FN": 85,
+     "TN": 395,
+     "sensitivity": 11.5,
+     "specificity": 98.8,
+     "PPV": 68.8,
+     "NPV": 82.3,
+     "LR_pos": 8.64
+    }
+   ]
+  },
+  {
+   "id": "meningism",
+   "pattern": "neck (?:stiffness|rigidity|pain)|nuchal|stiff neck|mening\\w+|kernig|photophobi",
+   "harrison_weights": {
+    "subarachnoid_haemorrhage": 2,
+    "venous_sinus_thrombosis": 0
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.46,
+    "intracerebral_haemorrhage": -0.52,
+    "subarachnoid_haemorrhage": 0.32,
+    "venous_sinus_thrombosis": 0.66
+   },
+   "performance": [
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 21,
+     "FP": 57,
+     "FN": 194,
+     "TN": 861,
+     "sensitivity": 9.8,
+     "specificity": 93.8,
+     "PPV": 26.9,
+     "NPV": 81.6,
+     "LR_pos": 1.59
+    },
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 30,
+     "FN": 82,
+     "TN": 370,
+     "sensitivity": 14.6,
+     "specificity": 92.5,
+     "PPV": 31.8,
+     "NPV": 81.9,
+     "LR_pos": 1.97
+    }
+   ]
+  },
+  {
+   "id": "loc_at_onset",
+   "pattern": "(?:transient |brief )?loss of consciousness|collaps|syncop|found (?:down|unconscious)",
+   "harrison_weights": {
+    "subarachnoid_haemorrhage": 2,
+    "intracerebral_haemorrhage": 1
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.13,
+    "intracerebral_haemorrhage": 0.32,
+    "subarachnoid_haemorrhage": 0.49,
+    "venous_sinus_thrombosis": -0.68
+   },
+   "performance": [
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 23,
+     "FP": 53,
+     "FN": 192,
+     "TN": 865,
+     "sensitivity": 10.7,
+     "specificity": 94.2,
+     "PPV": 30.3,
+     "NPV": 81.8,
+     "LR_pos": 1.87
+    },
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 18,
+     "FN": 82,
+     "TN": 382,
+     "sensitivity": 14.6,
+     "specificity": 95.5,
+     "PPV": 43.8,
+     "NPV": 82.3,
+     "LR_pos": 3.24
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 24,
+     "FP": 52,
+     "FN": 235,
+     "TN": 822,
+     "sensitivity": 9.3,
+     "specificity": 94.1,
+     "PPV": 31.6,
+     "NPV": 77.8,
+     "LR_pos": 1.57
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 24,
+     "FN": 99,
+     "TN": 365,
+     "sensitivity": 7.5,
+     "specificity": 93.8,
+     "PPV": 25.0,
+     "NPV": 78.7,
+     "LR_pos": 1.25
+    }
+   ]
+  },
+  {
+   "id": "sah_extras",
+   "pattern": "sentinel|third nerve|oculomotor (?:nerve )?palsy|ptosis|hunt[- ]hess|fisher grade|during (?:intercourse|coitus|exertion|defecation|straining)|polycystic kidney",
+   "harrison_weights": {
+    "subarachnoid_haemorrhage": 2
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.31,
+    "intracerebral_haemorrhage": -0.85,
+    "subarachnoid_haemorrhage": 0.6,
+    "venous_sinus_thrombosis": 0.56
+   },
+   "performance": [
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 8,
+     "FP": 17,
+     "FN": 207,
+     "TN": 901,
+     "sensitivity": 3.7,
+     "specificity": 98.1,
+     "PPV": 32.0,
+     "NPV": 81.3,
+     "LR_pos": 2.07
+    },
+    {
+     "votes_for": "subarachnoid_haemorrhage",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 10,
+     "FP": 12,
+     "FN": 86,
+     "TN": 388,
+     "sensitivity": 10.4,
+     "specificity": 97.0,
+     "PPV": 45.5,
+     "NPV": 81.9,
+     "LR_pos": 3.47
+    }
+   ]
+  },
+  {
+   "id": "headache_days",
+   "pattern": "headache (?:for|of|over|lasting|since) (?:the (?:past|last) )?(?:\\w+ )?(?:days|weeks|week)|(?:\\d+|two|three|four|five|six|seven|ten)[- ](?:day|week)s? (?:history )?of (?:\\w+ ){0,3}headache|progressive headache|persistent headache|worsening headache",
+   "harrison_weights": {
+    "venous_sinus_thrombosis": 3
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.99,
+    "intracerebral_haemorrhage": -0.3,
+    "subarachnoid_haemorrhage": -0.01,
+    "venous_sinus_thrombosis": 1.31
+   },
+   "performance": [
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 33,
+     "FP": 23,
+     "FN": 151,
+     "TN": 926,
+     "sensitivity": 17.9,
+     "specificity": 97.6,
+     "PPV": 58.9,
+     "NPV": 86.0,
+     "LR_pos": 7.32
+    },
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 10,
+     "FP": 12,
+     "FN": 64,
+     "TN": 410,
+     "sensitivity": 13.5,
+     "specificity": 97.2,
+     "PPV": 45.5,
+     "NPV": 86.5,
+     "LR_pos": 4.74
+    }
+   ]
+  },
+  {
+   "id": "prothrombotic",
+   "pattern": "postpartum|puerper|pregnan|oral contracepti|contraceptive pill|c(?:a)?esarean|thrombophil|factor v leiden|protein [cs] deficiency|antiphospholipid|dehydrat|inflammatory bowel|ulcerative colitis|nephrotic|mastoiditis|otitis|sinusitis|l-asparaginase|deliver(?:y|ed)|covid|vaccin",
+   "harrison_weights": {
+    "venous_sinus_thrombosis": 3
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.04,
+    "intracerebral_haemorrhage": -0.22,
+    "subarachnoid_haemorrhage": -0.79,
+    "venous_sinus_thrombosis": 1.04
+   },
+   "performance": [
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 56,
+     "FP": 82,
+     "FN": 128,
+     "TN": 867,
+     "sensitivity": 30.4,
+     "specificity": 91.4,
+     "PPV": 40.6,
+     "NPV": 87.1,
+     "LR_pos": 3.52
+    },
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 20,
+     "FP": 41,
+     "FN": 54,
+     "TN": 381,
+     "sensitivity": 27.0,
+     "specificity": 90.3,
+     "PPV": 32.8,
+     "NPV": 87.6,
+     "LR_pos": 2.79
+    }
+   ]
+  },
+  {
+   "id": "seizure",
+   "pattern": "seizure|convuls",
+   "harrison_weights": {
+    "venous_sinus_thrombosis": 2,
+    "intracerebral_haemorrhage": 0
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.41,
+    "intracerebral_haemorrhage": 0.18,
+    "subarachnoid_haemorrhage": -0.43,
+    "venous_sinus_thrombosis": 0.66
+   },
+   "performance": [
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 39,
+     "FP": 82,
+     "FN": 145,
+     "TN": 867,
+     "sensitivity": 21.2,
+     "specificity": 91.4,
+     "PPV": 32.2,
+     "NPV": 85.7,
+     "LR_pos": 2.46
+    },
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 16,
+     "FP": 33,
+     "FN": 58,
+     "TN": 389,
+     "sensitivity": 21.6,
+     "specificity": 92.2,
+     "PPV": 32.7,
+     "NPV": 87.0,
+     "LR_pos": 2.78
+    }
+   ]
+  },
+  {
+   "id": "raised_icp",
+   "pattern": "papill(?:o)?edema|blurr\\w+ vision|visual obscuration|sixth nerve|abducens|diplopia",
+   "harrison_weights": {
+    "venous_sinus_thrombosis": 2
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.76,
+    "intracerebral_haemorrhage": 0.02,
+    "subarachnoid_haemorrhage": -0.63,
+    "venous_sinus_thrombosis": 1.37
+   },
+   "performance": [
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 28,
+     "FP": 27,
+     "FN": 156,
+     "TN": 922,
+     "sensitivity": 15.2,
+     "specificity": 97.2,
+     "PPV": 50.9,
+     "NPV": 85.5,
+     "LR_pos": 5.32
+    },
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 19,
+     "FN": 60,
+     "TN": 403,
+     "sensitivity": 18.9,
+     "specificity": 95.5,
+     "PPV": 42.4,
+     "NPV": 87.0,
+     "LR_pos": 4.19
+    }
+   ]
+  },
+  {
+   "id": "young_woman",
+   "pattern": "\\b(?:1[5-9]|2\\d|3\\d)[- ]year[- ]old (?:\\w+ )?(?:woman|female|lady|girl)",
+   "harrison_weights": {
+    "venous_sinus_thrombosis": 1
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": -0.11,
+    "intracerebral_haemorrhage": -0.18,
+    "subarachnoid_haemorrhage": -0.3,
+    "venous_sinus_thrombosis": 0.6
+   },
+   "performance": [
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 46,
+     "FP": 74,
+     "FN": 138,
+     "TN": 875,
+     "sensitivity": 25.0,
+     "specificity": 92.2,
+     "PPV": 38.3,
+     "NPV": 86.4,
+     "LR_pos": 3.21
+    },
+    {
+     "votes_for": "venous_sinus_thrombosis",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 24,
+     "FP": 25,
+     "FN": 50,
+     "TN": 397,
+     "sensitivity": 32.4,
+     "specificity": 94.1,
+     "PPV": 49.0,
+     "NPV": 88.8,
+     "LR_pos": 5.42
+    }
+   ]
+  },
+  {
+   "id": "elderly",
+   "pattern": "\\b(?:[6-9]\\d)[- ]year[- ]old",
+   "harrison_weights": {
+    "ischaemic_stroke": 1,
+    "intracerebral_haemorrhage": 1
+   },
+   "fitted_weights": {
+    "ischaemic_stroke": 0.49,
+    "intracerebral_haemorrhage": 0.42,
+    "subarachnoid_haemorrhage": 0.12,
+    "venous_sinus_thrombosis": -1.04
+   },
+   "performance": [
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 200,
+     "FP": 178,
+     "FN": 275,
+     "TN": 480,
+     "sensitivity": 42.1,
+     "specificity": 72.9,
+     "PPV": 52.9,
+     "NPV": 63.6,
+     "LR_pos": 1.56
+    },
+    {
+     "votes_for": "ischaemic_stroke",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 84,
+     "FP": 72,
+     "FN": 135,
+     "TN": 205,
+     "sensitivity": 38.4,
+     "specificity": 74.0,
+     "PPV": 53.8,
+     "NPV": 60.3,
+     "LR_pos": 1.47
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 99,
+     "FP": 279,
+     "FN": 160,
+     "TN": 595,
+     "sensitivity": 38.2,
+     "specificity": 68.1,
+     "PPV": 26.2,
+     "NPV": 78.8,
+     "LR_pos": 1.2
+    },
+    {
+     "votes_for": "intracerebral_haemorrhage",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 34,
+     "FP": 122,
+     "FN": 73,
+     "TN": 267,
+     "sensitivity": 31.8,
+     "specificity": 68.6,
+     "PPV": 21.8,
+     "NPV": 78.5,
+     "LR_pos": 1.02
+    }
+   ]
+  }
+ ],
+ "decision": "v1: add harrison_weights of every rule whose pattern is present and not negated; highest total wins; ties go to the commoner diagnosis; zero total = no call. v2: logistic model in models_v2.json over rules plus mined markers.",
+ "test_results": {
+  "title": "Acute stroke syndrome: ischaemic, intracerebral haemorrhage, subarachnoid haemorrhage or venous thrombosis",
+  "source": "Harrison 21e Ch 426 to 429 (stroke algorithm, intracranial haemorrhage, SAH) ",
+  "n_train": 1133,
+  "train_counts": {
+   "venous_sinus_thrombosis": 184,
+   "subarachnoid_haemorrhage": 215,
+   "intracerebral_haemorrhage": 259,
+   "ischaemic_stroke": 475
+  },
+  "n_mined_markers": 308,
+  "v1_harrison_rules": {
+   "pmc_heldout": {
+    "n": 496,
+    "no_call": 31,
+    "accuracy": 43.5,
+    "classes": {
+     "ischaemic_stroke": {
+      "n": 219,
+      "TP": 119,
+      "FP": 61,
+      "FN": 100,
+      "TN": 216,
+      "sensitivity": 54.3,
+      "sens_CI95": [
+       47.7,
+       60.8
+      ],
+      "specificity": 78.0,
+      "spec_CI95": [
+       72.7,
+       82.5
+      ],
+      "PPV": 66.1,
+      "PPV_CI95": [
+       58.9,
+       72.6
+      ],
+      "NPV": 68.4,
+      "NPV_CI95": [
+       63.0,
+       73.2
+      ]
+     },
+     "intracerebral_haemorrhage": {
+      "n": 107,
+      "TP": 45,
+      "FP": 118,
+      "FN": 62,
+      "TN": 271,
+      "sensitivity": 42.1,
+      "sens_CI95": [
+       33.1,
+       51.5
+      ],
+      "specificity": 69.7,
+      "spec_CI95": [
+       64.9,
+       74.0
+      ],
+      "PPV": 27.6,
+      "PPV_CI95": [
+       21.3,
+       34.9
+      ],
+      "NPV": 81.4,
+      "NPV_CI95": [
+       76.9,
+       85.2
+      ]
+     },
+     "subarachnoid_haemorrhage": {
+      "n": 96,
+      "TP": 19,
+      "FP": 24,
+      "FN": 77,
+      "TN": 376,
+      "sensitivity": 19.8,
+      "sens_CI95": [
+       13.1,
+       28.9
+      ],
+      "specificity": 94.0,
+      "spec_CI95": [
+       91.2,
+       95.9
+      ],
+      "PPV": 44.2,
+      "PPV_CI95": [
+       30.4,
+       58.9
+      ],
+      "NPV": 83.0,
+      "NPV_CI95": [
+       79.3,
+       86.2
+      ]
+     },
+     "venous_sinus_thrombosis": {
+      "n": 74,
+      "TP": 33,
+      "FP": 46,
+      "FN": 41,
+      "TN": 376,
+      "sensitivity": 44.6,
+      "sens_CI95": [
+       33.8,
+       55.9
+      ],
+      "specificity": 89.1,
+      "spec_CI95": [
+       85.8,
+       91.7
+      ],
+      "PPV": 41.8,
+      "PPV_CI95": [
+       31.5,
+       52.8
+      ],
+      "NPV": 90.2,
+      "NPV_CI95": [
+       86.9,
+       92.7
+      ]
+     }
+    },
+    "macro_sensitivity": 40.2
+   },
+   "medqa": {
+    "n": 19,
+    "no_call": 4,
+    "accuracy": 57.9,
+    "classes": {
+     "ischaemic_stroke": {
+      "n": 7,
+      "TP": 4,
+      "FP": 1,
+      "FN": 3,
+      "TN": 11,
+      "sensitivity": 57.1,
+      "sens_CI95": [
+       25.0,
+       84.2
+      ],
+      "specificity": 91.7,
+      "spec_CI95": [
+       64.6,
+       98.5
+      ],
+      "PPV": 80.0,
+      "PPV_CI95": [
+       37.6,
+       96.4
+      ],
+      "NPV": 78.6,
+      "NPV_CI95": [
+       52.4,
+       92.4
+      ]
+     },
+     "intracerebral_haemorrhage": {
+      "n": 6,
+      "TP": 3,
+      "FP": 2,
+      "FN": 3,
+      "TN": 11,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       18.8,
+       81.2
+      ],
+      "specificity": 84.6,
+      "spec_CI95": [
+       57.8,
+       95.7
+      ],
+      "PPV": 60.0,
+      "PPV_CI95": [
+       23.1,
+       88.2
+      ],
+      "NPV": 78.6,
+      "NPV_CI95": [
+       52.4,
+       92.4
+      ]
+     },
+     "subarachnoid_haemorrhage": {
+      "n": 3,
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 16,
+      "sensitivity": 33.3,
+      "sens_CI95": [
+       6.1,
+       79.2
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       80.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 88.9,
+      "NPV_CI95": [
+       67.2,
+       96.9
+      ]
+     },
+     "venous_sinus_thrombosis": {
+      "n": 3,
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 15,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 93.8,
+      "spec_CI95": [
+       71.7,
+       98.9
+      ],
+      "PPV": 75.0,
+      "PPV_CI95": [
+       30.1,
+       95.4
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       79.6,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 60.1
+   },
+   "pmc_train": {
+    "n": 1133,
+    "no_call": 79,
+    "accuracy": 46.7,
+    "classes": {
+     "ischaemic_stroke": {
+      "n": 475,
+      "TP": 289,
+      "FP": 149,
+      "FN": 186,
+      "TN": 509,
+      "sensitivity": 60.8,
+      "sens_CI95": [
+       56.4,
+       65.1
+      ],
+      "specificity": 77.4,
+      "spec_CI95": [
+       74.0,
+       80.4
+      ],
+      "PPV": 66.0,
+      "PPV_CI95": [
+       61.4,
+       70.3
+      ],
+      "NPV": 73.2,
+      "NPV_CI95": [
+       69.8,
+       76.4
+      ]
+     },
+     "intracerebral_haemorrhage": {
+      "n": 259,
+      "TP": 125,
+      "FP": 253,
+      "FN": 134,
+      "TN": 621,
+      "sensitivity": 48.3,
+      "sens_CI95": [
+       42.2,
+       54.3
+      ],
+      "specificity": 71.1,
+      "spec_CI95": [
+       68.0,
+       74.0
+      ],
+      "PPV": 33.1,
+      "PPV_CI95": [
+       28.5,
+       38.0
+      ],
+      "NPV": 82.3,
+      "NPV_CI95": [
+       79.4,
+       84.8
+      ]
+     },
+     "subarachnoid_haemorrhage": {
+      "n": 215,
+      "TP": 34,
+      "FP": 36,
+      "FN": 181,
+      "TN": 882,
+      "sensitivity": 15.8,
+      "sens_CI95": [
+       11.5,
+       21.3
+      ],
+      "specificity": 96.1,
+      "spec_CI95": [
+       94.6,
+       97.2
+      ],
+      "PPV": 48.6,
+      "PPV_CI95": [
+       37.2,
+       60.0
+      ],
+      "NPV": 83.0,
+      "NPV_CI95": [
+       80.6,
+       85.1
+      ]
+     },
+     "venous_sinus_thrombosis": {
+      "n": 184,
+      "TP": 81,
+      "FP": 87,
+      "FN": 103,
+      "TN": 862,
+      "sensitivity": 44.0,
+      "sens_CI95": [
+       37.0,
+       51.2
+      ],
+      "specificity": 90.8,
+      "spec_CI95": [
+       88.8,
+       92.5
+      ],
+      "PPV": 48.2,
+      "PPV_CI95": [
+       40.8,
+       55.7
+      ],
+      "NPV": 89.3,
+      "NPV_CI95": [
+       87.2,
+       91.1
+      ]
+     }
+    },
+    "macro_sensitivity": 42.2
+   }
+  },
+  "v1b_harrison_rules_reweighted": {
+   "pmc_heldout": {
+    "n": 496,
+    "no_call": 0,
+    "accuracy": 48.6,
+    "classes": {
+     "ischaemic_stroke": {
+      "n": 219,
+      "TP": 107,
+      "FP": 32,
+      "FN": 112,
+      "TN": 245,
+      "sensitivity": 48.9,
+      "sens_CI95": [
+       42.3,
+       55.4
+      ],
+      "specificity": 88.4,
+      "spec_CI95": [
+       84.1,
+       91.7
+      ],
+      "PPV": 77.0,
+      "PPV_CI95": [
+       69.3,
+       83.2
+      ],
+      "NPV": 68.6,
+      "NPV_CI95": [
+       63.6,
+       73.2
+      ]
+     },
+     "intracerebral_haemorrhage": {
+      "n": 107,
+      "TP": 25,
+      "FP": 48,
+      "FN": 82,
+      "TN": 341,
+      "sensitivity": 23.4,
+      "sens_CI95": [
+       16.4,
+       32.2
+      ],
+      "specificity": 87.7,
+      "spec_CI95": [
+       84.0,
+       90.6
+      ],
+      "PPV": 34.2,
+      "PPV_CI95": [
+       24.4,
+       45.7
+      ],
+      "NPV": 80.6,
+      "NPV_CI95": [
+       76.6,
+       84.1
+      ]
+     },
+     "subarachnoid_haemorrhage": {
+      "n": 96,
+      "TP": 54,
+      "FP": 91,
+      "FN": 42,
+      "TN": 309,
+      "sensitivity": 56.2,
+      "sens_CI95": [
+       46.3,
+       65.7
+      ],
+      "specificity": 77.2,
+      "spec_CI95": [
+       72.9,
+       81.1
+      ],
+      "PPV": 37.2,
+      "PPV_CI95": [
+       29.8,
+       45.3
+      ],
+      "NPV": 88.0,
+      "NPV_CI95": [
+       84.2,
+       91.0
+      ]
+     },
+     "venous_sinus_thrombosis": {
+      "n": 74,
+      "TP": 55,
+      "FP": 84,
+      "FN": 19,
+      "TN": 338,
+      "sensitivity": 74.3,
+      "sens_CI95": [
+       63.3,
+       82.9
+      ],
+      "specificity": 80.1,
+      "spec_CI95": [
+       76.0,
+       83.6
+      ],
+      "PPV": 39.6,
+      "PPV_CI95": [
+       31.8,
+       47.9
+      ],
+      "NPV": 94.7,
+      "NPV_CI95": [
+       91.8,
+       96.6
+      ]
+     }
+    },
+    "macro_sensitivity": 50.7
+   },
+   "medqa": {
+    "n": 19,
+    "no_call": 0,
+    "accuracy": 57.9,
+    "classes": {
+     "ischaemic_stroke": {
+      "n": 7,
+      "TP": 2,
+      "FP": 0,
+      "FN": 5,
+      "TN": 12,
+      "sensitivity": 28.6,
+      "sens_CI95": [
+       8.2,
+       64.1
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       75.7,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       34.2,
+       100.0
+      ],
+      "NPV": 70.6,
+      "NPV_CI95": [
+       46.9,
+       86.7
+      ]
+     },
+     "intracerebral_haemorrhage": {
+      "n": 6,
+      "TP": 3,
+      "FP": 2,
+      "FN": 3,
+      "TN": 11,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       18.8,
+       81.2
+      ],
+      "specificity": 84.6,
+      "spec_CI95": [
+       57.8,
+       95.7
+      ],
+      "PPV": 60.0,
+      "PPV_CI95": [
+       23.1,
+       88.2
+      ],
+      "NPV": 78.6,
+      "NPV_CI95": [
+       52.4,
+       92.4
+      ]
+     },
+     "subarachnoid_haemorrhage": {
+      "n": 3,
+      "TP": 3,
+      "FP": 6,
+      "FN": 0,
+      "TN": 10,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 62.5,
+      "spec_CI95": [
+       38.6,
+       81.5
+      ],
+      "PPV": 33.3,
+      "PPV_CI95": [
+       12.1,
+       64.6
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       72.2,
+       100.0
+      ]
+     },
+     "venous_sinus_thrombosis": {
+      "n": 3,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "TN": 16,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       80.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       43.8,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       80.6,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 69.6
+   }
+  },
+  "v2_data_tuned": {
+   "pmc_heldout": {
+    "n": 496,
+    "no_call": 0,
+    "accuracy": 58.7,
+    "classes": {
+     "ischaemic_stroke": {
+      "n": 219,
+      "TP": 146,
+      "FP": 42,
+      "FN": 73,
+      "TN": 235,
+      "sensitivity": 66.7,
+      "sens_CI95": [
+       60.2,
+       72.6
+      ],
+      "specificity": 84.8,
+      "spec_CI95": [
+       80.1,
+       88.6
+      ],
+      "PPV": 77.7,
+      "PPV_CI95": [
+       71.2,
+       83.0
+      ],
+      "NPV": 76.3,
+      "NPV_CI95": [
+       71.2,
+       80.7
+      ]
+     },
+     "intracerebral_haemorrhage": {
+      "n": 107,
+      "TP": 43,
+      "FP": 75,
+      "FN": 64,
+      "TN": 314,
+      "sensitivity": 40.2,
+      "sens_CI95": [
+       31.4,
+       49.7
+      ],
+      "specificity": 80.7,
+      "spec_CI95": [
+       76.5,
+       84.3
+      ],
+      "PPV": 36.4,
+      "PPV_CI95": [
+       28.3,
+       45.4
+      ],
+      "NPV": 83.1,
+      "NPV_CI95": [
+       79.0,
+       86.5
+      ]
+     },
+     "subarachnoid_haemorrhage": {
+      "n": 96,
+      "TP": 52,
+      "FP": 41,
+      "FN": 44,
+      "TN": 359,
+      "sensitivity": 54.2,
+      "sens_CI95": [
+       44.2,
+       63.8
+      ],
+      "specificity": 89.8,
+      "spec_CI95": [
+       86.4,
+       92.4
+      ],
+      "PPV": 55.9,
+      "PPV_CI95": [
+       45.8,
+       65.6
+      ],
+      "NPV": 89.1,
+      "NPV_CI95": [
+       85.7,
+       91.8
+      ]
+     },
+     "venous_sinus_thrombosis": {
+      "n": 74,
+      "TP": 50,
+      "FP": 47,
+      "FN": 24,
+      "TN": 375,
+      "sensitivity": 67.6,
+      "sens_CI95": [
+       56.3,
+       77.1
+      ],
+      "specificity": 88.9,
+      "spec_CI95": [
+       85.5,
+       91.5
+      ],
+      "PPV": 51.5,
+      "PPV_CI95": [
+       41.7,
+       61.2
+      ],
+      "NPV": 94.0,
+      "NPV_CI95": [
+       91.2,
+       95.9
+      ]
+     }
+    },
+    "macro_sensitivity": 57.1
+   },
+   "medqa": {
+    "n": 19,
+    "no_call": 0,
+    "accuracy": 57.9,
+    "classes": {
+     "ischaemic_stroke": {
+      "n": 7,
+      "TP": 1,
+      "FP": 2,
+      "FN": 6,
+      "TN": 10,
+      "sensitivity": 14.3,
+      "sens_CI95": [
+       2.6,
+       51.3
+      ],
+      "specificity": 83.3,
+      "spec_CI95": [
+       55.2,
+       95.3
+      ],
+      "PPV": 33.3,
+      "PPV_CI95": [
+       6.1,
+       79.2
+      ],
+      "NPV": 62.5,
+      "NPV_CI95": [
+       38.6,
+       81.5
+      ]
+     },
+     "intracerebral_haemorrhage": {
+      "n": 6,
+      "TP": 4,
+      "FP": 5,
+      "FN": 2,
+      "TN": 8,
+      "sensitivity": 66.7,
+      "sens_CI95": [
+       30.0,
+       90.3
+      ],
+      "specificity": 61.5,
+      "spec_CI95": [
+       35.5,
+       82.3
+      ],
+      "PPV": 44.4,
+      "PPV_CI95": [
+       18.9,
+       73.3
+      ],
+      "NPV": 80.0,
+      "NPV_CI95": [
+       49.0,
+       94.3
+      ]
+     },
+     "subarachnoid_haemorrhage": {
+      "n": 3,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "TN": 16,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       80.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       43.8,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       80.6,
+       100.0
+      ]
+     },
+     "venous_sinus_thrombosis": {
+      "n": 3,
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 15,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 93.8,
+      "spec_CI95": [
+       71.7,
+       98.9
+      ],
+      "PPV": 75.0,
+      "PPV_CI95": [
+       30.1,
+       95.4
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       79.6,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 70.2
+   }
+  }
+ },
+ "top_mined_markers": {
+  "ischaemic_stroke": [
+   {
+    "marker": "speech",
+    "weight": 0.57,
+    "TP": 76,
+    "FP": 32,
+    "sens": 16.0,
+    "PPV": 70.4,
+    "LR_pos": 3.26
+   },
+   {
+    "marker": "cardiovascular",
+    "weight": 0.55,
+    "TP": 23,
+    "FP": 3,
+    "sens": 4.8,
+    "PPV": 88.5,
+    "LR_pos": 9.3
+   },
+   {
+    "marker": "RULE:crossed_or_vertebrobasilar",
+    "weight": 0.49
+   },
+   {
+    "marker": "gaze",
+    "weight": 0.48,
+    "TP": 41,
+    "FP": 10,
+    "sens": 8.6,
+    "PPV": 80.4,
+    "LR_pos": 5.47
+   },
+   {
+    "marker": "RULE:on_waking",
+    "weight": 0.47
+   },
+   {
+    "marker": "left arm",
+    "weight": 0.46,
+    "TP": 20,
+    "FP": 7,
+    "sens": 4.2,
+    "PPV": 74.1,
+    "LR_pos": 3.78
+   },
+   {
+    "marker": "hemiplegia",
+    "weight": 0.43,
+    "TP": 53,
+    "FP": 17,
+    "sens": 11.2,
+    "PPV": 75.7,
+    "LR_pos": 4.23
+   },
+   {
+    "marker": "medical significant",
+    "weight": 0.42,
+    "TP": 20,
+    "FP": 6,
+    "sens": 4.2,
+    "PPV": 76.9,
+    "LR_pos": 4.37
+   },
+   {
+    "marker": "left upper",
+    "weight": 0.39,
+    "TP": 40,
+    "FP": 17,
+    "sens": 8.4,
+    "PPV": 70.2,
+    "LR_pos": 3.2
+   },
+   {
+    "marker": "year-old caucasian",
+    "weight": 0.38,
+    "TP": 14,
+    "FP": 7,
+    "sens": 2.9,
+    "PPV": 66.7,
+    "LR_pos": 2.68
+   },
+   {
+    "marker": "dyspnea",
+    "weight": 0.38,
+    "TP": 15,
+    "FP": 8,
+    "sens": 3.2,
+    "PPV": 65.2,
+    "LR_pos": 2.52
+   },
+   {
+    "marker": "pulse beats",
+    "weight": 0.36,
+    "TP": 20,
+    "FP": 9,
+    "sens": 4.2,
+    "PPV": 69.0,
+    "LR_pos": 2.99
+   },
+   {
+    "marker": "RULE:sudden_focal_deficit",
+    "weight": 0.36
+   },
+   {
+    "marker": "chest pain",
+    "weight": 0.36,
+    "TP": 24,
+    "FP": 10,
+    "sens": 5.1,
+    "PPV": 70.6,
+    "LR_pos": 3.23
+   },
+   {
+    "marker": "RULE:focal_deficit",
+    "weight": 0.35
+   },
+   {
+    "marker": "symptom onset",
+    "weight": 0.35,
+    "TP": 23,
+    "FP": 2,
+    "sens": 4.8,
+    "PPV": 92.0,
+    "LR_pos": 13.01
+   },
+   {
+    "marker": "nihss",
+    "weight": 0.35,
+    "TP": 90,
+    "FP": 9,
+    "sens": 18.9,
+    "PPV": 90.9,
+    "LR_pos": 13.19
+   },
+   {
+    "marker": "strength",
+    "weight": 0.34,
+    "TP": 51,
+    "FP": 23,
+    "sens": 10.7,
+    "PPV": 68.9,
+    "LR_pos": 3.03
+   },
+   {
+    "marker": "risk factors",
+    "weight": 0.34,
+    "TP": 27,
+    "FP": 12,
+    "sens": 5.7,
+    "PPV": 69.2,
+    "LR_pos": 3.05
+   },
+   {
+    "marker": "RULE:elderly",
+    "weight": 0.33
+   },
+   {
+    "marker": "national",
+    "weight": 0.31,
+    "TP": 79,
+    "FP": 8,
+    "sens": 16.6,
+    "PPV": 90.8,
+    "LR_pos": 12.95
+   },
+   {
+    "marker": "aspirin",
+    "weight": 0.31,
+    "TP": 39,
+    "FP": 21,
+    "sens": 8.2,
+    "PPV": 65.0,
+    "LR_pos": 2.54
+   },
+   {
+    "marker": "workup",
+    "weight": 0.31,
+    "TP": 15,
+    "FP": 8,
+    "sens": 3.2,
+    "PPV": 65.2,
+    "LR_pos": 2.52
+   },
+   {
+    "marker": "RULE:embolic_source",
+    "weight": 0.3
+   },
+   {
+    "marker": "babinski",
+    "weight": 0.3,
+    "TP": 19,
+    "FP": 10,
+    "sens": 4.0,
+    "PPV": 65.5,
+    "LR_pos": 2.57
+   }
+  ],
+  "intracerebral_haemorrhage": [
+   {
+    "marker": "kidney",
+    "weight": 0.58,
+    "TP": 10,
+    "FP": 8,
+    "sens": 3.9,
+    "PPV": 55.6,
+    "LR_pos": 4.16
+   },
+   {
+    "marker": "lateral",
+    "weight": 0.56,
+    "TP": 15,
+    "FP": 16,
+    "sens": 5.8,
+    "PPV": 48.4,
+    "LR_pos": 3.16
+   },
+   {
+    "marker": "cognitive",
+    "weight": 0.55,
+    "TP": 14,
+    "FP": 13,
+    "sens": 5.4,
+    "PPV": 51.9,
+    "LR_pos": 3.61
+   },
+   {
+    "marker": "fourth",
+    "weight": 0.52,
+    "TP": 7,
+    "FP": 5,
+    "sens": 2.7,
+    "PPV": 58.3,
+    "LR_pos": 4.59
+   },
+   {
+    "marker": "every",
+    "weight": 0.5,
+    "TP": 10,
+    "FP": 8,
+    "sens": 3.9,
+    "PPV": 55.6,
+    "LR_pos": 4.16
+   },
+   {
+    "marker": "left hand",
+    "weight": 0.46,
+    "TP": 7,
+    "FP": 8,
+    "sens": 2.7,
+    "PPV": 46.7,
+    "LR_pos": 2.97
+   },
+   {
+    "marker": "coronary heart",
+    "weight": 0.45,
+    "TP": 7,
+    "FP": 8,
+    "sens": 2.7,
+    "PPV": 46.7,
+    "LR_pos": 2.97
+   },
+   {
+    "marker": "took",
+    "weight": 0.44,
+    "TP": 11,
+    "FP": 10,
+    "sens": 4.2,
+    "PPV": 52.4,
+    "LR_pos": 3.69
+   },
+   {
+    "marker": "blood tests",
+    "weight": 0.43,
+    "TP": 12,
+    "FP": 16,
+    "sens": 4.6,
+    "PPV": 42.9,
+    "LR_pos": 2.55
+   },
+   {
+    "marker": "RULE:hypertension",
+    "weight": 0.41
+   },
+   {
+    "marker": "bladder",
+    "weight": 0.4,
+    "TP": 7,
+    "FP": 7,
+    "sens": 2.7,
+    "PPV": 50.0,
+    "LR_pos": 3.37
+   },
+   {
+    "marker": "light reflex",
+    "weight": 0.4,
+    "TP": 9,
+    "FP": 7,
+    "sens": 3.5,
+    "PPV": 56.2,
+    "LR_pos": 4.26
+   },
+   {
+    "marker": "awake",
+    "weight": 0.4,
+    "TP": 8,
+    "FP": 6,
+    "sens": 3.1,
+    "PPV": 57.1,
+    "LR_pos": 4.4
+   },
+   {
+    "marker": "medtronic",
+    "weight": 0.39,
+    "TP": 7,
+    "FP": 9,
+    "sens": 2.7,
+    "PPV": 43.8,
+    "LR_pos": 2.66
+   },
+   {
+    "marker": "RULE:elderly",
+    "weight": 0.38
+   },
+   {
+    "marker": "pupils",
+    "weight": 0.38,
+    "TP": 32,
+    "FP": 41,
+    "sens": 12.4,
+    "PPV": 43.8,
+    "LR_pos": 2.64
+   },
+   {
+    "marker": "aptt",
+    "weight": 0.37,
+    "TP": 12,
+    "FP": 14,
+    "sens": 4.6,
+    "PPV": 46.2,
+    "LR_pos": 2.9
+   },
+   {
+    "marker": "estimated",
+    "weight": 0.36,
+    "TP": 7,
+    "FP": 4,
+    "sens": 2.7,
+    "PPV": 63.6,
+    "LR_pos": 5.61
+   },
+   {
+    "marker": "left hemiparesis",
+    "weight": 0.35
+   },
+   {
+    "marker": "commands",
+    "weight": 0.34,
+    "TP": 11,
+    "FP": 13,
+    "sens": 4.2,
+    "PPV": 45.8,
+    "LR_pos": 2.87
+   },
+   {
+    "marker": "four hours",
+    "weight": 0.34,
+    "TP": 7,
+    "FP": 4,
+    "sens": 2.7,
+    "PPV": 63.6,
+    "LR_pos": 5.61
+   },
+   {
+    "marker": "left upper",
+    "weight": 0.33
+   },
+   {
+    "marker": "requiring",
+    "weight": 0.33,
+    "TP": 11,
+    "FP": 11,
+    "sens": 4.2,
+    "PPV": 50.0,
+    "LR_pos": 3.37
+   },
+   {
+    "marker": "replacement",
+    "weight": 0.33,
+    "TP": 7,
+    "FP": 5,
+    "sens": 2.7,
+    "PPV": 58.3,
+    "LR_pos": 4.59
+   },
+   {
+    "marker": "nupon",
+    "weight": 0.32,
+    "TP": 7,
+    "FP": 8,
+    "sens": 2.7,
+    "PPV": 46.7,
+    "LR_pos": 2.97
+   }
+  ],
+  "subarachnoid_haemorrhage": [
+   {
+    "marker": "brain",
+    "weight": 0.77,
+    "TP": 31,
+    "FP": 35,
+    "sens": 14.4,
+    "PPV": 47.0,
+    "LR_pos": 3.78
+   },
+   {
+    "marker": "rapidly",
+    "weight": 0.63,
+    "TP": 10,
+    "FP": 12,
+    "sens": 4.7,
+    "PPV": 45.5,
+    "LR_pos": 3.57
+   },
+   {
+    "marker": "deficit",
+    "weight": 0.6,
+    "TP": 20,
+    "FP": 33,
+    "sens": 9.3,
+    "PPV": 37.7,
+    "LR_pos": 2.6
+   },
+   {
+    "marker": "severe headache",
+    "weight": 0.58,
+    "TP": 42,
+    "FP": 49,
+    "sens": 19.5,
+    "PPV": 46.2,
+    "LR_pos": 3.65
+   },
+   {
+    "marker": "onset severe",
+    "weight": 0.54,
+    "TP": 13,
+    "FP": 6,
+    "sens": 6.0,
+    "PPV": 68.4,
+    "LR_pos": 8.84
+   },
+   {
+    "marker": "hess",
+    "weight": 0.5,
+    "TP": 11,
+    "FP": 1,
+    "sens": 5.1,
+    "PPV": 91.7,
+    "LR_pos": 32.62
+   },
+   {
+    "marker": "back pain",
+    "weight": 0.47,
+    "TP": 10,
+    "FP": 11,
+    "sens": 4.7,
+    "PPV": 47.6,
+    "LR_pos": 3.88
+   },
+   {
+    "marker": "middle",
+    "weight": 0.47,
+    "TP": 19,
+    "FP": 31,
+    "sens": 8.8,
+    "PPV": 38.0,
+    "LR_pos": 2.63
+   },
+   {
+    "marker": "collapsed",
+    "weight": 0.44,
+    "TP": 10,
+    "FP": 4,
+    "sens": 4.7,
+    "PPV": 71.4,
+    "LR_pos": 9.93
+   },
+   {
+    "marker": "year-old medical",
+    "weight": 0.44,
+    "TP": 10,
+    "FP": 16,
+    "sens": 4.7,
+    "PPV": 38.5,
+    "LR_pos": 2.71
+   },
+   {
+    "marker": "onset headache",
+    "weight": 0.43,
+    "TP": 16,
+    "FP": 16,
+    "sens": 7.4,
+    "PPV": 50.0,
+    "LR_pos": 4.25
+   },
+   {
+    "marker": "rigidity",
+    "weight": 0.42,
+    "TP": 11,
+    "FP": 15,
+    "sens": 5.1,
+    "PPV": 42.3,
+    "LR_pos": 3.16
+   },
+   {
+    "marker": "lost consciousness",
+    "weight": 0.41,
+    "TP": 9,
+    "FP": 12,
+    "sens": 4.2,
+    "PPV": 42.9,
+    "LR_pos": 3.23
+   },
+   {
+    "marker": "measured",
+    "weight": 0.4,
+    "TP": 12,
+    "FP": 17,
+    "sens": 5.6,
+    "PPV": 41.4,
+    "LR_pos": 3.04
+   },
+   {
+    "marker": "evd",
+    "weight": 0.39,
+    "TP": 7,
+    "FP": 6,
+    "sens": 3.3,
+    "PPV": 53.8,
+    "LR_pos": 4.91
+   },
+   {
+    "marker": "flow",
+    "weight": 0.37,
+    "TP": 21,
+    "FP": 36,
+    "sens": 9.8,
+    "PPV": 36.8,
+    "LR_pos": 2.51
+   },
+   {
+    "marker": "external",
+    "weight": 0.37,
+    "TP": 15,
+    "FP": 14,
+    "sens": 7.0,
+    "PPV": 51.7,
+    "LR_pos": 4.55
+   },
+   {
+    "marker": "post",
+    "weight": 0.35,
+    "TP": 7,
+    "FP": 10,
+    "sens": 3.3,
+    "PPV": 41.2,
+    "LR_pos": 3.04
+   },
+   {
+    "marker": "tonic-clonic",
+    "weight": 0.35
+   },
+   {
+    "marker": "distal",
+    "weight": 0.35,
+    "TP": 25,
+    "FP": 41,
+    "sens": 11.6,
+    "PPV": 37.9,
+    "LR_pos": 2.61
+   },
+   {
+    "marker": "induced",
+    "weight": 0.35,
+    "TP": 6,
+    "FP": 9,
+    "sens": 2.8,
+    "PPV": 40.0,
+    "LR_pos": 2.91
+   },
+   {
+    "marker": "headache vomiting",
+    "weight": 0.35
+   },
+   {
+    "marker": "arrest",
+    "weight": 0.35,
+    "TP": 9,
+    "FP": 6,
+    "sens": 4.2,
+    "PPV": 60.0,
+    "LR_pos": 6.22
+   },
+   {
+    "marker": "RULE:sah_extras",
+    "weight": 0.34
+   },
+   {
+    "marker": "sylvian",
+    "weight": 0.34,
+    "TP": 10,
+    "FP": 3,
+    "sens": 4.7,
+    "PPV": 76.9,
+    "LR_pos": 12.76
+   }
+  ],
+  "venous_sinus_thrombosis": [
+   {
+    "marker": "headaches",
+    "weight": 0.92,
+    "TP": 26,
+    "FP": 34,
+    "sens": 14.1,
+    "PPV": 43.3,
+    "LR_pos": 3.94
+   },
+   {
+    "marker": "RULE:headache_days",
+    "weight": 0.74
+   },
+   {
+    "marker": "papilledema",
+    "weight": 0.73,
+    "TP": 21,
+    "FP": 8,
+    "sens": 11.4,
+    "PPV": 72.4,
+    "LR_pos": 12.99
+   },
+   {
+    "marker": "fever",
+    "weight": 0.72,
+    "TP": 55,
+    "FP": 99,
+    "sens": 29.9,
+    "PPV": 35.7,
+    "LR_pos": 2.86
+   },
+   {
+    "marker": "involuntary",
+    "weight": 0.62,
+    "TP": 8,
+    "FP": 7,
+    "sens": 4.3,
+    "PPV": 53.3,
+    "LR_pos": 5.82
+   },
+   {
+    "marker": "RULE:prothrombotic",
+    "weight": 0.61
+   },
+   {
+    "marker": "RULE:young_woman",
+    "weight": 0.57
+   },
+   {
+    "marker": "RULE:anticoagulant",
+    "weight": 0.56
+   },
+   {
+    "marker": "multiple episodes",
+    "weight": 0.55,
+    "TP": 8,
+    "FP": 3,
+    "sens": 4.3,
+    "PPV": 72.7,
+    "LR_pos": 12.47
+   },
+   {
+    "marker": "protein",
+    "weight": 0.53,
+    "TP": 29,
+    "FP": 38,
+    "sens": 15.8,
+    "PPV": 43.3,
+    "LR_pos": 3.93
+   },
+   {
+    "marker": "RULE:raised_icp",
+    "weight": 0.52
+   },
+   {
+    "marker": "cortical",
+    "weight": 0.49,
+    "TP": 5,
+    "FP": 7,
+    "sens": 2.7,
+    "PPV": 41.7,
+    "LR_pos": 3.77
+   },
+   {
+    "marker": "severe headache",
+    "weight": 0.48
+   },
+   {
+    "marker": "visit",
+    "weight": 0.45,
+    "TP": 6,
+    "FP": 11,
+    "sens": 3.3,
+    "PPV": 35.3,
+    "LR_pos": 2.9
+   },
+   {
+    "marker": "recanalization",
+    "weight": 0.45
+   },
+   {
+    "marker": "weakness right",
+    "weight": 0.45
+   },
+   {
+    "marker": "transverse",
+    "weight": 0.45,
+    "TP": 12,
+    "FP": 6,
+    "sens": 6.5,
+    "PPV": 66.7,
+    "LR_pos": 9.88
+   },
+   {
+    "marker": "examinations",
+    "weight": 0.44,
+    "TP": 16,
+    "FP": 30,
+    "sens": 8.7,
+    "PPV": 34.8,
+    "LR_pos": 2.78
+   },
+   {
+    "marker": "drugs",
+    "weight": 0.43,
+    "TP": 12,
+    "FP": 23,
+    "sens": 6.5,
+    "PPV": 34.3,
+    "LR_pos": 2.73
+   },
+   {
+    "marker": "jugular",
+    "weight": 0.42,
+    "TP": 7,
+    "FP": 7,
+    "sens": 3.8,
+    "PPV": 50.0,
+    "LR_pos": 5.14
+   },
+   {
+    "marker": "activity",
+    "weight": 0.41,
+    "TP": 19,
+    "FP": 30,
+    "sens": 10.3,
+    "PPV": 38.8,
+    "LR_pos": 3.28
+   },
+   {
+    "marker": "otherwise",
+    "weight": 0.41,
+    "TP": 7,
+    "FP": 7,
+    "sens": 3.8,
+    "PPV": 50.0,
+    "LR_pos": 5.14
+   },
+   {
+    "marker": "once",
+    "weight": 0.4,
+    "TP": 9,
+    "FP": 9,
+    "sens": 4.9,
+    "PPV": 50.0,
+    "LR_pos": 5.14
+   },
+   {
+    "marker": "therapeutic",
+    "weight": 0.4,
+    "TP": 5,
+    "FP": 10,
+    "sens": 2.7,
+    "PPV": 33.3,
+    "LR_pos": 2.69
+   },
+   {
+    "marker": "diarrhea",
+    "weight": 0.39,
+    "TP": 12,
+    "FP": 11,
+    "sens": 6.5,
+    "PPV": 52.2,
+    "LR_pos": 5.58
+   }
+  ]
+ }
+}

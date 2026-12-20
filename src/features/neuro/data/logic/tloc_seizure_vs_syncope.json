@@ -1,0 +1,1647 @@
+{
+ "id": "tloc_seizure_vs_syncope",
+ "title": "Transient loss of consciousness: seizure or syncope",
+ "source": "Harrison 21e Ch 425 (table: features that distinguish a generalised tonic-clonic seizure from syncope) and Ch 21",
+ "input": "history and examination text (presentation only)",
+ "classes": {
+  "seizure": {
+   "next_tests": [
+    "EEG (routine, then sleep-deprived or video-EEG)",
+    "MRI brain with epilepsy protocol",
+    "Glucose, sodium, calcium, magnesium, renal and liver tests",
+    "Toxicology screen",
+    "Lumbar puncture if fever or immunosuppressed",
+    "Prolactin within 30 min is only supportive"
+   ],
+   "label_pattern_used_for_testing": "epilep|seizure|convulsi"
+  },
+  "syncope": {
+   "next_tests": [
+    "12-lead ECG",
+    "Lying and standing blood pressure",
+    "Echocardiogram if structural heart disease suspected",
+    "Ambulatory ECG or loop recorder",
+    "Tilt-table test for recurrent unexplained episodes",
+    "Exercise test if exertional"
+   ],
+   "label_pattern_used_for_testing": "syncop|vasovagal|long[- ]qt|brugada|torsade|complete heart block|atrioventricular block|\\bav block|sick sinus|orthostatic hypotension|carotid sinus (?:hypersensitivity|syndrome)|ventricular tachycardia"
+  }
+ },
+ "rules": [
+  {
+   "id": "tongue_biting",
+   "pattern": "tongue (?:bit|lacerat)|bit(?:ten|ing)? (?:his|her|the) tongue|bite of the tongue",
+   "harrison_weights": {
+    "seizure": 3
+   },
+   "fitted_weights": {
+    "seizure": 1.17,
+    "syncope": -1.17
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 21,
+     "FP": 0,
+     "FN": 777,
+     "TN": 329,
+     "sensitivity": 2.6,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 29.7,
+     "LR_pos": 17.76
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 4,
+     "FP": 0,
+     "FN": 342,
+     "TN": 160,
+     "sensitivity": 1.2,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 31.9,
+     "LR_pos": 4.18
+    }
+   ]
+  },
+  {
+   "id": "postictal_confusion",
+   "pattern": "(?:confus|disorient|drows|somnolen)\\w* (?:for|lasting|after|following)|remained (?:confused|drowsy)|prolonged confusion|slow(?:ly)? (?:to )?recover",
+   "harrison_weights": {
+    "seizure": 2
+   },
+   "fitted_weights": {
+    "seizure": 1.02,
+    "syncope": -1.02
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 17,
+     "FP": 0,
+     "FN": 781,
+     "TN": 329,
+     "sensitivity": 2.1,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 29.6,
+     "LR_pos": 14.46
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 1,
+     "FN": 341,
+     "TN": 159,
+     "sensitivity": 1.4,
+     "specificity": 99.4,
+     "PPV": 83.3,
+     "NPV": 31.8,
+     "LR_pos": 1.7
+    }
+   ]
+  },
+  {
+   "id": "tonic_clonic",
+   "pattern": "tonic[- ]clonic|clonic|tonic (?:posturing|stiffening)|generali[sz]ed (?:shaking|jerking|stiffening)|rhythmic (?:jerk|shak|movement)|stiffen",
+   "harrison_weights": {
+    "seizure": 2
+   },
+   "fitted_weights": {
+    "seizure": 2.96,
+    "syncope": -2.96
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 359,
+     "FP": 7,
+     "FN": 439,
+     "TN": 322,
+     "sensitivity": 45.0,
+     "specificity": 97.9,
+     "PPV": 98.1,
+     "NPV": 42.3,
+     "LR_pos": 19.8
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 139,
+     "FP": 6,
+     "FN": 207,
+     "TN": 154,
+     "sensitivity": 40.2,
+     "specificity": 96.2,
+     "PPV": 95.9,
+     "NPV": 42.7,
+     "LR_pos": 9.96
+    }
+   ]
+  },
+  {
+   "id": "aura",
+   "pattern": "\\baura\\b|d[eé]j[aà] vu|epigastric (?:rising|sensation)|odd smell|strange (?:smell|taste)|olfactory hallucin|automatism|lip[- ]smacking|staring (?:spell|episode)|blank stare|unresponsive staring",
+   "harrison_weights": {
+    "seizure": 3
+   },
+   "fitted_weights": {
+    "seizure": 1.38,
+    "syncope": -1.38
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 67,
+     "FP": 2,
+     "FN": 731,
+     "TN": 327,
+     "sensitivity": 8.4,
+     "specificity": 99.4,
+     "PPV": 97.1,
+     "NPV": 30.9,
+     "LR_pos": 11.15
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 34,
+     "FP": 0,
+     "FN": 312,
+     "TN": 160,
+     "sensitivity": 9.8,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 33.9,
+     "LR_pos": 32.01
+    }
+   ]
+  },
+  {
+   "id": "incontinence",
+   "pattern": "incontinen|passed urine|wet (?:himself|herself)",
+   "harrison_weights": {
+    "seizure": 1
+   },
+   "fitted_weights": {
+    "seizure": -0.4,
+    "syncope": 0.4
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 22,
+     "FP": 7,
+     "FN": 776,
+     "TN": 322,
+     "sensitivity": 2.8,
+     "specificity": 97.9,
+     "PPV": 75.9,
+     "NPV": 29.3,
+     "LR_pos": 1.24
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 6,
+     "FP": 2,
+     "FN": 340,
+     "TN": 158,
+     "sensitivity": 1.7,
+     "specificity": 98.8,
+     "PPV": 75.0,
+     "NPV": 31.7,
+     "LR_pos": 1.21
+    }
+   ]
+  },
+  {
+   "id": "head_eye_turn",
+   "pattern": "head (?:turn|version|deviat)|eye(?:s)? (?:deviat|roll)|gaze deviat|foaming|frothing|cyanos",
+   "harrison_weights": {
+    "seizure": 2
+   },
+   "fitted_weights": {
+    "seizure": 1.41,
+    "syncope": -1.41
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 61,
+     "FP": 4,
+     "FN": 737,
+     "TN": 325,
+     "sensitivity": 7.6,
+     "specificity": 98.8,
+     "PPV": 93.8,
+     "NPV": 30.6,
+     "LR_pos": 5.64
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 21,
+     "FP": 1,
+     "FN": 325,
+     "TN": 159,
+     "sensitivity": 6.1,
+     "specificity": 99.4,
+     "PPV": 95.5,
+     "NPV": 32.9,
+     "LR_pos": 6.65
+    }
+   ]
+  },
+  {
+   "id": "focal_onset",
+   "pattern": "(?:twitching|jerking|shaking) of (?:the |his |her )?(?:left|right)|todd|focal (?:motor|onset)",
+   "harrison_weights": {
+    "seizure": 2
+   },
+   "fitted_weights": {
+    "seizure": 1.16,
+    "syncope": -1.16
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 30,
+     "FP": 2,
+     "FN": 768,
+     "TN": 327,
+     "sensitivity": 3.8,
+     "specificity": 99.4,
+     "PPV": 93.8,
+     "NPV": 29.9,
+     "LR_pos": 5.04
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 7,
+     "FP": 0,
+     "FN": 339,
+     "TN": 160,
+     "sensitivity": 2.0,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 32.1,
+     "LR_pos": 6.96
+    }
+   ]
+  },
+  {
+   "id": "sleep_onset",
+   "pattern": "during sleep|from sleep|nocturnal|sleep depriv|flashing light|photic",
+   "harrison_weights": {
+    "seizure": 1
+   },
+   "fitted_weights": {
+    "seizure": 0.34,
+    "syncope": -0.34
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 37,
+     "FP": 4,
+     "FN": 761,
+     "TN": 325,
+     "sensitivity": 4.6,
+     "specificity": 98.8,
+     "PPV": 90.2,
+     "NPV": 29.9,
+     "LR_pos": 3.44
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 16,
+     "FP": 2,
+     "FN": 330,
+     "TN": 158,
+     "sensitivity": 4.6,
+     "specificity": 98.8,
+     "PPV": 88.9,
+     "NPV": 32.4,
+     "LR_pos": 3.06
+    }
+   ]
+  },
+  {
+   "id": "seizure_risk",
+   "pattern": "febrile|head (?:injury|trauma)|brain (?:tumou?r|lesion)|stroke|meningitis|encephalitis|developmental delay|alcohol withdrawal|intellectual disab",
+   "harrison_weights": {
+    "seizure": 1
+   },
+   "fitted_weights": {
+    "seizure": 1.04,
+    "syncope": -1.04
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 145,
+     "FP": 24,
+     "FN": 653,
+     "TN": 305,
+     "sensitivity": 18.2,
+     "specificity": 92.7,
+     "PPV": 85.8,
+     "NPV": 31.8,
+     "LR_pos": 2.45
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 73,
+     "FP": 13,
+     "FN": 273,
+     "TN": 147,
+     "sensitivity": 21.1,
+     "specificity": 91.9,
+     "PPV": 84.9,
+     "NPV": 35.0,
+     "LR_pos": 2.53
+    }
+   ]
+  },
+  {
+   "id": "recurrent_stereotyped",
+   "pattern": "stereotyped|multiple (?:similar )?episodes (?:per|a) (?:day|week)|clusters? of",
+   "harrison_weights": {
+    "seizure": 1
+   },
+   "fitted_weights": {
+    "seizure": 1.51,
+    "syncope": -1.51
+   },
+   "performance": [
+    {
+     "votes_for": "seizure",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 18,
+     "FP": 0,
+     "FN": 780,
+     "TN": 329,
+     "sensitivity": 2.3,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 29.7,
+     "LR_pos": 15.28
+    },
+    {
+     "votes_for": "seizure",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 0,
+     "FN": 332,
+     "TN": 160,
+     "sensitivity": 4.0,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 32.5,
+     "LR_pos": 13.46
+    }
+   ]
+  },
+  {
+   "id": "prodrome_presyncope",
+   "pattern": "light[- ]?headed|dizz|tunnel vision|vision (?:went|going) (?:dark|black|dim)|blurr\\w+ (?:of )?vision before|felt (?:warm|hot|faint)|presyncop|pre-syncop|near[- ]faint",
+   "harrison_weights": {
+    "syncope": 2
+   },
+   "fitted_weights": {
+    "seizure": -1.46,
+    "syncope": 1.46
+   },
+   "performance": [
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 78,
+     "FP": 24,
+     "FN": 251,
+     "TN": 774,
+     "sensitivity": 23.7,
+     "specificity": 97.0,
+     "PPV": 76.5,
+     "NPV": 75.5,
+     "LR_pos": 7.76
+    },
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 36,
+     "FP": 10,
+     "FN": 124,
+     "TN": 336,
+     "sensitivity": 22.5,
+     "specificity": 97.1,
+     "PPV": 78.3,
+     "NPV": 73.0,
+     "LR_pos": 7.49
+    }
+   ]
+  },
+  {
+   "id": "autonomic_prodrome",
+   "pattern": "sweat|diaphor|pallor|pale|nausea(?:ted)? (?:before|prior)|clammy",
+   "harrison_weights": {
+    "syncope": 2
+   },
+   "fitted_weights": {
+    "seizure": -0.27,
+    "syncope": 0.27
+   },
+   "performance": [
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 26,
+     "FP": 20,
+     "FN": 303,
+     "TN": 778,
+     "sensitivity": 7.9,
+     "specificity": 97.5,
+     "PPV": 56.5,
+     "NPV": 72.0,
+     "LR_pos": 3.13
+    },
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 11,
+     "FP": 13,
+     "FN": 149,
+     "TN": 333,
+     "sensitivity": 6.9,
+     "specificity": 96.2,
+     "PPV": 45.8,
+     "NPV": 69.1,
+     "LR_pos": 1.84
+    }
+   ]
+  },
+  {
+   "id": "posture_trigger",
+   "pattern": "(?:on|upon|after|while|when) standing|stood up|prolonged standing|upright|orthostat|postural",
+   "harrison_weights": {
+    "syncope": 2
+   },
+   "fitted_weights": {
+    "seizure": -1.08,
+    "syncope": 1.08
+   },
+   "performance": [
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 34,
+     "FP": 16,
+     "FN": 295,
+     "TN": 782,
+     "sensitivity": 10.3,
+     "specificity": 98.0,
+     "PPV": 68.0,
+     "NPV": 72.6,
+     "LR_pos": 5.06
+    },
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 10,
+     "FP": 4,
+     "FN": 150,
+     "TN": 342,
+     "sensitivity": 6.2,
+     "specificity": 98.8,
+     "PPV": 71.4,
+     "NPV": 69.5,
+     "LR_pos": 5.03
+    }
+   ]
+  },
+  {
+   "id": "situational",
+   "pattern": "(?:during|after|while) (?:micturition|urinat|cough|defecat|swallow|venipuncture|blood draw)|sight of blood|emotional (?:stress|upset)|pain(?:ful)? stimulus|hot (?:shower|weather|environment)|crowded|fear|needle",
+   "harrison_weights": {
+    "syncope": 3
+   },
+   "fitted_weights": {
+    "seizure": -0.3,
+    "syncope": 0.3
+   },
+   "performance": [
+    {
+     "votes_for": "syncope",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 7,
+     "FP": 14,
+     "FN": 322,
+     "TN": 784,
+     "sensitivity": 2.1,
+     "specificity": 98.2,
+     "PPV": 33.3,
+     "NPV": 70.9,
+     "LR_pos": 1.25
+    },
+    {
+     "votes_for": "syncope",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 6,
+     "FP": 8,
+     "FN": 154,
+     "TN": 338,
+     "sensitivity": 3.8,
+     "specificity": 97.7,
+     "PPV": 42.9,
+     "NPV": 68.7,
+     "LR_pos": 1.65
+    }
+   ]
+  },
+  {
+   "id": "cardiac_symptoms",
+   "pattern": "palpitation|chest (?:pain|tightness|discomfort)|dyspn|shortness of breath|exertion|exercis|while (?:running|swimming|playing)|bradycard|tachycard|murmur|irregular pulse|heart failure|cardiomyopathy|myocardial infarction",
+   "harrison_weights": {
+    "syncope": 2
+   },
+   "fitted_weights": {
+    "seizure": -2.39,
+    "syncope": 2.39
+   },
+   "performance": [
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 189,
+     "FP": 63,
+     "FN": 140,
+     "TN": 735,
+     "sensitivity": 57.4,
+     "specificity": 92.1,
+     "PPV": 75.0,
+     "NPV": 84.0,
+     "LR_pos": 7.23
+    },
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 88,
+     "FP": 26,
+     "FN": 72,
+     "TN": 320,
+     "sensitivity": 55.0,
+     "specificity": 92.5,
+     "PPV": 77.2,
+     "NPV": 81.6,
+     "LR_pos": 7.2
+    }
+   ]
+  },
+  {
+   "id": "brief_fast_recovery",
+   "pattern": "(?:few|several|\\d+) seconds|regained consciousness (?:spontaneously|immediately|quickly|rapidly|within)|rapid(?:ly)? recover|spontaneous(?:ly)? recover|immediate(?:ly)? (?:recover|alert|oriented)|transient loss of consciousness|brief loss of consciousness",
+   "harrison_weights": {
+    "syncope": 2
+   },
+   "fitted_weights": {
+    "seizure": -0.6,
+    "syncope": 0.6
+   },
+   "performance": [
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 37,
+     "FP": 63,
+     "FN": 292,
+     "TN": 735,
+     "sensitivity": 11.2,
+     "specificity": 92.1,
+     "PPV": 37.0,
+     "NPV": 71.6,
+     "LR_pos": 1.43
+    },
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 18,
+     "FP": 27,
+     "FN": 142,
+     "TN": 319,
+     "sensitivity": 11.2,
+     "specificity": 92.2,
+     "PPV": 40.0,
+     "NPV": 69.2,
+     "LR_pos": 1.45
+    }
+   ]
+  },
+  {
+   "id": "family_sudden_death",
+   "pattern": "sudden (?:cardiac )?death|family history of (?:syncope|arrhythm)|qt[- ]prolong|antiarrhythm|diuretic|antihypertensive",
+   "harrison_weights": {
+    "syncope": 2
+   },
+   "fitted_weights": {
+    "seizure": -1.91,
+    "syncope": 1.91
+   },
+   "performance": [
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 22,
+     "FP": 5,
+     "FN": 307,
+     "TN": 793,
+     "sensitivity": 6.7,
+     "specificity": 99.4,
+     "PPV": 81.5,
+     "NPV": 72.1,
+     "LR_pos": 9.9
+    },
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 1,
+     "FN": 146,
+     "TN": 345,
+     "sensitivity": 8.8,
+     "specificity": 99.7,
+     "PPV": 93.3,
+     "NPV": 70.3,
+     "LR_pos": 20.83
+    }
+   ]
+  },
+  {
+   "id": "hypotension",
+   "pattern": "hypotens|blood pressure (?:of )?(?:[6-8]\\d)/|heart rate (?:of )?(?:[23]\\d)\\b",
+   "harrison_weights": {
+    "syncope": 2
+   },
+   "fitted_weights": {
+    "seizure": -1.12,
+    "syncope": 1.12
+   },
+   "performance": [
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 24,
+     "FP": 10,
+     "FN": 305,
+     "TN": 788,
+     "sensitivity": 7.3,
+     "specificity": 98.7,
+     "PPV": 70.6,
+     "NPV": 72.1,
+     "LR_pos": 5.65
+    },
+    {
+     "votes_for": "syncope",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 10,
+     "FP": 3,
+     "FN": 150,
+     "TN": 343,
+     "sensitivity": 6.2,
+     "specificity": 99.1,
+     "PPV": 76.9,
+     "NPV": 69.6,
+     "LR_pos": 6.47
+    }
+   ]
+  }
+ ],
+ "decision": "v1: add harrison_weights of every rule whose pattern is present and not negated; highest total wins; ties go to the commoner diagnosis; zero total = no call. v2: logistic model in models_v2.json over rules plus mined markers.",
+ "test_results": {
+  "title": "Transient loss of consciousness: seizure or syncope",
+  "source": "Harrison 21e Ch 425 (table: features that distinguish a generalised tonic-clonic seizure from syncope) and Ch 21",
+  "n_train": 1127,
+  "train_counts": {
+   "seizure": 798,
+   "syncope": 329
+  },
+  "n_mined_markers": 350,
+  "v1_harrison_rules": {
+   "pmc_heldout": {
+    "n": 506,
+    "no_call": 131,
+    "accuracy": 63.6,
+    "classes": {
+     "seizure": {
+      "n": 346,
+      "TP": 206,
+      "FP": 9,
+      "FN": 140,
+      "TN": 151,
+      "sensitivity": 59.5,
+      "sens_CI95": [
+       54.3,
+       64.6
+      ],
+      "specificity": 94.4,
+      "spec_CI95": [
+       89.7,
+       97.0
+      ],
+      "PPV": 95.8,
+      "PPV_CI95": [
+       92.2,
+       97.8
+      ],
+      "NPV": 51.9,
+      "NPV_CI95": [
+       46.2,
+       57.6
+      ]
+     },
+     "syncope": {
+      "n": 160,
+      "TP": 116,
+      "FP": 44,
+      "FN": 44,
+      "TN": 302,
+      "sensitivity": 72.5,
+      "sens_CI95": [
+       65.1,
+       78.8
+      ],
+      "specificity": 87.3,
+      "spec_CI95": [
+       83.4,
+       90.4
+      ],
+      "PPV": 72.5,
+      "PPV_CI95": [
+       65.1,
+       78.8
+      ],
+      "NPV": 87.3,
+      "NPV_CI95": [
+       83.4,
+       90.4
+      ]
+     }
+    },
+    "macro_sensitivity": 66.0
+   },
+   "medqa": {
+    "n": 17,
+    "no_call": 7,
+    "accuracy": 52.9,
+    "classes": {
+     "seizure": {
+      "n": 10,
+      "TP": 3,
+      "FP": 0,
+      "FN": 7,
+      "TN": 7,
+      "sensitivity": 30.0,
+      "sens_CI95": [
+       10.8,
+       60.3
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       64.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       43.8,
+       100.0
+      ],
+      "NPV": 50.0,
+      "NPV_CI95": [
+       26.8,
+       73.2
+      ]
+     },
+     "syncope": {
+      "n": 7,
+      "TP": 6,
+      "FP": 1,
+      "FN": 1,
+      "TN": 9,
+      "sensitivity": 85.7,
+      "sens_CI95": [
+       48.7,
+       97.4
+      ],
+      "specificity": 90.0,
+      "spec_CI95": [
+       59.6,
+       98.2
+      ],
+      "PPV": 85.7,
+      "PPV_CI95": [
+       48.7,
+       97.4
+      ],
+      "NPV": 90.0,
+      "NPV_CI95": [
+       59.6,
+       98.2
+      ]
+     }
+    },
+    "macro_sensitivity": 57.9
+   },
+   "pmc_train": {
+    "n": 1127,
+    "no_call": 282,
+    "accuracy": 65.4,
+    "classes": {
+     "seizure": {
+      "n": 798,
+      "TP": 490,
+      "FP": 17,
+      "FN": 308,
+      "TN": 312,
+      "sensitivity": 61.4,
+      "sens_CI95": [
+       58.0,
+       64.7
+      ],
+      "specificity": 94.8,
+      "spec_CI95": [
+       91.9,
+       96.7
+      ],
+      "PPV": 96.6,
+      "PPV_CI95": [
+       94.7,
+       97.9
+      ],
+      "NPV": 50.3,
+      "NPV_CI95": [
+       46.4,
+       54.2
+      ]
+     },
+     "syncope": {
+      "n": 329,
+      "TP": 247,
+      "FP": 91,
+      "FN": 82,
+      "TN": 707,
+      "sensitivity": 75.1,
+      "sens_CI95": [
+       70.1,
+       79.4
+      ],
+      "specificity": 88.6,
+      "spec_CI95": [
+       86.2,
+       90.6
+      ],
+      "PPV": 73.1,
+      "PPV_CI95": [
+       68.1,
+       77.5
+      ],
+      "NPV": 89.6,
+      "NPV_CI95": [
+       87.3,
+       91.5
+      ]
+     }
+    },
+    "macro_sensitivity": 68.2
+   }
+  },
+  "v1b_harrison_rules_reweighted": {
+   "pmc_heldout": {
+    "n": 506,
+    "no_call": 0,
+    "accuracy": 84.2,
+    "classes": {
+     "seizure": {
+      "n": 346,
+      "TP": 311,
+      "FP": 45,
+      "FN": 35,
+      "TN": 115,
+      "sensitivity": 89.9,
+      "sens_CI95": [
+       86.3,
+       92.6
+      ],
+      "specificity": 71.9,
+      "spec_CI95": [
+       64.5,
+       78.3
+      ],
+      "PPV": 87.4,
+      "PPV_CI95": [
+       83.5,
+       90.4
+      ],
+      "NPV": 76.7,
+      "NPV_CI95": [
+       69.3,
+       82.7
+      ]
+     },
+     "syncope": {
+      "n": 160,
+      "TP": 115,
+      "FP": 35,
+      "FN": 45,
+      "TN": 311,
+      "sensitivity": 71.9,
+      "sens_CI95": [
+       64.5,
+       78.3
+      ],
+      "specificity": 89.9,
+      "spec_CI95": [
+       86.3,
+       92.6
+      ],
+      "PPV": 76.7,
+      "PPV_CI95": [
+       69.3,
+       82.7
+      ],
+      "NPV": 87.4,
+      "NPV_CI95": [
+       83.5,
+       90.4
+      ]
+     }
+    },
+    "macro_sensitivity": 80.9
+   },
+   "medqa": {
+    "n": 17,
+    "no_call": 0,
+    "accuracy": 88.2,
+    "classes": {
+     "seizure": {
+      "n": 10,
+      "TP": 9,
+      "FP": 1,
+      "FN": 1,
+      "TN": 6,
+      "sensitivity": 90.0,
+      "sens_CI95": [
+       59.6,
+       98.2
+      ],
+      "specificity": 85.7,
+      "spec_CI95": [
+       48.7,
+       97.4
+      ],
+      "PPV": 90.0,
+      "PPV_CI95": [
+       59.6,
+       98.2
+      ],
+      "NPV": 85.7,
+      "NPV_CI95": [
+       48.7,
+       97.4
+      ]
+     },
+     "syncope": {
+      "n": 7,
+      "TP": 6,
+      "FP": 1,
+      "FN": 1,
+      "TN": 9,
+      "sensitivity": 85.7,
+      "sens_CI95": [
+       48.7,
+       97.4
+      ],
+      "specificity": 90.0,
+      "spec_CI95": [
+       59.6,
+       98.2
+      ],
+      "PPV": 85.7,
+      "PPV_CI95": [
+       48.7,
+       97.4
+      ],
+      "NPV": 90.0,
+      "NPV_CI95": [
+       59.6,
+       98.2
+      ]
+     }
+    },
+    "macro_sensitivity": 87.9
+   }
+  },
+  "v2_data_tuned": {
+   "pmc_heldout": {
+    "n": 506,
+    "no_call": 0,
+    "accuracy": 93.9,
+    "classes": {
+     "seizure": {
+      "n": 346,
+      "TP": 328,
+      "FP": 13,
+      "FN": 18,
+      "TN": 147,
+      "sensitivity": 94.8,
+      "sens_CI95": [
+       91.9,
+       96.7
+      ],
+      "specificity": 91.9,
+      "spec_CI95": [
+       86.6,
+       95.2
+      ],
+      "PPV": 96.2,
+      "PPV_CI95": [
+       93.6,
+       97.8
+      ],
+      "NPV": 89.1,
+      "NPV_CI95": [
+       83.4,
+       93.0
+      ]
+     },
+     "syncope": {
+      "n": 160,
+      "TP": 147,
+      "FP": 18,
+      "FN": 13,
+      "TN": 328,
+      "sensitivity": 91.9,
+      "sens_CI95": [
+       86.6,
+       95.2
+      ],
+      "specificity": 94.8,
+      "spec_CI95": [
+       91.9,
+       96.7
+      ],
+      "PPV": 89.1,
+      "PPV_CI95": [
+       83.4,
+       93.0
+      ],
+      "NPV": 96.2,
+      "NPV_CI95": [
+       93.6,
+       97.8
+      ]
+     }
+    },
+    "macro_sensitivity": 93.3
+   },
+   "medqa": {
+    "n": 17,
+    "no_call": 0,
+    "accuracy": 82.4,
+    "classes": {
+     "seizure": {
+      "n": 10,
+      "TP": 10,
+      "FP": 3,
+      "FN": 0,
+      "TN": 4,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       72.2,
+       100.0
+      ],
+      "specificity": 57.1,
+      "spec_CI95": [
+       25.0,
+       84.2
+      ],
+      "PPV": 76.9,
+      "PPV_CI95": [
+       49.7,
+       91.8
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       51.0,
+       100.0
+      ]
+     },
+     "syncope": {
+      "n": 7,
+      "TP": 4,
+      "FP": 0,
+      "FN": 3,
+      "TN": 10,
+      "sensitivity": 57.1,
+      "sens_CI95": [
+       25.0,
+       84.2
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       72.2,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       51.0,
+       100.0
+      ],
+      "NPV": 76.9,
+      "NPV_CI95": [
+       49.7,
+       91.8
+      ]
+     }
+    },
+    "macro_sensitivity": 78.6
+   }
+  }
+ },
+ "top_mined_markers": {
+  "seizure": [
+   {
+    "marker": "RULE:tonic_clonic",
+    "weight": 1.19
+   },
+   {
+    "marker": "tonic-clonic",
+    "weight": 0.79,
+    "TP": 180,
+    "FP": 6,
+    "sens": 22.6,
+    "PPV": 96.8,
+    "LR_pos": 11.47
+   },
+   {
+    "marker": "onset",
+    "weight": 0.71,
+    "TP": 138,
+    "FP": 16,
+    "sens": 17.3,
+    "PPV": 89.6,
+    "LR_pos": 3.47
+   },
+   {
+    "marker": "age",
+    "weight": 0.69,
+    "TP": 270,
+    "FP": 27,
+    "sens": 33.8,
+    "PPV": 90.9,
+    "LR_pos": 4.06
+   },
+   {
+    "marker": "focal",
+    "weight": 0.68,
+    "TP": 136,
+    "FP": 5,
+    "sens": 17.0,
+    "PPV": 96.5,
+    "LR_pos": 10.25
+   },
+   {
+    "marker": "sodium",
+    "weight": 0.56,
+    "TP": 58,
+    "FP": 3,
+    "sens": 7.3,
+    "PPV": 95.1,
+    "LR_pos": 6.9
+   },
+   {
+    "marker": "lasted",
+    "weight": 0.56,
+    "TP": 118,
+    "FP": 13,
+    "sens": 14.8,
+    "PPV": 90.1,
+    "LR_pos": 3.63
+   },
+   {
+    "marker": "RULE:seizure_risk",
+    "weight": 0.52
+   },
+   {
+    "marker": "tonic",
+    "weight": 0.52,
+    "TP": 152,
+    "FP": 2,
+    "sens": 19.0,
+    "PPV": 98.7,
+    "LR_pos": 25.19
+   },
+   {
+    "marker": "pupils",
+    "weight": 0.51,
+    "TP": 28,
+    "FP": 2,
+    "sens": 3.5,
+    "PPV": 93.3,
+    "LR_pos": 4.71
+   },
+   {
+    "marker": "status",
+    "weight": 0.51,
+    "TP": 110,
+    "FP": 15,
+    "sens": 13.8,
+    "PPV": 88.0,
+    "LR_pos": 2.94
+   },
+   {
+    "marker": "confused",
+    "weight": 0.5,
+    "TP": 41,
+    "FP": 4,
+    "sens": 5.1,
+    "PPV": 91.1,
+    "LR_pos": 3.81
+   },
+   {
+    "marker": "movements",
+    "weight": 0.5,
+    "TP": 102,
+    "FP": 6,
+    "sens": 12.8,
+    "PPV": 94.4,
+    "LR_pos": 6.51
+   },
+   {
+    "marker": "parents",
+    "weight": 0.49,
+    "TP": 114,
+    "FP": 5,
+    "sens": 14.3,
+    "PPV": 95.8,
+    "LR_pos": 8.6
+   },
+   {
+    "marker": "acid",
+    "weight": 0.46,
+    "TP": 78,
+    "FP": 4,
+    "sens": 9.8,
+    "PPV": 95.1,
+    "LR_pos": 7.2
+   },
+   {
+    "marker": "partial",
+    "weight": 0.45,
+    "TP": 69,
+    "FP": 1,
+    "sens": 8.6,
+    "PPV": 98.6,
+    "LR_pos": 19.14
+   },
+   {
+    "marker": "speech",
+    "weight": 0.44,
+    "TP": 69,
+    "FP": 2,
+    "sens": 8.6,
+    "PPV": 97.2,
+    "LR_pos": 11.48
+   },
+   {
+    "marker": "difficulty",
+    "weight": 0.43,
+    "TP": 43,
+    "FP": 2,
+    "sens": 5.4,
+    "PPV": 95.6,
+    "LR_pos": 7.19
+   },
+   {
+    "marker": "depression",
+    "weight": 0.43,
+    "TP": 34,
+    "FP": 5,
+    "sens": 4.3,
+    "PPV": 87.2,
+    "LR_pos": 2.59
+   },
+   {
+    "marker": "body",
+    "weight": 0.43,
+    "TP": 107,
+    "FP": 15,
+    "sens": 13.4,
+    "PPV": 87.7,
+    "LR_pos": 2.86
+   },
+   {
+    "marker": "hand",
+    "weight": 0.41,
+    "TP": 58,
+    "FP": 4,
+    "sens": 7.3,
+    "PPV": 93.5,
+    "LR_pos": 5.37
+   },
+   {
+    "marker": "limbs",
+    "weight": 0.41,
+    "TP": 87,
+    "FP": 6,
+    "sens": 10.9,
+    "PPV": 93.5,
+    "LR_pos": 5.56
+   },
+   {
+    "marker": "verbal",
+    "weight": 0.4,
+    "TP": 31,
+    "FP": 2,
+    "sens": 3.9,
+    "PPV": 93.9,
+    "LR_pos": 5.2
+   },
+   {
+    "marker": "controlled",
+    "weight": 0.39,
+    "TP": 74,
+    "FP": 5,
+    "sens": 9.3,
+    "PPV": 93.7,
+    "LR_pos": 5.59
+   },
+   {
+    "marker": "face",
+    "weight": 0.38,
+    "TP": 59,
+    "FP": 3,
+    "sens": 7.4,
+    "PPV": 95.2,
+    "LR_pos": 7.02
+   }
+  ],
+  "syncope": [
+   {
+    "marker": "RULE:cardiac_symptoms",
+    "weight": 1.03
+   },
+   {
+    "marker": "cardiac",
+    "weight": 0.93,
+    "TP": 117,
+    "FP": 24,
+    "sens": 35.6,
+    "PPV": 83.0,
+    "LR_pos": 11.61
+   },
+   {
+    "marker": "palpitations",
+    "weight": 0.73,
+    "TP": 72,
+    "FP": 7,
+    "sens": 21.9,
+    "PPV": 91.1,
+    "LR_pos": 23.41
+   },
+   {
+    "marker": "heart",
+    "weight": 0.6,
+    "TP": 146,
+    "FP": 58,
+    "sens": 44.4,
+    "PPV": 71.6,
+    "LR_pos": 6.06
+   },
+   {
+    "marker": "chest pain",
+    "weight": 0.58,
+    "TP": 85,
+    "FP": 11,
+    "sens": 25.8,
+    "PPV": 88.5,
+    "LR_pos": 18.0
+   },
+   {
+    "marker": "standing",
+    "weight": 0.58,
+    "TP": 28,
+    "FP": 9,
+    "sens": 8.5,
+    "PPV": 75.7,
+    "LR_pos": 7.26
+   },
+   {
+    "marker": "recurrent episodes",
+    "weight": 0.51,
+    "TP": 21,
+    "FP": 12,
+    "sens": 6.4,
+    "PPV": 63.6,
+    "LR_pos": 4.16
+   },
+   {
+    "marker": "fainting",
+    "weight": 0.48,
+    "TP": 11,
+    "FP": 1,
+    "sens": 3.3,
+    "PPV": 91.7,
+    "LR_pos": 18.56
+   },
+   {
+    "marker": "dizziness",
+    "weight": 0.47,
+    "TP": 66,
+    "FP": 21,
+    "sens": 20.1,
+    "PPV": 75.9,
+    "LR_pos": 7.49
+   },
+   {
+    "marker": "RULE:prodrome_presyncope",
+    "weight": 0.47
+   },
+   {
+    "marker": "chest",
+    "weight": 0.46,
+    "TP": 110,
+    "FP": 29,
+    "sens": 33.4,
+    "PPV": 79.1,
+    "LR_pos": 9.07
+   },
+   {
+    "marker": "palpitation",
+    "weight": 0.45,
+    "TP": 27,
+    "FP": 1,
+    "sens": 8.2,
+    "PPV": 96.4,
+    "LR_pos": 44.39
+   },
+   {
+    "marker": "cardioversion",
+    "weight": 0.45,
+    "TP": 18,
+    "FP": 0,
+    "sens": 5.5,
+    "PPV": 100.0,
+    "LR_pos": 89.58
+   },
+   {
+    "marker": "RULE:family_sudden_death",
+    "weight": 0.42
+   },
+   {
+    "marker": "position",
+    "weight": 0.41,
+    "TP": 24,
+    "FP": 16,
+    "sens": 7.3,
+    "PPV": 60.0,
+    "LR_pos": 3.6
+   },
+   {
+    "marker": "sudden",
+    "weight": 0.41,
+    "TP": 68,
+    "FP": 57,
+    "sens": 20.7,
+    "PPV": 54.4,
+    "LR_pos": 2.88
+   },
+   {
+    "marker": "permanent",
+    "weight": 0.4,
+    "TP": 15,
+    "FP": 2,
+    "sens": 4.6,
+    "PPV": 88.2,
+    "LR_pos": 15.01
+   },
+   {
+    "marker": "resuscitation",
+    "weight": 0.4,
+    "TP": 20,
+    "FP": 9,
+    "sens": 6.1,
+    "PPV": 69.0,
+    "LR_pos": 5.22
+   },
+   {
+    "marker": "temporary",
+    "weight": 0.39,
+    "TP": 19,
+    "FP": 3,
+    "sens": 5.8,
+    "PPV": 86.4,
+    "LR_pos": 13.49
+   },
+   {
+    "marker": "dysfunction",
+    "weight": 0.38,
+    "TP": 19,
+    "FP": 18,
+    "sens": 5.8,
+    "PPV": 51.4,
+    "LR_pos": 2.55
+   },
+   {
+    "marker": "denied",
+    "weight": 0.38,
+    "TP": 63,
+    "FP": 45,
+    "sens": 19.1,
+    "PPV": 58.3,
+    "LR_pos": 3.38
+   },
+   {
+    "marker": "family sudden",
+    "weight": 0.38,
+    "TP": 20,
+    "FP": 1,
+    "sens": 6.1,
+    "PPV": 95.2,
+    "LR_pos": 33.09
+   },
+   {
+    "marker": "RULE:posture_trigger",
+    "weight": 0.36
+   },
+   {
+    "marker": "ablation",
+    "weight": 0.36,
+    "TP": 22,
+    "FP": 1,
+    "sens": 6.7,
+    "PPV": 95.7,
+    "LR_pos": 36.32
+   },
+   {
+    "marker": "asymptomatic",
+    "weight": 0.36,
+    "TP": 17,
+    "FP": 6,
+    "sens": 5.2,
+    "PPV": 73.9,
+    "LR_pos": 6.52
+   }
+  ]
+ }
+}

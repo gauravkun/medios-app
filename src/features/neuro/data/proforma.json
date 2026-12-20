@@ -1,0 +1,289 @@
+{
+  "source": "localisation_proforma_v2_1.txt",
+  "sections": [
+    {
+      "title": "PATIENT",
+      "phrases": [
+        "A [AGE]-year-old."
+      ]
+    },
+    {
+      "title": "ONSET AND COURSE",
+      "phrases": [
+        "Sudden onset.",
+        "Onset 3 hours ago.",
+        "Ascending weakness starting in the feet.",
+        "Weakness worse at the end of the day and improves after rest.",
+        "Strength improves after repeated exercise.",
+        "Descending weakness.",
+        "Delayed walking."
+      ]
+    },
+    {
+      "title": "BEFORE ONSET",
+      "phrases": [
+        "Diarrhea two weeks before the weakness.",
+        "Upper respiratory infection before the weakness.",
+        "Recent vaccination before the weakness.",
+        "Head trauma.",
+        "Loss of consciousness with a lucid interval.",
+        "Stab wound to the back.",
+        "Hyperextension injury of the neck in a motor vehicle accident.",
+        "Fall onto the shoulder.",
+        "Shoulder dystocia at birth.",
+        "Grabbed a tree branch while falling.",
+        "Aortic aneurysm repair with hypotension.",
+        "Pelvic surgery in the lithotomy position.",
+        "Mastectomy with axillary lymph node dissection.",
+        "Gluteal intramuscular injection.",
+        "Rapid correction of hyponatremia.",
+        "Ate home-canned food."
+      ]
+    },
+    {
+      "title": "ACHES",
+      "phrases": [
+        "Headache.",
+        "Back pain.",
+        "Neck pain.",
+        "Pain radiating down the leg.",
+        "Pain radiating down the arm.",
+        "Leg pain relieved by sitting or bending forward.",
+        "Burning pain in both feet.",
+        "Muscle pain.",
+        "Burning pain months after the stroke.",
+        "Painless burns on the hands.",
+        "Nocturnal tingling of the hand."
+      ]
+    },
+    {
+      "title": "CONTINENCE",
+      "phrases": [
+        "Urinary retention.",
+        "Urinary incontinence.",
+        "Fecal incontinence.",
+        "Saddle numbness.",
+        "Erectile dysfunction.",
+        "Constipation."
+      ]
+    },
+    {
+      "title": "OTHER SYMPTOMS",
+      "phrases": [
+        "Confusion.",
+        "Memory loss.",
+        "Personality change.",
+        "Seizure.",
+        "Lip smacking automatisms.",
+        "Deja vu aura.",
+        "Double vision.",
+        "Vertigo.",
+        "Slurred speech.",
+        "Difficulty swallowing.",
+        "Hoarse voice.",
+        "Hiccups.",
+        "Difficulty chewing.",
+        "Dry mouth with weakness.",
+        "Hearing loss and tinnitus.",
+        "Difficulty climbing stairs.",
+        "Difficulty rising from a chair.",
+        "Difficulty combing her hair.",
+        "Fever.",
+        "Weight loss.",
+        "Heliotrope rash and Gottron papules."
+      ]
+    },
+    {
+      "title": "BACKGROUND",
+      "phrases": [
+        "Hypertension and diabetes.",
+        "Alcohol use.",
+        "Smoker with a lung mass.",
+        "Known cancer with metastasis.",
+        "Intravenous drug use.",
+        "Vegan diet.",
+        "Syphilis.",
+        "On warfarin.",
+        "Liver disease.",
+        "Pregnancy.",
+        "Uses crutches.",
+        "Tight belt.",
+        "Habitually crossing her legs, leg in a cast.",
+        "Unvaccinated.",
+        "Family history in a brother and uncle.",
+        "Thymoma."
+      ]
+    },
+    {
+      "title": "MENTAL STATE",
+      "phrases": [
+        "Disoriented.",
+        "Recall only one of three objects.",
+        "Nonfluent speech in short, simple sentences.",
+        "Aphasia, unable to repeat phrases.",
+        "Fluent speech with neologisms.",
+        "Comprehension is impaired.",
+        "Comprehension intact and follows commands.",
+        "No aphasia.",
+        "Neglect of the [SIDE] side.",
+        "Acalculia, agraphia, finger agnosia and right-left confusion.",
+        "Dressing apraxia.",
+        "Astereognosis.",
+        "Unable to recognize faces.",
+        "Alexia without agraphia.",
+        "Disinhibited behavior and apathy.",
+        "Grasp reflex.",
+        "Coma."
+      ]
+    },
+    {
+      "title": "CRANIAL NERVES",
+      "phrases": [
+        "[SIDE] homonymous hemianopia.",
+        "Macular sparing.",
+        "[SIDE] superior quadrantanopia.",
+        "Visual fields are full.",
+        "Papilledema.",
+        "Dilated pupil not reactive to light.",
+        "Pinpoint pupils.",
+        "Argyll Robertson pupils.",
+        "Horner syndrome with ptosis and miosis.",
+        "[SIDE] eye down and out with ptosis, third nerve palsy.",
+        "[SIDE] sixth nerve palsy, [SIDE] eye does not move outward.",
+        "Internuclear ophthalmoplegia, unable to adduct the [SIDE] eye with nystagmus in the abducting eye.",
+        "Unable to look upward, vertical gaze palsy.",
+        "[SIDE] lateral gaze palsy.",
+        "Skew deviation.",
+        "Bilateral ptosis.",
+        "Nystagmus.",
+        "Facial numbness.",
+        "Absent corneal reflex.",
+        "[SIDE] facial droop.",
+        "[SIDE] facial weakness with contralateral hemiparesis.",
+        "Uvula deviates to the [SIDE] and absent gag reflex.",
+        "Tongue deviates to the [SIDE].",
+        "Tongue atrophy with tongue fasciculations.",
+        "Dysarthria."
+      ]
+    },
+    {
+      "title": "MOTOR INSPECTION AND TONE",
+      "phrases": [
+        "Wasting of the hand muscles.",
+        "Fasciculations.",
+        "Winging of the scapula.",
+        "Enlarged calves.",
+        "Choreiform involuntary movements.",
+        "Resting pill-rolling tremor.",
+        "Bradykinesia and masked facies.",
+        "Cogwheel rigidity.",
+        "Spasticity with increased tone.",
+        "6-month-old infant who is floppy and flaccid.",
+        "Myotonia, unable to release grip."
+      ]
+    },
+    {
+      "title": "MOTOR POWER AND PATTERN",
+      "phrases": [
+        "Weakness of the [SIDE] arm and [SIDE] leg.",
+        "[SIDE] facial droop with [SIDE] arm and [SIDE] leg weakness.",
+        "[SIDE] arm weakness greater than leg.",
+        "[SIDE] leg weakness greater than arm.",
+        "Strength is normal 5/5.",
+        "[SIDE] pronator drift.",
+        "Weakness of both lower extremities.",
+        "Quadriparesis.",
+        "Quadriplegia, can only blink and move the eyes vertically.",
+        "Proximal weakness of the hip and shoulder girdle.",
+        "Gowers sign.",
+        "Distal weakness.",
+        "Wrist drop, unable to extend the wrist and fingers.",
+        "Foot drop, unable to dorsiflex and evert the foot.",
+        "Weakness of great toe dorsiflexion, cannot heel walk.",
+        "Weakness of plantar flexion, cannot stand on toes.",
+        "Weakness of knee extension.",
+        "Weakness of hip flexion.",
+        "Weakness when trying to adduct the thigh.",
+        "Trendelenburg sign, pelvis sags.",
+        "Weakness of shoulder abduction, deltoid.",
+        "Biceps weakness with weak forearm supination.",
+        "Weakness of the triceps.",
+        "Arm adducted and internally rotated, waiter tip.",
+        "Claw hand.",
+        "Thenar wasting.",
+        "Weak interossei, cannot spread the fingers.",
+        "Weak grip."
+      ]
+    },
+    {
+      "title": "TENDON JERKS",
+      "phrases": [
+        "Hyperreflexia.",
+        "Brisk reflexes 3+.",
+        "Ankle clonus.",
+        "[SIDE] Babinski sign, upgoing plantar.",
+        "Areflexia.",
+        "Absent ankle reflex.",
+        "Absent patellar reflex.",
+        "Absent biceps reflex.",
+        "Absent triceps reflex.",
+        "Reflexes are normal."
+      ]
+    },
+    {
+      "title": "SENSIBILITY",
+      "phrases": [
+        "Sensory level at [LEVEL], below the umbilicus.",
+        "Loss of pain and temperature with vibration and position sense preserved.",
+        "Cape-like loss of pain and temperature over both shoulders and arms.",
+        "Loss of vibration and position sense.",
+        "Romberg sign positive.",
+        "[SIDE] leg weakness with loss of pain and temperature in the [OTHER SIDE] leg.",
+        "Loss of pain and temperature on the [SIDE] half of the face and the [OTHER SIDE] side of the body.",
+        "Numbness of the [SIDE] face, arm and leg.",
+        "Stocking and glove sensory loss.",
+        "Sensory loss in the [ROOT] dermatome.",
+        "Numbness of the thumb, index and middle fingers.",
+        "Numbness of the little finger and ring finger.",
+        "Numbness over the dorsum of the hand.",
+        "Numbness of the lateral forearm.",
+        "Numbness of the medial forearm.",
+        "Numbness over the lateral shoulder.",
+        "Numbness of the lateral thigh.",
+        "Numbness of the anteromedial thigh and medial leg.",
+        "Numbness of the medial thigh.",
+        "Numbness over the dorsum of the foot.",
+        "Numbness of the sole.",
+        "Numbness of the lateral foot.",
+        "Perianal numbness.",
+        "Positive Tinel sign and Phalen test.",
+        "Sensation is intact."
+      ]
+    },
+    {
+      "title": "COORDINATION",
+      "phrases": [
+        "Ataxia with dysmetria on finger to nose."
+      ]
+    },
+    {
+      "title": "STANCE AND WALKING",
+      "phrases": [
+        "Unsteady gait, veers to the [SIDE].",
+        "Shuffling gait.",
+        "Waddling gait.",
+        "High-stepping gait.",
+        "Toe walking.",
+        "Urinary incontinence with gait difficulty and memory loss."
+      ]
+    },
+    {
+      "title": "BEDSIDE TESTS",
+      "phrases": [
+        "Elevated creatine kinase.",
+        "Albuminocytologic dissociation.",
+        "Ice pack test positive."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3299 @@
+{
+ "id": "parkinsonism_cause",
+ "title": "Parkinsonism: Parkinson disease or an atypical or secondary cause",
+ "source": "Harrison 21e Ch 435 (differential diagnosis of parkinsonism; features suggesting atypical parkinsonism)",
+ "input": "history and examination text (presentation only)",
+ "classes": {
+  "parkinson_disease": {
+   "next_tests": [
+    "Clinical diagnosis: levodopa trial",
+    "MRI brain only if atypical",
+    "Dopamine transporter SPECT if tremor type uncertain",
+    "Smell testing and REM sleep history",
+    "Genetic testing if onset under 40 or family history"
+   ],
+   "label_pattern_used_for_testing": "parkinson'?s? disease|idiopathic parkinson"
+  },
+  "progressive_supranuclear_palsy": {
+   "next_tests": [
+    "MRI brain (midbrain atrophy, hummingbird sign)",
+    "Bedside vertical saccades and optokinetic testing",
+    "Levodopa trial (usually poor)",
+    "Swallow assessment"
+   ],
+   "label_pattern_used_for_testing": "progressive supranuclear palsy|steele[- ]richardson|\\bpsp\\b"
+  },
+  "multiple_system_atrophy": {
+   "next_tests": [
+    "MRI brain (putaminal rim, hot cross bun sign, pontocerebellar atrophy)",
+    "Autonomic function tests, lying and standing BP",
+    "Post-void residual and urodynamics",
+    "Polysomnography (stridor, RBD)",
+    "MIBG scintigraphy (normal in MSA)"
+   ],
+   "label_pattern_used_for_testing": "multiple system atrophy|shy[- ]drager|olivopontocerebellar|striatonigral|\\bmsa\\b"
+  },
+  "corticobasal": {
+   "next_tests": [
+    "MRI brain (asymmetric frontoparietal atrophy)",
+    "FDG-PET",
+    "Neuropsychology (apraxia, cortical sensory loss)",
+    "CSF or PET amyloid to exclude Alzheimer pathology"
+   ],
+   "label_pattern_used_for_testing": "cortico[- ]?basal"
+  },
+  "drug_induced": {
+   "next_tests": [
+    "Full drug history (antipsychotics, metoclopramide, valproate, flunarizine)",
+    "Withdraw the drug and review at 3 to 6 months",
+    "Dopamine transporter SPECT is normal",
+    "CK if rigidity with fever"
+   ],
+   "label_pattern_used_for_testing": "(?:drug|neuroleptic|antipsychotic|metoclopramide|valproate|medication|lithium)[- ](?:induced|related|associated) parkinson|tardive|neuroleptic malignant"
+  },
+  "wilson_disease": {
+   "next_tests": [
+    "Serum caeruloplasmin",
+    "24-hour urinary copper",
+    "Slit-lamp for Kayser-Fleischer rings",
+    "Liver function tests",
+    "MRI brain (basal ganglia, face of the giant panda)",
+    "ATP7B genotyping"
+   ],
+   "label_pattern_used_for_testing": "wilson'?s? disease|hepatolenticular"
+  }
+ },
+ "rules": [
+  {
+   "id": "rest_tremor",
+   "pattern": "rest(?:ing)? tremor|pill[- ]rolling|tremor at rest",
+   "harrison_weights": {
+    "parkinson_disease": 3
+   },
+   "fitted_weights": {
+    "parkinson_disease": 0.79,
+    "progressive_supranuclear_palsy": 0.26,
+    "multiple_system_atrophy": -0.21,
+    "corticobasal": -0.44,
+    "drug_induced": 0.01,
+    "wilson_disease": -0.4
+   },
+   "performance": [
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 11,
+     "FP": 5,
+     "FN": 56,
+     "TN": 133,
+     "sensitivity": 16.4,
+     "specificity": 96.4,
+     "PPV": 68.8,
+     "NPV": 70.4,
+     "LR_pos": 4.27
+    },
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 2,
+     "FN": 17,
+     "TN": 55,
+     "sensitivity": 22.7,
+     "specificity": 96.5,
+     "PPV": 71.4,
+     "NPV": 76.4,
+     "LR_pos": 5.55
+    }
+   ]
+  },
+  {
+   "id": "asymmetric_onset",
+   "pattern": "(?:left|right)[- ](?:sided|hand|arm|leg|upper|lower) (?:\\w+ ){0,3}(?:tremor|bradykine|rigid|slowness)|asymmetr|unilateral (?:tremor|onset)|hemiparkinson",
+   "harrison_weights": {
+    "parkinson_disease": 2,
+    "corticobasal": 1
+   },
+   "fitted_weights": {
+    "parkinson_disease": 0.24,
+    "progressive_supranuclear_palsy": -1.08,
+    "multiple_system_atrophy": 0.01,
+    "corticobasal": 1.15,
+    "drug_induced": 0.19,
+    "wilson_disease": -0.51
+   },
+   "performance": [
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 10,
+     "FP": 8,
+     "FN": 57,
+     "TN": 130,
+     "sensitivity": 14.9,
+     "specificity": 94.2,
+     "PPV": 55.6,
+     "NPV": 69.5,
+     "LR_pos": 2.53
+    },
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 5,
+     "FN": 20,
+     "TN": 52,
+     "sensitivity": 9.1,
+     "specificity": 91.2,
+     "PPV": 28.6,
+     "NPV": 72.2,
+     "LR_pos": 1.15
+    },
+    {
+     "votes_for": "corticobasal",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 3,
+     "FP": 15,
+     "FN": 10,
+     "TN": 177,
+     "sensitivity": 23.1,
+     "specificity": 92.2,
+     "PPV": 16.7,
+     "NPV": 94.7,
+     "LR_pos": 3.11
+    },
+    {
+     "votes_for": "corticobasal",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 5,
+     "FN": 4,
+     "TN": 68,
+     "sensitivity": 33.3,
+     "specificity": 93.2,
+     "PPV": 28.6,
+     "NPV": 94.4,
+     "LR_pos": 4.81
+    }
+   ]
+  },
+  {
+   "id": "pd_core",
+   "pattern": "bradykine|cogwheel|micrographi|hypomimi|masked fac|reduced arm swing|shuffling",
+   "harrison_weights": {
+    "parkinson_disease": 2
+   },
+   "fitted_weights": {
+    "parkinson_disease": 0.63,
+    "progressive_supranuclear_palsy": 0.03,
+    "multiple_system_atrophy": 0.61,
+    "corticobasal": 0.28,
+    "drug_induced": -1.16,
+    "wilson_disease": -0.38
+   },
+   "performance": [
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 24,
+     "FP": 27,
+     "FN": 43,
+     "TN": 111,
+     "sensitivity": 35.8,
+     "specificity": 80.4,
+     "PPV": 47.1,
+     "NPV": 72.1,
+     "LR_pos": 1.82
+    },
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 9,
+     "FP": 8,
+     "FN": 13,
+     "TN": 49,
+     "sensitivity": 40.9,
+     "specificity": 86.0,
+     "PPV": 52.9,
+     "NPV": 79.0,
+     "LR_pos": 2.82
+    }
+   ]
+  },
+  {
+   "id": "good_response",
+   "pattern": "good response|respond\\w+ well|improved (?:with|on|after)|motor fluctuation|dyskinesi|wearing[- ]off|on[- ]off",
+   "harrison_weights": {
+    "parkinson_disease": 3
+   },
+   "fitted_weights": {
+    "parkinson_disease": 0.97,
+    "progressive_supranuclear_palsy": -0.7,
+    "multiple_system_atrophy": 0.7,
+    "corticobasal": -0.73,
+    "drug_induced": -0.13,
+    "wilson_disease": -0.11
+   },
+   "performance": [
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 19,
+     "FP": 12,
+     "FN": 48,
+     "TN": 126,
+     "sensitivity": 28.4,
+     "specificity": 91.3,
+     "PPV": 61.3,
+     "NPV": 72.4,
+     "LR_pos": 3.19
+    },
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 4,
+     "FN": 14,
+     "TN": 53,
+     "sensitivity": 36.4,
+     "specificity": 93.0,
+     "PPV": 66.7,
+     "NPV": 79.1,
+     "LR_pos": 4.76
+    }
+   ]
+  },
+  {
+   "id": "pd_nonmotor",
+   "pattern": "anosmi|hyposmi|constipation|rem sleep|long[- ]standing|\\d+[- ]year history",
+   "harrison_weights": {
+    "parkinson_disease": 1
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.3,
+    "progressive_supranuclear_palsy": 0.42,
+    "multiple_system_atrophy": 0.76,
+    "corticobasal": 0.51,
+    "drug_induced": -0.57,
+    "wilson_disease": -0.81
+   },
+   "performance": [
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 13,
+     "FP": 20,
+     "FN": 54,
+     "TN": 118,
+     "sensitivity": 19.4,
+     "specificity": 85.5,
+     "PPV": 39.4,
+     "NPV": 68.6,
+     "LR_pos": 1.35
+    },
+    {
+     "votes_for": "parkinson_disease",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 5,
+     "FN": 19,
+     "TN": 52,
+     "sensitivity": 13.6,
+     "specificity": 91.2,
+     "PPV": 37.5,
+     "NPV": 73.2,
+     "LR_pos": 1.6
+    }
+   ]
+  },
+  {
+   "id": "early_falls",
+   "pattern": "(?:frequent|recurrent|repeated|early|backward|unexplained|multiple) falls|falls? backward|retropulsion|postural instability",
+   "harrison_weights": {
+    "progressive_supranuclear_palsy": 3
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.66,
+    "progressive_supranuclear_palsy": 2.04,
+    "multiple_system_atrophy": 0.17,
+    "corticobasal": -0.92,
+    "drug_induced": -0.85,
+    "wilson_disease": 0.21
+   },
+   "performance": [
+    {
+     "votes_for": "progressive_supranuclear_palsy",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 15,
+     "FP": 12,
+     "FN": 7,
+     "TN": 171,
+     "sensitivity": 68.2,
+     "specificity": 93.4,
+     "PPV": 55.6,
+     "NPV": 96.1,
+     "LR_pos": 9.92
+    },
+    {
+     "votes_for": "progressive_supranuclear_palsy",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 5,
+     "FN": 3,
+     "TN": 66,
+     "sensitivity": 62.5,
+     "specificity": 93.0,
+     "PPV": 50.0,
+     "NPV": 95.7,
+     "LR_pos": 8.0
+    }
+   ]
+  },
+  {
+   "id": "vertical_gaze",
+   "pattern": "vertical gaze|supranuclear|downgaze|down-?ward gaze|up-?gaze|slow(?:ing of)? (?:vertical )?saccad|gaze pals|ophthalmopar|square[- ]wave",
+   "harrison_weights": {
+    "progressive_supranuclear_palsy": 3
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.02,
+    "progressive_supranuclear_palsy": 1.03,
+    "multiple_system_atrophy": -0.1,
+    "corticobasal": 0.11,
+    "drug_induced": -0.37,
+    "wilson_disease": -0.66
+   },
+   "performance": [
+    {
+     "votes_for": "progressive_supranuclear_palsy",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 8,
+     "FP": 5,
+     "FN": 14,
+     "TN": 178,
+     "sensitivity": 36.4,
+     "specificity": 97.3,
+     "PPV": 61.5,
+     "NPV": 92.7,
+     "LR_pos": 12.36
+    },
+    {
+     "votes_for": "progressive_supranuclear_palsy",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 4,
+     "FP": 0,
+     "FN": 4,
+     "TN": 71,
+     "sensitivity": 50.0,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 94.7,
+     "LR_pos": 72.0
+    }
+   ]
+  },
+  {
+   "id": "axial_rigidity",
+   "pattern": "axial rigidity|retrocollis|nuchal (?:rigidity|dystonia)|staring|surprised|pseudobulbar|dysphagi|frontal",
+   "harrison_weights": {
+    "progressive_supranuclear_palsy": 2
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.63,
+    "progressive_supranuclear_palsy": 1.03,
+    "multiple_system_atrophy": 0.21,
+    "corticobasal": -0.37,
+    "drug_induced": 0.06,
+    "wilson_disease": -0.31
+   },
+   "performance": [
+    {
+     "votes_for": "progressive_supranuclear_palsy",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 11,
+     "FP": 14,
+     "FN": 11,
+     "TN": 169,
+     "sensitivity": 50.0,
+     "specificity": 92.3,
+     "PPV": 44.0,
+     "NPV": 93.9,
+     "LR_pos": 6.34
+    },
+    {
+     "votes_for": "progressive_supranuclear_palsy",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 4,
+     "FP": 7,
+     "FN": 4,
+     "TN": 64,
+     "sensitivity": 50.0,
+     "specificity": 90.1,
+     "PPV": 36.4,
+     "NPV": 94.1,
+     "LR_pos": 4.8
+    }
+   ]
+  },
+  {
+   "id": "poor_response",
+   "pattern": "poor(?:ly)? respon|no (?:response|improvement)|unresponsive to|not respon|did not (?:respond|improve)|lack of response",
+   "harrison_weights": {
+    "progressive_supranuclear_palsy": 1,
+    "multiple_system_atrophy": 1,
+    "corticobasal": 1
+   },
+   "fitted_weights": {
+    "parkinson_disease": 0.37,
+    "progressive_supranuclear_palsy": -0.66,
+    "multiple_system_atrophy": 0.41,
+    "corticobasal": -0.28,
+    "drug_induced": 0.24,
+    "wilson_disease": -0.08
+   },
+   "performance": [
+    {
+     "votes_for": "progressive_supranuclear_palsy",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 0,
+     "FP": 20,
+     "FN": 22,
+     "TN": 163,
+     "sensitivity": 0.0,
+     "specificity": 89.1,
+     "PPV": 0.0,
+     "NPV": 88.1,
+     "LR_pos": 0.2
+    },
+    {
+     "votes_for": "progressive_supranuclear_palsy",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 2,
+     "FN": 8,
+     "TN": 69,
+     "sensitivity": 0.0,
+     "specificity": 97.2,
+     "PPV": 0.0,
+     "NPV": 89.6,
+     "LR_pos": 1.6
+    },
+    {
+     "votes_for": "multiple_system_atrophy",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 4,
+     "FP": 16,
+     "FN": 25,
+     "TN": 160,
+     "sensitivity": 13.8,
+     "specificity": 90.9,
+     "PPV": 20.0,
+     "NPV": 86.5,
+     "LR_pos": 1.61
+    },
+    {
+     "votes_for": "multiple_system_atrophy",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 1,
+     "FP": 1,
+     "FN": 4,
+     "TN": 73,
+     "sensitivity": 20.0,
+     "specificity": 98.6,
+     "PPV": 50.0,
+     "NPV": 94.8,
+     "LR_pos": 12.5
+    },
+    {
+     "votes_for": "corticobasal",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 0,
+     "FP": 20,
+     "FN": 13,
+     "TN": 172,
+     "sensitivity": 0.0,
+     "specificity": 89.6,
+     "PPV": 0.0,
+     "NPV": 93.0,
+     "LR_pos": 0.34
+    },
+    {
+     "votes_for": "corticobasal",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 2,
+     "FN": 6,
+     "TN": 71,
+     "sensitivity": 0.0,
+     "specificity": 97.3,
+     "PPV": 0.0,
+     "NPV": 92.2,
+     "LR_pos": 2.11
+    }
+   ]
+  },
+  {
+   "id": "autonomic_failure",
+   "pattern": "orthostatic|postural hypotension|urinary (?:incontinence|retention|urgency|frequency)|erectile|impoten|neurogenic bladder|syncop|anhidrosis|autonomic",
+   "harrison_weights": {
+    "multiple_system_atrophy": 3
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.17,
+    "progressive_supranuclear_palsy": -0.58,
+    "multiple_system_atrophy": 2.35,
+    "corticobasal": -0.92,
+    "drug_induced": -0.42,
+    "wilson_disease": -0.27
+   },
+   "performance": [
+    {
+     "votes_for": "multiple_system_atrophy",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 23,
+     "FP": 18,
+     "FN": 6,
+     "TN": 158,
+     "sensitivity": 79.3,
+     "specificity": 89.8,
+     "PPV": 56.1,
+     "NPV": 96.3,
+     "LR_pos": 7.49
+    },
+    {
+     "votes_for": "multiple_system_atrophy",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 3,
+     "FN": 2,
+     "TN": 71,
+     "sensitivity": 60.0,
+     "specificity": 95.9,
+     "PPV": 50.0,
+     "NPV": 97.3,
+     "LR_pos": 12.5
+    }
+   ]
+  },
+  {
+   "id": "cerebellar",
+   "pattern": "cerebellar|ataxi|dysmetri|scanning speech|wide[- ]based",
+   "harrison_weights": {
+    "multiple_system_atrophy": 2
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.34,
+    "progressive_supranuclear_palsy": 0.19,
+    "multiple_system_atrophy": 1.09,
+    "corticobasal": -0.38,
+    "drug_induced": -0.57,
+    "wilson_disease": 0.01
+   },
+   "performance": [
+    {
+     "votes_for": "multiple_system_atrophy",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 9,
+     "FP": 12,
+     "FN": 20,
+     "TN": 164,
+     "sensitivity": 31.0,
+     "specificity": 93.2,
+     "PPV": 42.9,
+     "NPV": 89.1,
+     "LR_pos": 4.48
+    },
+    {
+     "votes_for": "multiple_system_atrophy",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 6,
+     "FN": 3,
+     "TN": 68,
+     "sensitivity": 40.0,
+     "specificity": 91.9,
+     "PPV": 25.0,
+     "NPV": 95.8,
+     "LR_pos": 4.81
+    }
+   ]
+  },
+  {
+   "id": "msa_extras",
+   "pattern": "stridor|antecollis|pisa syndrome|cold hands|sleep apn|snoring",
+   "harrison_weights": {
+    "multiple_system_atrophy": 2
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.05,
+    "progressive_supranuclear_palsy": -0.5,
+    "multiple_system_atrophy": 0.85,
+    "corticobasal": -0.17,
+    "drug_induced": -0.01,
+    "wilson_disease": -0.11
+   },
+   "performance": [
+    {
+     "votes_for": "multiple_system_atrophy",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 5,
+     "FP": 3,
+     "FN": 24,
+     "TN": 173,
+     "sensitivity": 17.2,
+     "specificity": 98.3,
+     "PPV": 62.5,
+     "NPV": 87.8,
+     "LR_pos": 9.27
+    },
+    {
+     "votes_for": "multiple_system_atrophy",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 2,
+     "FN": 5,
+     "TN": 72,
+     "sensitivity": 0.0,
+     "specificity": 97.3,
+     "PPV": 0.0,
+     "NPV": 93.5,
+     "LR_pos": 2.5
+    }
+   ]
+  },
+  {
+   "id": "apraxia_alien",
+   "pattern": "aprax|alien (?:limb|hand)|useless (?:hand|arm|limb)|cortical sensory|astereognos|agraphesth|clumsiness of (?:the |his |her )?(?:left|right)|levitat",
+   "harrison_weights": {
+    "corticobasal": 3
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.58,
+    "progressive_supranuclear_palsy": -0.59,
+    "multiple_system_atrophy": -0.47,
+    "corticobasal": 2.36,
+    "drug_induced": -0.35,
+    "wilson_disease": -0.37
+   },
+   "performance": [
+    {
+     "votes_for": "corticobasal",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 7,
+     "FP": 1,
+     "FN": 6,
+     "TN": 191,
+     "sensitivity": 53.8,
+     "specificity": 99.5,
+     "PPV": 87.5,
+     "NPV": 97.0,
+     "LR_pos": 68.93
+    },
+    {
+     "votes_for": "corticobasal",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 4,
+     "FP": 2,
+     "FN": 2,
+     "TN": 71,
+     "sensitivity": 66.7,
+     "specificity": 97.3,
+     "PPV": 66.7,
+     "NPV": 97.3,
+     "LR_pos": 19.03
+    }
+   ]
+  },
+  {
+   "id": "cbs_motor",
+   "pattern": "myoclon|dystoni\\w+ (?:posturing )?of (?:the |his |her )?(?:left|right)|asymmetric rigidity|non[- ]?fluent",
+   "harrison_weights": {
+    "corticobasal": 2
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.92,
+    "progressive_supranuclear_palsy": -0.51,
+    "multiple_system_atrophy": 0.17,
+    "corticobasal": 1.5,
+    "drug_induced": 0.28,
+    "wilson_disease": -0.52
+   },
+   "performance": [
+    {
+     "votes_for": "corticobasal",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 5,
+     "FP": 4,
+     "FN": 8,
+     "TN": 188,
+     "sensitivity": 38.5,
+     "specificity": 97.9,
+     "PPV": 55.6,
+     "NPV": 95.9,
+     "LR_pos": 16.85
+    },
+    {
+     "votes_for": "corticobasal",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 3,
+     "FN": 3,
+     "TN": 70,
+     "sensitivity": 50.0,
+     "specificity": 95.9,
+     "PPV": 50.0,
+     "NPV": 95.9,
+     "LR_pos": 10.57
+    }
+   ]
+  },
+  {
+   "id": "offending_drug",
+   "pattern": "haloperidol|risperidone|olanzapine|antipsychotic|neuroleptic|metoclopramide|valproate|valproic|flunarizine|cinnarizine|lithium|schizophreni|bipolar|psychosis|amisulpride|chlorpromazine|quetiapine|aripiprazole|prochlorperazine|sulpiride",
+   "harrison_weights": {
+    "drug_induced": 3
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.11,
+    "progressive_supranuclear_palsy": -0.3,
+    "multiple_system_atrophy": -1.07,
+    "corticobasal": -0.69,
+    "drug_induced": 2.47,
+    "wilson_disease": -0.31
+   },
+   "performance": [
+    {
+     "votes_for": "drug_induced",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 37,
+     "FP": 11,
+     "FN": 13,
+     "TN": 144,
+     "sensitivity": 74.0,
+     "specificity": 92.9,
+     "PPV": 77.1,
+     "NPV": 91.7,
+     "LR_pos": 9.97
+    },
+    {
+     "votes_for": "drug_induced",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 20,
+     "FP": 2,
+     "FN": 7,
+     "TN": 50,
+     "sensitivity": 74.1,
+     "specificity": 96.2,
+     "PPV": 90.9,
+     "NPV": 87.7,
+     "LR_pos": 15.52
+    }
+   ]
+  },
+  {
+   "id": "symmetric_subacute",
+   "pattern": "symmetr|bilateral|(?:weeks|months) after (?:starting|initiation)|fever|akathisi|oro-?facial|lip smacking",
+   "harrison_weights": {
+    "drug_induced": 1
+   },
+   "fitted_weights": {
+    "parkinson_disease": 0.02,
+    "progressive_supranuclear_palsy": 0.22,
+    "multiple_system_atrophy": -0.11,
+    "corticobasal": -0.49,
+    "drug_induced": 0.71,
+    "wilson_disease": -0.36
+   },
+   "performance": [
+    {
+     "votes_for": "drug_induced",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 23,
+     "FP": 44,
+     "FN": 27,
+     "TN": 111,
+     "sensitivity": 46.0,
+     "specificity": 71.6,
+     "PPV": 34.3,
+     "NPV": 80.4,
+     "LR_pos": 1.62
+    },
+    {
+     "votes_for": "drug_induced",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 15,
+     "FN": 13,
+     "TN": 37,
+     "sensitivity": 51.9,
+     "specificity": 71.2,
+     "PPV": 48.3,
+     "NPV": 74.0,
+     "LR_pos": 1.77
+    }
+   ]
+  },
+  {
+   "id": "young",
+   "pattern": "\\b(?:[5-9]|1\\d|2\\d|3\\d)[- ]year[- ]old",
+   "harrison_weights": {
+    "wilson_disease": 3
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.34,
+    "progressive_supranuclear_palsy": -1.06,
+    "multiple_system_atrophy": -0.6,
+    "corticobasal": -0.94,
+    "drug_induced": 0.79,
+    "wilson_disease": 2.14
+   },
+   "performance": [
+    {
+     "votes_for": "wilson_disease",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 16,
+     "FP": 28,
+     "FN": 8,
+     "TN": 153,
+     "sensitivity": 66.7,
+     "specificity": 84.5,
+     "PPV": 36.4,
+     "NPV": 95.0,
+     "LR_pos": 4.21
+    },
+    {
+     "votes_for": "wilson_disease",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 18,
+     "FN": 3,
+     "TN": 50,
+     "sensitivity": 72.7,
+     "specificity": 73.5,
+     "PPV": 30.8,
+     "NPV": 94.3,
+     "LR_pos": 2.64
+    }
+   ]
+  },
+  {
+   "id": "liver",
+   "pattern": "liver|hepat|cirrhosis|jaundice|splenomegal|ascites|transaminase|thrombocytop",
+   "harrison_weights": {
+    "wilson_disease": 3
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.37,
+    "progressive_supranuclear_palsy": -0.75,
+    "multiple_system_atrophy": -0.56,
+    "corticobasal": -0.73,
+    "drug_induced": 0.35,
+    "wilson_disease": 2.06
+   },
+   "performance": [
+    {
+     "votes_for": "wilson_disease",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 10,
+     "FP": 9,
+     "FN": 14,
+     "TN": 172,
+     "sensitivity": 41.7,
+     "specificity": 95.0,
+     "PPV": 52.6,
+     "NPV": 92.5,
+     "LR_pos": 8.05
+    },
+    {
+     "votes_for": "wilson_disease",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 4,
+     "FN": 6,
+     "TN": 64,
+     "sensitivity": 45.5,
+     "specificity": 94.1,
+     "PPV": 55.6,
+     "NPV": 91.4,
+     "LR_pos": 7.03
+    }
+   ]
+  },
+  {
+   "id": "wilson_neuro",
+   "pattern": "dysarthri|drool|dystoni|wing[- ]beating|risus|psychiatric|school performance|handwriting|behaviou?r|chore|consanguin|sibling",
+   "harrison_weights": {
+    "wilson_disease": 2
+   },
+   "fitted_weights": {
+    "parkinson_disease": -0.74,
+    "progressive_supranuclear_palsy": -0.0,
+    "multiple_system_atrophy": -0.64,
+    "corticobasal": 0.75,
+    "drug_induced": -0.04,
+    "wilson_disease": 0.67
+   },
+   "performance": [
+    {
+     "votes_for": "wilson_disease",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 18,
+     "FP": 73,
+     "FN": 6,
+     "TN": 108,
+     "sensitivity": 75.0,
+     "specificity": 59.7,
+     "PPV": 19.8,
+     "NPV": 94.7,
+     "LR_pos": 1.83
+    },
+    {
+     "votes_for": "wilson_disease",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 6,
+     "FP": 33,
+     "FN": 5,
+     "TN": 35,
+     "sensitivity": 54.5,
+     "specificity": 51.5,
+     "PPV": 15.4,
+     "NPV": 87.5,
+     "LR_pos": 1.12
+    }
+   ]
+  }
+ ],
+ "decision": "v1: add harrison_weights of every rule whose pattern is present and not negated; highest total wins; ties go to the commoner diagnosis; zero total = no call. v2: logistic model in models_v2.json over rules plus mined markers.",
+ "test_results": {
+  "title": "Parkinsonism: Parkinson disease or an atypical or secondary cause",
+  "source": "Harrison 21e Ch 435 (differential diagnosis of parkinsonism; features suggesting atypical parkinsonism)",
+  "n_train": 205,
+  "train_counts": {
+   "drug_induced": 50,
+   "parkinson_disease": 67,
+   "progressive_supranuclear_palsy": 22,
+   "multiple_system_atrophy": 29,
+   "wilson_disease": 24,
+   "corticobasal": 13
+  },
+  "n_mined_markers": 168,
+  "v1_harrison_rules": {
+   "pmc_heldout": {
+    "n": 79,
+    "no_call": 4,
+    "accuracy": 60.8,
+    "classes": {
+     "parkinson_disease": {
+      "n": 22,
+      "TP": 13,
+      "FP": 6,
+      "FN": 9,
+      "TN": 51,
+      "sensitivity": 59.1,
+      "sens_CI95": [
+       38.7,
+       76.7
+      ],
+      "specificity": 89.5,
+      "spec_CI95": [
+       78.9,
+       95.1
+      ],
+      "PPV": 68.4,
+      "PPV_CI95": [
+       46.0,
+       84.6
+      ],
+      "NPV": 85.0,
+      "NPV_CI95": [
+       73.9,
+       91.9
+      ]
+     },
+     "progressive_supranuclear_palsy": {
+      "n": 8,
+      "TP": 5,
+      "FP": 3,
+      "FN": 3,
+      "TN": 68,
+      "sensitivity": 62.5,
+      "sens_CI95": [
+       30.6,
+       86.3
+      ],
+      "specificity": 95.8,
+      "spec_CI95": [
+       88.3,
+       98.6
+      ],
+      "PPV": 62.5,
+      "PPV_CI95": [
+       30.6,
+       86.3
+      ],
+      "NPV": 95.8,
+      "NPV_CI95": [
+       88.3,
+       98.6
+      ]
+     },
+     "multiple_system_atrophy": {
+      "n": 5,
+      "TP": 1,
+      "FP": 3,
+      "FN": 4,
+      "TN": 71,
+      "sensitivity": 20.0,
+      "sens_CI95": [
+       3.6,
+       62.4
+      ],
+      "specificity": 95.9,
+      "spec_CI95": [
+       88.7,
+       98.6
+      ],
+      "PPV": 25.0,
+      "PPV_CI95": [
+       4.6,
+       69.9
+      ],
+      "NPV": 94.7,
+      "NPV_CI95": [
+       87.1,
+       97.9
+      ]
+     },
+     "corticobasal": {
+      "n": 6,
+      "TP": 5,
+      "FP": 1,
+      "FN": 1,
+      "TN": 72,
+      "sensitivity": 83.3,
+      "sens_CI95": [
+       43.6,
+       97.0
+      ],
+      "specificity": 98.6,
+      "spec_CI95": [
+       92.6,
+       99.8
+      ],
+      "PPV": 83.3,
+      "PPV_CI95": [
+       43.6,
+       97.0
+      ],
+      "NPV": 98.6,
+      "NPV_CI95": [
+       92.6,
+       99.8
+      ]
+     },
+     "drug_induced": {
+      "n": 27,
+      "TP": 14,
+      "FP": 0,
+      "FN": 13,
+      "TN": 52,
+      "sensitivity": 51.9,
+      "sens_CI95": [
+       34.0,
+       69.3
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       93.1,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       78.5,
+       100.0
+      ],
+      "NPV": 80.0,
+      "NPV_CI95": [
+       68.7,
+       87.9
+      ]
+     },
+     "wilson_disease": {
+      "n": 11,
+      "TP": 10,
+      "FP": 14,
+      "FN": 1,
+      "TN": 54,
+      "sensitivity": 90.9,
+      "sens_CI95": [
+       62.3,
+       98.4
+      ],
+      "specificity": 79.4,
+      "spec_CI95": [
+       68.4,
+       87.3
+      ],
+      "PPV": 41.7,
+      "PPV_CI95": [
+       24.5,
+       61.2
+      ],
+      "NPV": 98.2,
+      "NPV_CI95": [
+       90.4,
+       99.7
+      ]
+     }
+    },
+    "macro_sensitivity": 61.3
+   },
+   "medqa": {
+    "n": 8,
+    "no_call": 0,
+    "accuracy": 87.5,
+    "classes": {
+     "parkinson_disease": {
+      "n": 2,
+      "TP": 1,
+      "FP": 0,
+      "FN": 1,
+      "TN": 6,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       9.5,
+       90.5
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 85.7,
+      "NPV_CI95": [
+       48.7,
+       97.4
+      ]
+     },
+     "progressive_supranuclear_palsy": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 8,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       67.6,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       67.6,
+       100.0
+      ]
+     },
+     "multiple_system_atrophy": {
+      "n": 2,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       34.2,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       34.2,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     },
+     "corticobasal": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 8,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       67.6,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       67.6,
+       100.0
+      ]
+     },
+     "drug_induced": {
+      "n": 3,
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 4,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 80.0,
+      "spec_CI95": [
+       37.6,
+       96.4
+      ],
+      "PPV": 75.0,
+      "PPV_CI95": [
+       30.1,
+       95.4
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       51.0,
+       100.0
+      ]
+     },
+     "wilson_disease": {
+      "n": 1,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "TN": 7,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       20.7,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       64.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       64.6,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 87.5
+   },
+   "pmc_train": {
+    "n": 205,
+    "no_call": 10,
+    "accuracy": 57.1,
+    "classes": {
+     "parkinson_disease": {
+      "n": 67,
+      "TP": 35,
+      "FP": 18,
+      "FN": 32,
+      "TN": 120,
+      "sensitivity": 52.2,
+      "sens_CI95": [
+       40.5,
+       63.7
+      ],
+      "specificity": 87.0,
+      "spec_CI95": [
+       80.3,
+       91.6
+      ],
+      "PPV": 66.0,
+      "PPV_CI95": [
+       52.6,
+       77.3
+      ],
+      "NPV": 78.9,
+      "NPV_CI95": [
+       71.8,
+       84.7
+      ]
+     },
+     "progressive_supranuclear_palsy": {
+      "n": 22,
+      "TP": 14,
+      "FP": 7,
+      "FN": 8,
+      "TN": 176,
+      "sensitivity": 63.6,
+      "sens_CI95": [
+       43.0,
+       80.3
+      ],
+      "specificity": 96.2,
+      "spec_CI95": [
+       92.3,
+       98.1
+      ],
+      "PPV": 66.7,
+      "PPV_CI95": [
+       45.4,
+       82.8
+      ],
+      "NPV": 95.7,
+      "NPV_CI95": [
+       91.7,
+       97.8
+      ]
+     },
+     "multiple_system_atrophy": {
+      "n": 29,
+      "TP": 18,
+      "FP": 7,
+      "FN": 11,
+      "TN": 169,
+      "sensitivity": 62.1,
+      "sens_CI95": [
+       44.0,
+       77.3
+      ],
+      "specificity": 96.0,
+      "spec_CI95": [
+       92.0,
+       98.1
+      ],
+      "PPV": 72.0,
+      "PPV_CI95": [
+       52.4,
+       85.7
+      ],
+      "NPV": 93.9,
+      "NPV_CI95": [
+       89.4,
+       96.6
+      ]
+     },
+     "corticobasal": {
+      "n": 13,
+      "TP": 6,
+      "FP": 1,
+      "FN": 7,
+      "TN": 191,
+      "sensitivity": 46.2,
+      "sens_CI95": [
+       23.2,
+       70.9
+      ],
+      "specificity": 99.5,
+      "spec_CI95": [
+       97.1,
+       99.9
+      ],
+      "PPV": 85.7,
+      "PPV_CI95": [
+       48.7,
+       97.4
+      ],
+      "NPV": 96.5,
+      "NPV_CI95": [
+       92.9,
+       98.3
+      ]
+     },
+     "drug_induced": {
+      "n": 50,
+      "TP": 21,
+      "FP": 11,
+      "FN": 29,
+      "TN": 144,
+      "sensitivity": 42.0,
+      "sens_CI95": [
+       29.4,
+       55.8
+      ],
+      "specificity": 92.9,
+      "spec_CI95": [
+       87.7,
+       96.0
+      ],
+      "PPV": 65.6,
+      "PPV_CI95": [
+       48.3,
+       79.6
+      ],
+      "NPV": 83.2,
+      "NPV_CI95": [
+       77.0,
+       88.1
+      ]
+     },
+     "wilson_disease": {
+      "n": 24,
+      "TP": 23,
+      "FP": 34,
+      "FN": 1,
+      "TN": 147,
+      "sensitivity": 95.8,
+      "sens_CI95": [
+       79.8,
+       99.3
+      ],
+      "specificity": 81.2,
+      "spec_CI95": [
+       74.9,
+       86.2
+      ],
+      "PPV": 40.4,
+      "PPV_CI95": [
+       28.6,
+       53.3
+      ],
+      "NPV": 99.3,
+      "NPV_CI95": [
+       96.3,
+       99.9
+      ]
+     }
+    },
+    "macro_sensitivity": 60.3
+   }
+  },
+  "v1b_harrison_rules_reweighted": {
+   "pmc_heldout": {
+    "n": 79,
+    "no_call": 0,
+    "accuracy": 72.2,
+    "classes": {
+     "parkinson_disease": {
+      "n": 22,
+      "TP": 15,
+      "FP": 4,
+      "FN": 7,
+      "TN": 53,
+      "sensitivity": 68.2,
+      "sens_CI95": [
+       47.3,
+       83.6
+      ],
+      "specificity": 93.0,
+      "spec_CI95": [
+       83.3,
+       97.2
+      ],
+      "PPV": 78.9,
+      "PPV_CI95": [
+       56.7,
+       91.5
+      ],
+      "NPV": 88.3,
+      "NPV_CI95": [
+       77.8,
+       94.2
+      ]
+     },
+     "progressive_supranuclear_palsy": {
+      "n": 8,
+      "TP": 5,
+      "FP": 3,
+      "FN": 3,
+      "TN": 68,
+      "sensitivity": 62.5,
+      "sens_CI95": [
+       30.6,
+       86.3
+      ],
+      "specificity": 95.8,
+      "spec_CI95": [
+       88.3,
+       98.6
+      ],
+      "PPV": 62.5,
+      "PPV_CI95": [
+       30.6,
+       86.3
+      ],
+      "NPV": 95.8,
+      "NPV_CI95": [
+       88.3,
+       98.6
+      ]
+     },
+     "multiple_system_atrophy": {
+      "n": 5,
+      "TP": 3,
+      "FP": 1,
+      "FN": 2,
+      "TN": 73,
+      "sensitivity": 60.0,
+      "sens_CI95": [
+       23.1,
+       88.2
+      ],
+      "specificity": 98.6,
+      "spec_CI95": [
+       92.7,
+       99.8
+      ],
+      "PPV": 75.0,
+      "PPV_CI95": [
+       30.1,
+       95.4
+      ],
+      "NPV": 97.3,
+      "NPV_CI95": [
+       90.8,
+       99.3
+      ]
+     },
+     "corticobasal": {
+      "n": 6,
+      "TP": 5,
+      "FP": 5,
+      "FN": 1,
+      "TN": 68,
+      "sensitivity": 83.3,
+      "sens_CI95": [
+       43.6,
+       97.0
+      ],
+      "specificity": 93.2,
+      "spec_CI95": [
+       84.9,
+       97.0
+      ],
+      "PPV": 50.0,
+      "PPV_CI95": [
+       23.7,
+       76.3
+      ],
+      "NPV": 98.6,
+      "NPV_CI95": [
+       92.2,
+       99.7
+      ]
+     },
+     "drug_induced": {
+      "n": 27,
+      "TP": 20,
+      "FP": 2,
+      "FN": 7,
+      "TN": 50,
+      "sensitivity": 74.1,
+      "sens_CI95": [
+       55.3,
+       86.8
+      ],
+      "specificity": 96.2,
+      "spec_CI95": [
+       87.0,
+       98.9
+      ],
+      "PPV": 90.9,
+      "PPV_CI95": [
+       72.2,
+       97.5
+      ],
+      "NPV": 87.7,
+      "NPV_CI95": [
+       76.8,
+       93.9
+      ]
+     },
+     "wilson_disease": {
+      "n": 11,
+      "TP": 9,
+      "FP": 7,
+      "FN": 2,
+      "TN": 61,
+      "sensitivity": 81.8,
+      "sens_CI95": [
+       52.3,
+       94.9
+      ],
+      "specificity": 89.7,
+      "spec_CI95": [
+       80.2,
+       94.9
+      ],
+      "PPV": 56.2,
+      "PPV_CI95": [
+       33.2,
+       76.9
+      ],
+      "NPV": 96.8,
+      "NPV_CI95": [
+       89.1,
+       99.1
+      ]
+     }
+    },
+    "macro_sensitivity": 71.7
+   },
+   "medqa": {
+    "n": 8,
+    "no_call": 0,
+    "accuracy": 87.5,
+    "classes": {
+     "parkinson_disease": {
+      "n": 2,
+      "TP": 1,
+      "FP": 0,
+      "FN": 1,
+      "TN": 6,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       9.5,
+       90.5
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 85.7,
+      "NPV_CI95": [
+       48.7,
+       97.4
+      ]
+     },
+     "progressive_supranuclear_palsy": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 8,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       67.6,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       67.6,
+       100.0
+      ]
+     },
+     "multiple_system_atrophy": {
+      "n": 2,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       34.2,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       34.2,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     },
+     "corticobasal": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 8,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       67.6,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       67.6,
+       100.0
+      ]
+     },
+     "drug_induced": {
+      "n": 3,
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 4,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 80.0,
+      "spec_CI95": [
+       37.6,
+       96.4
+      ],
+      "PPV": 75.0,
+      "PPV_CI95": [
+       30.1,
+       95.4
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       51.0,
+       100.0
+      ]
+     },
+     "wilson_disease": {
+      "n": 1,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "TN": 7,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       20.7,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       64.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       64.6,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 87.5
+   }
+  },
+  "v2_data_tuned": {
+   "pmc_heldout": {
+    "n": 79,
+    "no_call": 0,
+    "accuracy": 83.5,
+    "classes": {
+     "parkinson_disease": {
+      "n": 22,
+      "TP": 21,
+      "FP": 8,
+      "FN": 1,
+      "TN": 49,
+      "sensitivity": 95.5,
+      "sens_CI95": [
+       78.2,
+       99.2
+      ],
+      "specificity": 86.0,
+      "spec_CI95": [
+       74.7,
+       92.7
+      ],
+      "PPV": 72.4,
+      "PPV_CI95": [
+       54.3,
+       85.3
+      ],
+      "NPV": 98.0,
+      "NPV_CI95": [
+       89.5,
+       99.6
+      ]
+     },
+     "progressive_supranuclear_palsy": {
+      "n": 8,
+      "TP": 6,
+      "FP": 1,
+      "FN": 2,
+      "TN": 70,
+      "sensitivity": 75.0,
+      "sens_CI95": [
+       40.9,
+       92.9
+      ],
+      "specificity": 98.6,
+      "spec_CI95": [
+       92.4,
+       99.8
+      ],
+      "PPV": 85.7,
+      "PPV_CI95": [
+       48.7,
+       97.4
+      ],
+      "NPV": 97.2,
+      "NPV_CI95": [
+       90.4,
+       99.2
+      ]
+     },
+     "multiple_system_atrophy": {
+      "n": 5,
+      "TP": 4,
+      "FP": 1,
+      "FN": 1,
+      "TN": 73,
+      "sensitivity": 80.0,
+      "sens_CI95": [
+       37.6,
+       96.4
+      ],
+      "specificity": 98.6,
+      "spec_CI95": [
+       92.7,
+       99.8
+      ],
+      "PPV": 80.0,
+      "PPV_CI95": [
+       37.6,
+       96.4
+      ],
+      "NPV": 98.6,
+      "NPV_CI95": [
+       92.7,
+       99.8
+      ]
+     },
+     "corticobasal": {
+      "n": 6,
+      "TP": 4,
+      "FP": 1,
+      "FN": 2,
+      "TN": 72,
+      "sensitivity": 66.7,
+      "sens_CI95": [
+       30.0,
+       90.3
+      ],
+      "specificity": 98.6,
+      "spec_CI95": [
+       92.6,
+       99.8
+      ],
+      "PPV": 80.0,
+      "PPV_CI95": [
+       37.6,
+       96.4
+      ],
+      "NPV": 97.3,
+      "NPV_CI95": [
+       90.7,
+       99.3
+      ]
+     },
+     "drug_induced": {
+      "n": 27,
+      "TP": 23,
+      "FP": 2,
+      "FN": 4,
+      "TN": 50,
+      "sensitivity": 85.2,
+      "sens_CI95": [
+       67.5,
+       94.1
+      ],
+      "specificity": 96.2,
+      "spec_CI95": [
+       87.0,
+       98.9
+      ],
+      "PPV": 92.0,
+      "PPV_CI95": [
+       75.0,
+       97.8
+      ],
+      "NPV": 92.6,
+      "NPV_CI95": [
+       82.4,
+       97.1
+      ]
+     },
+     "wilson_disease": {
+      "n": 11,
+      "TP": 8,
+      "FP": 0,
+      "FN": 3,
+      "TN": 68,
+      "sensitivity": 72.7,
+      "sens_CI95": [
+       43.4,
+       90.3
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       94.7,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       67.6,
+       100.0
+      ],
+      "NPV": 95.8,
+      "NPV_CI95": [
+       88.3,
+       98.6
+      ]
+     }
+    },
+    "macro_sensitivity": 79.2
+   },
+   "medqa": {
+    "n": 8,
+    "no_call": 0,
+    "accuracy": 100.0,
+    "classes": {
+     "parkinson_disease": {
+      "n": 2,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       34.2,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       34.2,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     },
+     "progressive_supranuclear_palsy": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 8,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       67.6,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       67.6,
+       100.0
+      ]
+     },
+     "multiple_system_atrophy": {
+      "n": 2,
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       34.2,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       34.2,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     },
+     "corticobasal": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 8,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       67.6,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       67.6,
+       100.0
+      ]
+     },
+     "drug_induced": {
+      "n": 3,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "TN": 5,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       56.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       43.8,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       56.6,
+       100.0
+      ]
+     },
+     "wilson_disease": {
+      "n": 1,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "TN": 7,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       20.7,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       64.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       64.6,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 100.0
+   }
+  }
+ },
+ "top_mined_markers": {
+  "parkinson_disease": [
+   {
+    "marker": "RULE:pd_core",
+    "weight": 0.32
+   },
+   {
+    "marker": "slowness",
+    "weight": 0.32,
+    "TP": 9,
+    "FP": 4,
+    "sens": 13.4,
+    "PPV": 69.2,
+    "LR_pos": 4.32
+   },
+   {
+    "marker": "despite",
+    "weight": 0.28,
+    "TP": 7,
+    "FP": 4,
+    "sens": 10.4,
+    "PPV": 63.6,
+    "LR_pos": 3.41
+   },
+   {
+    "marker": "times",
+    "weight": 0.26,
+    "TP": 12,
+    "FP": 9,
+    "sens": 17.9,
+    "PPV": 57.1,
+    "LR_pos": 2.69
+   },
+   {
+    "marker": "complained",
+    "weight": 0.25,
+    "TP": 8,
+    "FP": 5,
+    "sens": 11.9,
+    "PPV": 61.5,
+    "LR_pos": 3.16
+   },
+   {
+    "marker": "controlled",
+    "weight": 0.25,
+    "TP": 10,
+    "FP": 3,
+    "sens": 14.9,
+    "PPV": 76.9,
+    "LR_pos": 6.13
+   },
+   {
+    "marker": "twice",
+    "weight": 0.24,
+    "TP": 8,
+    "FP": 6,
+    "sens": 11.9,
+    "PPV": 57.1,
+    "LR_pos": 2.67
+   },
+   {
+    "marker": "dyskinesia",
+    "weight": 0.23,
+    "TP": 10,
+    "FP": 4,
+    "sens": 14.9,
+    "PPV": 71.4,
+    "LR_pos": 4.77
+   },
+   {
+    "marker": "off",
+    "weight": 0.21,
+    "TP": 7,
+    "FP": 3,
+    "sens": 10.4,
+    "PPV": 70.0,
+    "LR_pos": 4.38
+   },
+   {
+    "marker": "resting",
+    "weight": 0.21,
+    "TP": 13,
+    "FP": 8,
+    "sens": 19.4,
+    "PPV": 61.9,
+    "LR_pos": 3.25
+   },
+   {
+    "marker": "followed",
+    "weight": 0.21,
+    "TP": 8,
+    "FP": 4,
+    "sens": 11.9,
+    "PPV": 66.7,
+    "LR_pos": 3.86
+   },
+   {
+    "marker": "period",
+    "weight": 0.2,
+    "TP": 10,
+    "FP": 5,
+    "sens": 14.9,
+    "PPV": 66.7,
+    "LR_pos": 3.9
+   },
+   {
+    "marker": "course",
+    "weight": 0.19,
+    "TP": 7,
+    "FP": 5,
+    "sens": 10.4,
+    "PPV": 58.3,
+    "LR_pos": 2.79
+   },
+   {
+    "marker": "standing",
+    "weight": 0.19,
+    "TP": 8,
+    "FP": 6,
+    "sens": 11.9,
+    "PPV": 57.1,
+    "LR_pos": 2.67
+   },
+   {
+    "marker": "RULE:good_response",
+    "weight": 0.19
+   },
+   {
+    "marker": "age",
+    "weight": 0.18
+   },
+   {
+    "marker": "parkinsonian",
+    "weight": 0.17,
+    "TP": 6,
+    "FP": 4,
+    "sens": 9.0,
+    "PPV": 60.0,
+    "LR_pos": 2.95
+   },
+   {
+    "marker": "mini-mental",
+    "weight": 0.16,
+    "TP": 6,
+    "FP": 3,
+    "sens": 9.0,
+    "PPV": 66.7,
+    "LR_pos": 3.8
+   },
+   {
+    "marker": "freezing",
+    "weight": 0.16,
+    "TP": 7,
+    "FP": 2,
+    "sens": 10.4,
+    "PPV": 77.8,
+    "LR_pos": 6.13
+   },
+   {
+    "marker": "yahr",
+    "weight": 0.16,
+    "TP": 8,
+    "FP": 1,
+    "sens": 11.9,
+    "PPV": 88.9,
+    "LR_pos": 11.58
+   },
+   {
+    "marker": "hoehn",
+    "weight": 0.16,
+    "TP": 8,
+    "FP": 1,
+    "sens": 11.9,
+    "PPV": 88.9,
+    "LR_pos": 11.58
+   },
+   {
+    "marker": "hoehn yahr",
+    "weight": 0.16,
+    "TP": 8,
+    "FP": 1,
+    "sens": 11.9,
+    "PPV": 88.9,
+    "LR_pos": 11.58
+   },
+   {
+    "marker": "RULE:rest_tremor",
+    "weight": 0.16
+   },
+   {
+    "marker": "beats minute",
+    "weight": 0.15
+   },
+   {
+    "marker": "motor symptoms",
+    "weight": 0.15,
+    "TP": 7,
+    "FP": 3,
+    "sens": 10.4,
+    "PPV": 70.0,
+    "LR_pos": 4.38
+   }
+  ],
+  "progressive_supranuclear_palsy": [
+   {
+    "marker": "RULE:early_falls",
+    "weight": 0.66
+   },
+   {
+    "marker": "falls",
+    "weight": 0.66,
+    "TP": 15,
+    "FP": 19,
+    "sens": 68.2,
+    "PPV": 44.1,
+    "LR_pos": 6.36
+   },
+   {
+    "marker": "difficulty",
+    "weight": 0.53,
+    "TP": 12,
+    "FP": 30,
+    "sens": 54.5,
+    "PPV": 28.6,
+    "LR_pos": 3.28
+   },
+   {
+    "marker": "slow",
+    "weight": 0.45,
+    "TP": 9,
+    "FP": 13,
+    "sens": 40.9,
+    "PPV": 40.9,
+    "LR_pos": 5.63
+   },
+   {
+    "marker": "RULE:axial_rigidity",
+    "weight": 0.38
+   },
+   {
+    "marker": "vertical",
+    "weight": 0.34,
+    "TP": 8,
+    "FP": 3,
+    "sens": 36.4,
+    "PPV": 72.7,
+    "LR_pos": 19.43
+   },
+   {
+    "marker": "memory",
+    "weight": 0.33,
+    "TP": 8,
+    "FP": 16,
+    "sens": 36.4,
+    "PPV": 33.3,
+    "LR_pos": 4.12
+   },
+   {
+    "marker": "parkinsonism",
+    "weight": 0.3,
+    "TP": 5,
+    "FP": 17,
+    "sens": 22.7,
+    "PPV": 22.7,
+    "LR_pos": 2.51
+   },
+   {
+    "marker": "gaze",
+    "weight": 0.3,
+    "TP": 7,
+    "FP": 5,
+    "sens": 31.8,
+    "PPV": 58.3,
+    "LR_pos": 10.91
+   },
+   {
+    "marker": "instability",
+    "weight": 0.26,
+    "TP": 8,
+    "FP": 11,
+    "sens": 36.4,
+    "PPV": 42.1,
+    "LR_pos": 5.91
+   },
+   {
+    "marker": "progressed",
+    "weight": 0.25,
+    "TP": 5,
+    "FP": 11,
+    "sens": 22.7,
+    "PPV": 31.2,
+    "LR_pos": 3.83
+   },
+   {
+    "marker": "RULE:vertical_gaze",
+    "weight": 0.24
+   },
+   {
+    "marker": "postural",
+    "weight": 0.23,
+    "TP": 10,
+    "FP": 21,
+    "sens": 45.5,
+    "PPV": 32.3,
+    "LR_pos": 3.91
+   },
+   {
+    "marker": "frequent falls",
+    "weight": 0.22,
+    "TP": 6,
+    "FP": 4,
+    "sens": 27.3,
+    "PPV": 60.0,
+    "LR_pos": 11.56
+   },
+   {
+    "marker": "neck",
+    "weight": 0.2,
+    "TP": 6,
+    "FP": 11,
+    "sens": 27.3,
+    "PPV": 35.3,
+    "LR_pos": 4.52
+   },
+   {
+    "marker": "dysphagia",
+    "weight": 0.2,
+    "TP": 7,
+    "FP": 7,
+    "sens": 31.8,
+    "PPV": 50.0,
+    "LR_pos": 8.0
+   },
+   {
+    "marker": "postural instability",
+    "weight": 0.18,
+    "TP": 6,
+    "FP": 6,
+    "sens": 27.3,
+    "PPV": 50.0,
+    "LR_pos": 8.0
+   },
+   {
+    "marker": "reflexes",
+    "weight": 0.16,
+    "TP": 5,
+    "FP": 14,
+    "sens": 22.7,
+    "PPV": 26.3,
+    "LR_pos": 3.03
+   },
+   {
+    "marker": "dysarthria",
+    "weight": 0.16
+   },
+   {
+    "marker": "saccades",
+    "weight": 0.16,
+    "TP": 5,
+    "FP": 3,
+    "sens": 22.7,
+    "PPV": 62.5,
+    "LR_pos": 12.57
+   },
+   {
+    "marker": "RULE:symmetric_subacute",
+    "weight": 0.15
+   },
+   {
+    "marker": "muscular",
+    "weight": 0.13
+   },
+   {
+    "marker": "resting",
+    "weight": 0.12
+   },
+   {
+    "marker": "home",
+    "weight": 0.11
+   },
+   {
+    "marker": "slowness",
+    "weight": 0.11
+   }
+  ],
+  "multiple_system_atrophy": [
+   {
+    "marker": "urinary",
+    "weight": 0.58,
+    "TP": 22,
+    "FP": 16,
+    "sens": 75.9,
+    "PPV": 57.9,
+    "LR_pos": 8.05
+   },
+   {
+    "marker": "RULE:autonomic_failure",
+    "weight": 0.57
+   },
+   {
+    "marker": "orthostatic",
+    "weight": 0.4,
+    "TP": 11,
+    "FP": 6,
+    "sens": 37.9,
+    "PPV": 64.7,
+    "LR_pos": 10.44
+   },
+   {
+    "marker": "caucasian",
+    "weight": 0.36,
+    "TP": 10,
+    "FP": 9,
+    "sens": 34.5,
+    "PPV": 52.6,
+    "LR_pos": 6.52
+   },
+   {
+    "marker": "year-old caucasian",
+    "weight": 0.34,
+    "TP": 9,
+    "FP": 7,
+    "sens": 31.0,
+    "PPV": 56.2,
+    "LR_pos": 7.47
+   },
+   {
+    "marker": "age",
+    "weight": 0.33,
+    "TP": 14,
+    "FP": 33,
+    "sens": 48.3,
+    "PPV": 29.8,
+    "LR_pos": 2.55
+   },
+   {
+    "marker": "rbd",
+    "weight": 0.33,
+    "TP": 8,
+    "FP": 0,
+    "sens": 27.6,
+    "PPV": 100.0,
+    "LR_pos": 100.3
+   },
+   {
+    "marker": "incontinence",
+    "weight": 0.32,
+    "TP": 14,
+    "FP": 12,
+    "sens": 48.3,
+    "PPV": 53.8,
+    "LR_pos": 6.84
+   },
+   {
+    "marker": "RULE:cerebellar",
+    "weight": 0.32
+   },
+   {
+    "marker": "pressure",
+    "weight": 0.3
+   },
+   {
+    "marker": "RULE:pd_nonmotor",
+    "weight": 0.3
+   },
+   {
+    "marker": "hypotension",
+    "weight": 0.29,
+    "TP": 11,
+    "FP": 7,
+    "sens": 37.9,
+    "PPV": 61.1,
+    "LR_pos": 9.05
+   },
+   {
+    "marker": "difficulties",
+    "weight": 0.28,
+    "TP": 8,
+    "FP": 15,
+    "sens": 27.6,
+    "PPV": 34.8,
+    "LR_pos": 3.24
+   },
+   {
+    "marker": "respiratory",
+    "weight": 0.25
+   },
+   {
+    "marker": "dizziness",
+    "weight": 0.24,
+    "TP": 6,
+    "FP": 8,
+    "sens": 20.7,
+    "PPV": 42.9,
+    "LR_pos": 4.51
+   },
+   {
+    "marker": "disturbance",
+    "weight": 0.22
+   },
+   {
+    "marker": "muscle strength",
+    "weight": 0.21,
+    "TP": 5,
+    "FP": 3,
+    "sens": 17.2,
+    "PPV": 62.5,
+    "LR_pos": 9.27
+   },
+   {
+    "marker": "orthostatic hypotension",
+    "weight": 0.21,
+    "TP": 8,
+    "FP": 4,
+    "sens": 27.6,
+    "PPV": 66.7,
+    "LR_pos": 11.14
+   },
+   {
+    "marker": "motor symptoms",
+    "weight": 0.2
+   },
+   {
+    "marker": "strength",
+    "weight": 0.2,
+    "TP": 5,
+    "FP": 5,
+    "sens": 17.2,
+    "PPV": 50.0,
+    "LR_pos": 5.9
+   },
+   {
+    "marker": "RULE:good_response",
+    "weight": 0.2
+   },
+   {
+    "marker": "part",
+    "weight": 0.19
+   },
+   {
+    "marker": "visual hallucinations",
+    "weight": 0.18,
+    "TP": 6,
+    "FP": 4,
+    "sens": 20.7,
+    "PPV": 60.0,
+    "LR_pos": 8.52
+   },
+   {
+    "marker": "constipation",
+    "weight": 0.17,
+    "TP": 5,
+    "FP": 5,
+    "sens": 17.2,
+    "PPV": 50.0,
+    "LR_pos": 5.9
+   },
+   {
+    "marker": "falls",
+    "weight": 0.17,
+    "TP": 10,
+    "FP": 24,
+    "sens": 34.5,
+    "PPV": 29.4,
+    "LR_pos": 2.53
+   }
+  ],
+  "corticobasal": [
+   {
+    "marker": "syndrome",
+    "weight": 0.64,
+    "TP": 10,
+    "FP": 9,
+    "sens": 76.9,
+    "PPV": 52.6,
+    "LR_pos": 15.24
+   },
+   {
+    "marker": "memory",
+    "weight": 0.56,
+    "TP": 8,
+    "FP": 16,
+    "sens": 61.5,
+    "PPV": 33.3,
+    "LR_pos": 7.1
+   },
+   {
+    "marker": "apraxia",
+    "weight": 0.55,
+    "TP": 8,
+    "FP": 2,
+    "sens": 61.5,
+    "PPV": 80.0,
+    "LR_pos": 46.87
+   },
+   {
+    "marker": "RULE:apraxia_alien",
+    "weight": 0.51
+   },
+   {
+    "marker": "present",
+    "weight": 0.47,
+    "TP": 6,
+    "FP": 14,
+    "sens": 46.2,
+    "PPV": 30.0,
+    "LR_pos": 6.18
+   },
+   {
+    "marker": "arm",
+    "weight": 0.42,
+    "TP": 8,
+    "FP": 17,
+    "sens": 61.5,
+    "PPV": 32.0,
+    "LR_pos": 6.7
+   },
+   {
+    "marker": "limb",
+    "weight": 0.38,
+    "TP": 9,
+    "FP": 27,
+    "sens": 69.2,
+    "PPV": 25.0,
+    "LR_pos": 4.76
+   },
+   {
+    "marker": "dystonia",
+    "weight": 0.38,
+    "TP": 6,
+    "FP": 16,
+    "sens": 46.2,
+    "PPV": 27.3,
+    "LR_pos": 5.43
+   },
+   {
+    "marker": "hand",
+    "weight": 0.34,
+    "TP": 5,
+    "FP": 22,
+    "sens": 38.5,
+    "PPV": 18.5,
+    "LR_pos": 3.37
+   },
+   {
+    "marker": "progressive",
+    "weight": 0.29,
+    "TP": 8,
+    "FP": 31,
+    "sens": 61.5,
+    "PPV": 20.5,
+    "LR_pos": 3.72
+   },
+   {
+    "marker": "RULE:wilson_neuro",
+    "weight": 0.27
+   },
+   {
+    "marker": "RULE:cbs_motor",
+    "weight": 0.25
+   },
+   {
+    "marker": "initial",
+    "weight": 0.23,
+    "TP": 5,
+    "FP": 17,
+    "sens": 38.5,
+    "PPV": 22.7,
+    "LR_pos": 4.33
+   },
+   {
+    "marker": "RULE:asymmetric_onset",
+    "weight": 0.22
+   },
+   {
+    "marker": "sign",
+    "weight": 0.22
+   },
+   {
+    "marker": "status",
+    "weight": 0.2
+   },
+   {
+    "marker": "loss",
+    "weight": 0.2
+   },
+   {
+    "marker": "asymmetric",
+    "weight": 0.16
+   },
+   {
+    "marker": "life",
+    "weight": 0.16
+   },
+   {
+    "marker": "mutism",
+    "weight": 0.13
+   },
+   {
+    "marker": "left hand",
+    "weight": 0.12
+   },
+   {
+    "marker": "sensory",
+    "weight": 0.12
+   },
+   {
+    "marker": "mental status",
+    "weight": 0.12
+   },
+   {
+    "marker": "diabetes",
+    "weight": 0.1
+   },
+   {
+    "marker": "mini-mental",
+    "weight": 0.1
+   }
+  ],
+  "drug_induced": [
+   {
+    "marker": "RULE:offending_drug",
+    "weight": 0.69
+   },
+   {
+    "marker": "disorder",
+    "weight": 0.35,
+    "TP": 21,
+    "FP": 19,
+    "sens": 42.0,
+    "PPV": 52.5,
+    "LR_pos": 3.37
+   },
+   {
+    "marker": "RULE:young",
+    "weight": 0.35
+   },
+   {
+    "marker": "temperature",
+    "weight": 0.34,
+    "TP": 22,
+    "FP": 3,
+    "sens": 44.0,
+    "PPV": 88.0,
+    "LR_pos": 19.66
+   },
+   {
+    "marker": "continued",
+    "weight": 0.33,
+    "TP": 14,
+    "FP": 5,
+    "sens": 28.0,
+    "PPV": 73.7,
+    "LR_pos": 8.06
+   },
+   {
+    "marker": "tachycardia",
+    "weight": 0.32,
+    "TP": 14,
+    "FP": 1,
+    "sens": 28.0,
+    "PPV": 93.3,
+    "LR_pos": 29.57
+   },
+   {
+    "marker": "lithium",
+    "weight": 0.28,
+    "TP": 9,
+    "FP": 0,
+    "sens": 18.0,
+    "PPV": 100.0,
+    "LR_pos": 58.12
+   },
+   {
+    "marker": "rate",
+    "weight": 0.28,
+    "TP": 22,
+    "FP": 10,
+    "sens": 44.0,
+    "PPV": 68.8,
+    "LR_pos": 6.55
+   },
+   {
+    "marker": "home",
+    "weight": 0.27,
+    "TP": 10,
+    "FP": 6,
+    "sens": 20.0,
+    "PPV": 62.5,
+    "LR_pos": 4.94
+   },
+   {
+    "marker": "tongue",
+    "weight": 0.26,
+    "TP": 7,
+    "FP": 4,
+    "sens": 14.0,
+    "PPV": 63.6,
+    "LR_pos": 5.1
+   },
+   {
+    "marker": "poor",
+    "weight": 0.26,
+    "TP": 10,
+    "FP": 11,
+    "sens": 20.0,
+    "PPV": 47.6,
+    "LR_pos": 2.79
+   },
+   {
+    "marker": "having",
+    "weight": 0.26,
+    "TP": 10,
+    "FP": 9,
+    "sens": 20.0,
+    "PPV": 52.6,
+    "LR_pos": 3.38
+   },
+   {
+    "marker": "RULE:symmetric_subacute",
+    "weight": 0.24
+   },
+   {
+    "marker": "care",
+    "weight": 0.24,
+    "TP": 10,
+    "FP": 7,
+    "sens": 20.0,
+    "PPV": 58.8,
+    "LR_pos": 4.28
+   },
+   {
+    "marker": "mental status",
+    "weight": 0.23,
+    "TP": 15,
+    "FP": 6,
+    "sens": 30.0,
+    "PPV": 71.4,
+    "LR_pos": 7.29
+   },
+   {
+    "marker": "diaphoresis",
+    "weight": 0.23,
+    "TP": 11,
+    "FP": 0,
+    "sens": 22.0,
+    "PPV": 100.0,
+    "LR_pos": 70.35
+   },
+   {
+    "marker": "received",
+    "weight": 0.22,
+    "TP": 9,
+    "FP": 3,
+    "sens": 18.0,
+    "PPV": 75.0,
+    "LR_pos": 8.3
+   },
+   {
+    "marker": "regimen",
+    "weight": 0.21,
+    "TP": 7,
+    "FP": 2,
+    "sens": 14.0,
+    "PPV": 77.8,
+    "LR_pos": 9.18
+   },
+   {
+    "marker": "haloperidol",
+    "weight": 0.21,
+    "TP": 11,
+    "FP": 0,
+    "sens": 22.0,
+    "PPV": 100.0,
+    "LR_pos": 70.35
+   },
+   {
+    "marker": "rigid",
+    "weight": 0.2,
+    "TP": 7,
+    "FP": 4,
+    "sens": 14.0,
+    "PPV": 63.6,
+    "LR_pos": 5.1
+   },
+   {
+    "marker": "sodium",
+    "weight": 0.2,
+    "TP": 8,
+    "FP": 2,
+    "sens": 16.0,
+    "PPV": 80.0,
+    "LR_pos": 10.4
+   },
+   {
+    "marker": "psychiatric",
+    "weight": 0.19,
+    "TP": 13,
+    "FP": 13,
+    "sens": 26.0,
+    "PPV": 50.0,
+    "LR_pos": 3.06
+   },
+   {
+    "marker": "blood pressure",
+    "weight": 0.19,
+    "TP": 24,
+    "FP": 16,
+    "sens": 48.0,
+    "PPV": 60.0,
+    "LR_pos": 4.54
+   },
+   {
+    "marker": "fever",
+    "weight": 0.18,
+    "TP": 16,
+    "FP": 5,
+    "sens": 32.0,
+    "PPV": 76.2,
+    "LR_pos": 9.18
+   },
+   {
+    "marker": "multiple",
+    "weight": 0.18,
+    "TP": 6,
+    "FP": 6,
+    "sens": 12.0,
+    "PPV": 50.0,
+    "LR_pos": 3.06
+   }
+  ],
+  "wilson_disease": [
+   {
+    "marker": "RULE:young",
+    "weight": 0.65
+   },
+   {
+    "marker": "RULE:liver",
+    "weight": 0.56
+   },
+   {
+    "marker": "tremors",
+    "weight": 0.55,
+    "TP": 11,
+    "FP": 29,
+    "sens": 45.8,
+    "PPV": 27.5,
+    "LR_pos": 2.84
+   },
+   {
+    "marker": "parents",
+    "weight": 0.39,
+    "TP": 8,
+    "FP": 2,
+    "sens": 33.3,
+    "PPV": 80.0,
+    "LR_pos": 24.75
+   },
+   {
+    "marker": "abdominal",
+    "weight": 0.39,
+    "TP": 7,
+    "FP": 6,
+    "sens": 29.2,
+    "PPV": 53.8,
+    "LR_pos": 8.4
+   },
+   {
+    "marker": "RULE:wilson_neuro",
+    "weight": 0.39
+   },
+   {
+    "marker": "upper",
+    "weight": 0.36,
+    "TP": 11,
+    "FP": 29,
+    "sens": 45.8,
+    "PPV": 27.5,
+    "LR_pos": 2.84
+   },
+   {
+    "marker": "signs",
+    "weight": 0.35,
+    "TP": 9,
+    "FP": 24,
+    "sens": 37.5,
+    "PPV": 27.3,
+    "LR_pos": 2.82
+   },
+   {
+    "marker": "loss",
+    "weight": 0.3,
+    "TP": 7,
+    "FP": 19,
+    "sens": 29.2,
+    "PPV": 26.9,
+    "LR_pos": 2.8
+   },
+   {
+    "marker": "hands",
+    "weight": 0.3,
+    "TP": 7,
+    "FP": 5,
+    "sens": 29.2,
+    "PPV": 58.3,
+    "LR_pos": 9.93
+   },
+   {
+    "marker": "liver",
+    "weight": 0.29,
+    "TP": 5,
+    "FP": 4,
+    "sens": 20.8,
+    "PPV": 55.6,
+    "LR_pos": 8.9
+   },
+   {
+    "marker": "mouth",
+    "weight": 0.29,
+    "TP": 5,
+    "FP": 3,
+    "sens": 20.8,
+    "PPV": 62.5,
+    "LR_pos": 11.44
+   },
+   {
+    "marker": "cerebellar",
+    "weight": 0.25,
+    "TP": 6,
+    "FP": 8,
+    "sens": 25.0,
+    "PPV": 42.9,
+    "LR_pos": 5.57
+   },
+   {
+    "marker": "physical",
+    "weight": 0.24,
+    "TP": 6,
+    "FP": 16,
+    "sens": 25.0,
+    "PPV": 27.3,
+    "LR_pos": 2.87
+   },
+   {
+    "marker": "blood",
+    "weight": 0.23
+   },
+   {
+    "marker": "poor",
+    "weight": 0.19
+   },
+   {
+    "marker": "walking",
+    "weight": 0.18,
+    "TP": 6,
+    "FP": 18,
+    "sens": 25.0,
+    "PPV": 25.0,
+    "LR_pos": 2.56
+   },
+   {
+    "marker": "consciousness",
+    "weight": 0.17
+   },
+   {
+    "marker": "sensory",
+    "weight": 0.16,
+    "TP": 6,
+    "FP": 7,
+    "sens": 25.0,
+    "PPV": 46.2,
+    "LR_pos": 6.31
+   },
+   {
+    "marker": "dysarthria",
+    "weight": 0.14,
+    "TP": 6,
+    "FP": 17,
+    "sens": 25.0,
+    "PPV": 26.1,
+    "LR_pos": 2.7
+   },
+   {
+    "marker": "postural",
+    "weight": 0.11
+   },
+   {
+    "marker": "weakness",
+    "weight": 0.11,
+    "TP": 6,
+    "FP": 15,
+    "sens": 25.0,
+    "PPV": 28.6,
+    "LR_pos": 3.05
+   },
+   {
+    "marker": "progressive",
+    "weight": 0.11
+   },
+   {
+    "marker": "muscular",
+    "weight": 0.11
+   },
+   {
+    "marker": "activities",
+    "weight": 0.11,
+    "TP": 5,
+    "FP": 14,
+    "sens": 20.8,
+    "PPV": 26.3,
+    "LR_pos": 2.76
+   }
+  ]
+ }
+}

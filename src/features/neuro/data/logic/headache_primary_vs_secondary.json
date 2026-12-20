@@ -1,0 +1,1655 @@
+{
+ "id": "headache_primary_vs_secondary",
+ "title": "Headache: primary disorder or secondary (dangerous) cause",
+ "source": "Harrison 21e Ch 16 and Ch 430 (table: headache symptoms that suggest a serious underlying disorder)",
+ "input": "history and examination text (presentation only)",
+ "classes": {
+  "primary": {
+   "next_tests": [
+    "No imaging needed if examination is normal and no red flag",
+    "Headache diary",
+    "Review analgesic overuse",
+    "MRI only if atypical features or trigeminal autonomic cephalalgia"
+   ],
+   "label_pattern_used_for_testing": "migrain|cluster headache|tension[- ]type|trigeminal autonomic|paroxysmal hemicrania|\\bsunct\\b|\\bsuna\\b|hemicrania continua|new daily persistent|primary (?:stabbing|cough|exertional|thunderclap) headache|hypnic headache|medication[- ]overuse"
+  },
+  "secondary": {
+   "next_tests": [
+    "CT or MRI brain urgently",
+    "Lumbar puncture (after imaging) for infection, SAH, pressure",
+    "ESR and CRP if over 50 (giant cell arteritis)",
+    "CT or MR venography and angiography as indicated",
+    "Fundoscopy and intraocular pressure",
+    "Blood cultures if febrile"
+   ],
+   "label_pattern_used_for_testing": "subarachnoid|mening(?:itis|ioma)|encephalitis|brain (?:tumou?r|abscess|metasta)|glio(?:blasto)?ma|giant cell arteritis|temporal arteritis|sinus thrombosis|venous thrombosis|intracranial hypertension|pseudotumor cerebri|dissection|pituitary (?:apoplexy|adenoma|macroadenoma)|glaucoma|intracranial hypotension|csf leak|subdural|vasoconstriction syndrome|colloid cyst|chiari|hydrocephalus|aneurysm|arteriovenous malformation|lymphoma|cryptococc|tubercul|h(?:a)?emorrhage|stroke|infarct|sinusitis|pheochromocytoma|posterior reversible|carbon monoxide"
+  }
+ },
+ "rules": [
+  {
+   "id": "worst_or_thunderclap",
+   "pattern": "worst headache|thunderclap|sudden(?:[- ]onset)?,? (?:severe |intense |explosive )*headache|explosive|first (?:severe )?headache|new[- ]onset headache|new headache|never (?:had|experienced)",
+   "harrison_weights": {
+    "secondary": 3
+   },
+   "fitted_weights": {
+    "primary": -0.42,
+    "secondary": 0.42
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 170,
+     "FP": 6,
+     "FN": 2653,
+     "TN": 114,
+     "sensitivity": 6.0,
+     "specificity": 95.0,
+     "PPV": 96.6,
+     "NPV": 4.1,
+     "LR_pos": 1.12
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 69,
+     "FP": 4,
+     "FN": 1140,
+     "TN": 28,
+     "sensitivity": 5.7,
+     "specificity": 87.5,
+     "PPV": 94.5,
+     "NPV": 2.4,
+     "LR_pos": 0.42
+    }
+   ]
+  },
+  {
+   "id": "subacute_worsening",
+   "pattern": "(?:progressive(?:ly)?|worsening|increasing|persistent|intractable|unremitting) (?:\\w+ ){0,3}headache|headache (?:\\w+ ){0,5}(?:progressive|worsen|increas)\\w*|(?:days|weeks) (?:history )?of (?:\\w+ ){0,3}headache",
+   "harrison_weights": {
+    "secondary": 2
+   },
+   "fitted_weights": {
+    "primary": -0.54,
+    "secondary": 0.54
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 333,
+     "FP": 6,
+     "FN": 2490,
+     "TN": 114,
+     "sensitivity": 11.8,
+     "specificity": 95.0,
+     "PPV": 98.2,
+     "NPV": 4.4,
+     "LR_pos": 2.2
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 145,
+     "FP": 3,
+     "FN": 1064,
+     "TN": 29,
+     "sensitivity": 12.0,
+     "specificity": 90.6,
+     "PPV": 98.0,
+     "NPV": 2.7,
+     "LR_pos": 1.13
+    }
+   ]
+  },
+  {
+   "id": "abnormal_neuro_exam",
+   "pattern": "hemipar|weakness|aphasi|papill(?:o)?edema|diplopia|ataxi|confus|altered (?:mental|consciousness|sensorium)|drows|letharg|seizure|convuls|visual (?:loss|field)|blurr|cranial nerve|palsy|numbness|personality change|memory",
+   "harrison_weights": {
+    "secondary": 2
+   },
+   "fitted_weights": {
+    "primary": -0.88,
+    "secondary": 0.88
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 1495,
+     "FP": 43,
+     "FN": 1328,
+     "TN": 77,
+     "sensitivity": 53.0,
+     "specificity": 64.2,
+     "PPV": 97.2,
+     "NPV": 5.5,
+     "LR_pos": 1.47
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 608,
+     "FP": 9,
+     "FN": 601,
+     "TN": 23,
+     "sensitivity": 50.3,
+     "specificity": 71.9,
+     "PPV": 98.5,
+     "NPV": 3.7,
+     "LR_pos": 1.75
+    }
+   ]
+  },
+  {
+   "id": "fever_systemic",
+   "pattern": "fever|febrile|pyrexia|temperature (?:of |was )?(?:3[89]|4[01])|weight loss|night sweat|rash|chills|malaise",
+   "harrison_weights": {
+    "secondary": 2
+   },
+   "fitted_weights": {
+    "primary": -1.48,
+    "secondary": 1.48
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 726,
+     "FP": 9,
+     "FN": 2097,
+     "TN": 111,
+     "sensitivity": 25.7,
+     "specificity": 92.5,
+     "PPV": 98.8,
+     "NPV": 5.0,
+     "LR_pos": 3.28
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 318,
+     "FP": 1,
+     "FN": 891,
+     "TN": 31,
+     "sensitivity": 26.3,
+     "specificity": 96.9,
+     "PPV": 99.7,
+     "NPV": 3.4,
+     "LR_pos": 5.79
+    }
+   ]
+  },
+  {
+   "id": "meningism",
+   "pattern": "neck (?:stiffness|rigidity)|nuchal|stiff neck|kernig|brudzinski|mening",
+   "harrison_weights": {
+    "secondary": 3
+   },
+   "fitted_weights": {
+    "primary": -0.01,
+    "secondary": 0.01
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 265,
+     "FP": 6,
+     "FN": 2558,
+     "TN": 114,
+     "sensitivity": 9.4,
+     "specificity": 95.0,
+     "PPV": 97.8,
+     "NPV": 4.3,
+     "LR_pos": 1.75
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 126,
+     "FP": 1,
+     "FN": 1083,
+     "TN": 31,
+     "sensitivity": 10.4,
+     "specificity": 96.9,
+     "PPV": 99.2,
+     "NPV": 2.8,
+     "LR_pos": 2.3
+    }
+   ]
+  },
+  {
+   "id": "vomiting_precedes",
+   "pattern": "projectile|vomiting",
+   "harrison_weights": {
+    "secondary": 1
+   },
+   "fitted_weights": {
+    "primary": -0.61,
+    "secondary": 0.61
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 660,
+     "FP": 27,
+     "FN": 2163,
+     "TN": 93,
+     "sensitivity": 23.4,
+     "specificity": 77.5,
+     "PPV": 96.1,
+     "NPV": 4.1,
+     "LR_pos": 1.03
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 278,
+     "FP": 9,
+     "FN": 931,
+     "TN": 23,
+     "sensitivity": 23.0,
+     "specificity": 71.9,
+     "PPV": 96.9,
+     "NPV": 2.4,
+     "LR_pos": 0.8
+    }
+   ]
+  },
+  {
+   "id": "valsalva_posture",
+   "pattern": "(?:worse|worsen\\w*|aggravat\\w*|induced|trigger\\w*) (?:\\w+ ){0,4}(?:cough|bending|lifting|strain|valsalva|lying|supine|standing|upright|exertion)|orthostatic headache|postural headache",
+   "harrison_weights": {
+    "secondary": 2
+   },
+   "fitted_weights": {
+    "primary": -1.74,
+    "secondary": 1.74
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 58,
+     "FP": 1,
+     "FN": 2765,
+     "TN": 119,
+     "sensitivity": 2.1,
+     "specificity": 99.2,
+     "PPV": 98.3,
+     "NPV": 4.1,
+     "LR_pos": 1.67
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 20,
+     "FP": 0,
+     "FN": 1189,
+     "TN": 32,
+     "sensitivity": 1.7,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 2.6,
+     "LR_pos": 1.12
+    }
+   ]
+  },
+  {
+   "id": "wakes_from_sleep",
+   "pattern": "(?:awaken|woke|wak)\\w* (?:\\w+ ){0,4}(?:from sleep|at night)|early[- ]morning headache|morning headache",
+   "harrison_weights": {
+    "secondary": 1
+   },
+   "fitted_weights": {
+    "primary": 1.01,
+    "secondary": -1.01
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 22,
+     "FP": 1,
+     "FN": 2801,
+     "TN": 119,
+     "sensitivity": 0.8,
+     "specificity": 99.2,
+     "PPV": 95.7,
+     "NPV": 4.1,
+     "LR_pos": 0.64
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 0,
+     "FN": 1204,
+     "TN": 32,
+     "sensitivity": 0.4,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 2.6,
+     "LR_pos": 0.3
+    }
+   ]
+  },
+  {
+   "id": "systemic_illness",
+   "pattern": "cancer|carcinoma|malignan|hiv|immunosuppress|immunocompromis|transplant|chemotherap|lupus|pregnan|postpartum|anticoagul|trauma|head injury|fall",
+   "harrison_weights": {
+    "secondary": 2
+   },
+   "fitted_weights": {
+    "primary": -0.69,
+    "secondary": 0.69
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 555,
+     "FP": 10,
+     "FN": 2268,
+     "TN": 110,
+     "sensitivity": 19.7,
+     "specificity": 91.7,
+     "PPV": 98.2,
+     "NPV": 4.6,
+     "LR_pos": 2.27
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 250,
+     "FP": 2,
+     "FN": 959,
+     "TN": 30,
+     "sensitivity": 20.7,
+     "specificity": 93.8,
+     "PPV": 99.2,
+     "NPV": 3.0,
+     "LR_pos": 2.73
+    }
+   ]
+  },
+  {
+   "id": "older_onset",
+   "pattern": "\\b(?:5[5-9]|[6-9]\\d)[- ]year[- ]old",
+   "harrison_weights": {
+    "secondary": 2
+   },
+   "fitted_weights": {
+    "primary": -0.74,
+    "secondary": 0.74
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 795,
+     "FP": 22,
+     "FN": 2028,
+     "TN": 98,
+     "sensitivity": 28.2,
+     "specificity": 81.7,
+     "PPV": 97.3,
+     "NPV": 4.6,
+     "LR_pos": 1.51
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 352,
+     "FP": 5,
+     "FN": 857,
+     "TN": 27,
+     "sensitivity": 29.1,
+     "specificity": 84.4,
+     "PPV": 98.6,
+     "NPV": 3.1,
+     "LR_pos": 1.75
+    }
+   ]
+  },
+  {
+   "id": "local_tenderness",
+   "pattern": "temporal artery|scalp tenderness|jaw claudication|polymyalgia|red eye|halos|eye pain|pulsatile tinnitus|visual obscuration",
+   "harrison_weights": {
+    "secondary": 3
+   },
+   "fitted_weights": {
+    "primary": 1.01,
+    "secondary": -1.01
+   },
+   "performance": [
+    {
+     "votes_for": "secondary",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 53,
+     "FP": 3,
+     "FN": 2770,
+     "TN": 117,
+     "sensitivity": 1.9,
+     "specificity": 97.5,
+     "PPV": 94.6,
+     "NPV": 4.1,
+     "LR_pos": 0.65
+    },
+    {
+     "votes_for": "secondary",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 16,
+     "FP": 2,
+     "FN": 1193,
+     "TN": 30,
+     "sensitivity": 1.3,
+     "specificity": 93.8,
+     "PPV": 88.9,
+     "NPV": 2.5,
+     "LR_pos": 0.18
+    }
+   ]
+  },
+  {
+   "id": "long_recurrent_history",
+   "pattern": "(?:years|year|long|longstanding|long-standing|lifelong) (?:history )?of (?:\\w+ ){0,4}headache|recurrent (?:\\w+ ){0,3}headache|episodic|attacks|since (?:childhood|adolescence|the age)|history of migraine|similar (?:episodes|headaches)|chronic headache",
+   "harrison_weights": {
+    "primary": 3
+   },
+   "fitted_weights": {
+    "primary": 2.31,
+    "secondary": -2.31
+   },
+   "performance": [
+    {
+     "votes_for": "primary",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 54,
+     "FP": 149,
+     "FN": 66,
+     "TN": 2674,
+     "sensitivity": 45.0,
+     "specificity": 94.7,
+     "PPV": 26.6,
+     "NPV": 97.6,
+     "LR_pos": 8.51
+    },
+    {
+     "votes_for": "primary",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 11,
+     "FP": 78,
+     "FN": 21,
+     "TN": 1131,
+     "sensitivity": 34.4,
+     "specificity": 93.5,
+     "PPV": 12.4,
+     "NPV": 98.2,
+     "LR_pos": 5.37
+    }
+   ]
+  },
+  {
+   "id": "aura",
+   "pattern": "\\baura\\b|scintillat|fortification|zigzag|flashing lights|visual disturbance (?:preced|before)",
+   "harrison_weights": {
+    "primary": 3
+   },
+   "fitted_weights": {
+    "primary": 3.08,
+    "secondary": -3.08
+   },
+   "performance": [
+    {
+     "votes_for": "primary",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 17,
+     "FP": 7,
+     "FN": 103,
+     "TN": 2816,
+     "sensitivity": 14.2,
+     "specificity": 99.8,
+     "PPV": 70.8,
+     "NPV": 96.5,
+     "LR_pos": 54.46
+    },
+    {
+     "votes_for": "primary",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 4,
+     "FN": 24,
+     "TN": 1205,
+     "sensitivity": 25.0,
+     "specificity": 99.7,
+     "PPV": 66.7,
+     "NPV": 98.0,
+     "LR_pos": 69.26
+    }
+   ]
+  },
+  {
+   "id": "migraine_features",
+   "pattern": "photophobi|phonophobi|throbbing|pulsat(?:ile|ing) (?:headache|pain)|unilateral (?:\\w+ ){0,2}(?:headache|pain)|hemicrani|nausea|menstru|trigger",
+   "harrison_weights": {
+    "primary": 2
+   },
+   "fitted_weights": {
+    "primary": 2.01,
+    "secondary": -2.01
+   },
+   "performance": [
+    {
+     "votes_for": "primary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 71,
+     "FP": 555,
+     "FN": 49,
+     "TN": 2268,
+     "sensitivity": 59.2,
+     "specificity": 80.3,
+     "PPV": 11.3,
+     "NPV": 97.9,
+     "LR_pos": 3.0
+    },
+    {
+     "votes_for": "primary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 19,
+     "FP": 245,
+     "FN": 13,
+     "TN": 964,
+     "sensitivity": 59.4,
+     "specificity": 79.7,
+     "PPV": 7.2,
+     "NPV": 98.7,
+     "LR_pos": 2.91
+    }
+   ]
+  },
+  {
+   "id": "autonomic_features",
+   "pattern": "lacrimat|tearing|rhinorrh|conjunctival injection|nasal congestion|ptosis|restless|agitat|periorbital|retro-?orbital|side[- ]locked|same time",
+   "harrison_weights": {
+    "primary": 2
+   },
+   "fitted_weights": {
+    "primary": 0.64,
+    "secondary": -0.64
+   },
+   "performance": [
+    {
+     "votes_for": "primary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 27,
+     "FP": 213,
+     "FN": 93,
+     "TN": 2610,
+     "sensitivity": 22.5,
+     "specificity": 92.5,
+     "PPV": 11.2,
+     "NPV": 96.6,
+     "LR_pos": 3.01
+    },
+    {
+     "votes_for": "primary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 10,
+     "FP": 95,
+     "FN": 22,
+     "TN": 1114,
+     "sensitivity": 31.2,
+     "specificity": 92.1,
+     "PPV": 9.5,
+     "NPV": 98.1,
+     "LR_pos": 4.03
+    }
+   ]
+  },
+  {
+   "id": "family_history",
+   "pattern": "family history of (?:migraine|headache)|mother (?:had|has|with) migraine",
+   "harrison_weights": {
+    "primary": 2
+   },
+   "fitted_weights": {
+    "primary": 0.08,
+    "secondary": -0.08
+   },
+   "performance": [
+    {
+     "votes_for": "primary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 1,
+     "FP": 0,
+     "FN": 119,
+     "TN": 2823,
+     "sensitivity": 0.8,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 96.0,
+     "LR_pos": 70.02
+    },
+    {
+     "votes_for": "primary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 0,
+     "FN": 32,
+     "TN": 1209,
+     "sensitivity": 0.0,
+     "specificity": 100.0,
+     "PPV": null,
+     "NPV": 97.4,
+     "LR_pos": 36.67
+    }
+   ]
+  },
+  {
+   "id": "normal_exam",
+   "pattern": "neurological exam\\w* (?:was |were )?(?:normal|unremarkable)|normal neurological|no focal",
+   "harrison_weights": {
+    "primary": 2
+   },
+   "fitted_weights": {
+    "primary": 0.16,
+    "secondary": -0.16
+   },
+   "performance": [
+    {
+     "votes_for": "primary",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 12,
+     "FP": 145,
+     "FN": 108,
+     "TN": 2678,
+     "sensitivity": 10.0,
+     "specificity": 94.9,
+     "PPV": 7.6,
+     "NPV": 96.1,
+     "LR_pos": 2.01
+    },
+    {
+     "votes_for": "primary",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 77,
+     "FN": 30,
+     "TN": 1132,
+     "sensitivity": 6.2,
+     "specificity": 93.6,
+     "PPV": 2.5,
+     "NPV": 97.4,
+     "LR_pos": 1.18
+    }
+   ]
+  },
+  {
+   "id": "young",
+   "pattern": "\\b(?:1\\d|2\\d|3\\d)[- ]year[- ]old",
+   "harrison_weights": {
+    "primary": 1
+   },
+   "fitted_weights": {
+    "primary": -0.11,
+    "secondary": 0.11
+   },
+   "performance": [
+    {
+     "votes_for": "primary",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 53,
+     "FP": 1120,
+     "FN": 67,
+     "TN": 1703,
+     "sensitivity": 44.2,
+     "specificity": 60.3,
+     "PPV": 4.5,
+     "NPV": 96.2,
+     "LR_pos": 1.11
+    },
+    {
+     "votes_for": "primary",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 17,
+     "FP": 447,
+     "FN": 15,
+     "TN": 762,
+     "sensitivity": 53.1,
+     "specificity": 63.0,
+     "PPV": 3.7,
+     "NPV": 98.1,
+     "LR_pos": 1.43
+    }
+   ]
+  }
+ ],
+ "decision": "v1: add harrison_weights of every rule whose pattern is present and not negated; highest total wins; ties go to the commoner diagnosis; zero total = no call. v2: logistic model in models_v2.json over rules plus mined markers.",
+ "test_results": {
+  "title": "Headache: primary disorder or secondary (dangerous) cause",
+  "source": "Harrison 21e Ch 16 and Ch 430 (table: headache symptoms that suggest a serious underlying disorder)",
+  "n_train": 2943,
+  "train_counts": {
+   "secondary": 2823,
+   "primary": 120
+  },
+  "n_mined_markers": 229,
+  "v1_harrison_rules": {
+   "pmc_heldout": {
+    "n": 1241,
+    "no_call": 53,
+    "accuracy": 80.1,
+    "classes": {
+     "primary": {
+      "n": 32,
+      "TP": 18,
+      "FP": 181,
+      "FN": 14,
+      "TN": 1028,
+      "sensitivity": 56.2,
+      "sens_CI95": [
+       39.3,
+       71.8
+      ],
+      "specificity": 85.0,
+      "spec_CI95": [
+       82.9,
+       86.9
+      ],
+      "PPV": 9.0,
+      "PPV_CI95": [
+       5.8,
+       13.8
+      ],
+      "NPV": 98.7,
+      "NPV_CI95": [
+       97.8,
+       99.2
+      ]
+     },
+     "secondary": {
+      "n": 1209,
+      "TP": 976,
+      "FP": 13,
+      "FN": 233,
+      "TN": 19,
+      "sensitivity": 80.7,
+      "sens_CI95": [
+       78.4,
+       82.9
+      ],
+      "specificity": 59.4,
+      "spec_CI95": [
+       42.3,
+       74.5
+      ],
+      "PPV": 98.7,
+      "PPV_CI95": [
+       97.8,
+       99.2
+      ],
+      "NPV": 7.5,
+      "NPV_CI95": [
+       4.9,
+       11.5
+      ]
+     }
+    },
+    "macro_sensitivity": 68.5
+   },
+   "medqa": {
+    "n": 42,
+    "no_call": 0,
+    "accuracy": 88.1,
+    "classes": {
+     "primary": {
+      "n": 5,
+      "TP": 4,
+      "FP": 4,
+      "FN": 1,
+      "TN": 33,
+      "sensitivity": 80.0,
+      "sens_CI95": [
+       37.6,
+       96.4
+      ],
+      "specificity": 89.2,
+      "spec_CI95": [
+       75.3,
+       95.7
+      ],
+      "PPV": 50.0,
+      "PPV_CI95": [
+       21.5,
+       78.5
+      ],
+      "NPV": 97.1,
+      "NPV_CI95": [
+       85.1,
+       99.5
+      ]
+     },
+     "secondary": {
+      "n": 37,
+      "TP": 33,
+      "FP": 1,
+      "FN": 4,
+      "TN": 4,
+      "sensitivity": 89.2,
+      "sens_CI95": [
+       75.3,
+       95.7
+      ],
+      "specificity": 80.0,
+      "spec_CI95": [
+       37.6,
+       96.4
+      ],
+      "PPV": 97.1,
+      "PPV_CI95": [
+       85.1,
+       99.5
+      ],
+      "NPV": 50.0,
+      "NPV_CI95": [
+       21.5,
+       78.5
+      ]
+     }
+    },
+    "macro_sensitivity": 84.6
+   },
+   "pmc_train": {
+    "n": 2943,
+    "no_call": 149,
+    "accuracy": 80.2,
+    "classes": {
+     "primary": {
+      "n": 120,
+      "TP": 75,
+      "FP": 394,
+      "FN": 45,
+      "TN": 2429,
+      "sensitivity": 62.5,
+      "sens_CI95": [
+       53.6,
+       70.6
+      ],
+      "specificity": 86.0,
+      "spec_CI95": [
+       84.7,
+       87.3
+      ],
+      "PPV": 16.0,
+      "PPV_CI95": [
+       13.0,
+       19.6
+      ],
+      "NPV": 98.2,
+      "NPV_CI95": [
+       97.6,
+       98.6
+      ]
+     },
+     "secondary": {
+      "n": 2823,
+      "TP": 2284,
+      "FP": 41,
+      "FN": 539,
+      "TN": 79,
+      "sensitivity": 80.9,
+      "sens_CI95": [
+       79.4,
+       82.3
+      ],
+      "specificity": 65.8,
+      "spec_CI95": [
+       57.0,
+       73.7
+      ],
+      "PPV": 98.2,
+      "PPV_CI95": [
+       97.6,
+       98.7
+      ],
+      "NPV": 12.8,
+      "NPV_CI95": [
+       10.4,
+       15.6
+      ]
+     }
+    },
+    "macro_sensitivity": 71.7
+   }
+  },
+  "v1b_harrison_rules_reweighted": {
+   "pmc_heldout": {
+    "n": 1241,
+    "no_call": 0,
+    "accuracy": 81.9,
+    "classes": {
+     "primary": {
+      "n": 32,
+      "TP": 22,
+      "FP": 215,
+      "FN": 10,
+      "TN": 994,
+      "sensitivity": 68.8,
+      "sens_CI95": [
+       51.4,
+       82.0
+      ],
+      "specificity": 82.2,
+      "spec_CI95": [
+       80.0,
+       84.3
+      ],
+      "PPV": 9.3,
+      "PPV_CI95": [
+       6.2,
+       13.7
+      ],
+      "NPV": 99.0,
+      "NPV_CI95": [
+       98.2,
+       99.5
+      ]
+     },
+     "secondary": {
+      "n": 1209,
+      "TP": 994,
+      "FP": 10,
+      "FN": 215,
+      "TN": 22,
+      "sensitivity": 82.2,
+      "sens_CI95": [
+       80.0,
+       84.3
+      ],
+      "specificity": 68.8,
+      "spec_CI95": [
+       51.4,
+       82.0
+      ],
+      "PPV": 99.0,
+      "PPV_CI95": [
+       98.2,
+       99.5
+      ],
+      "NPV": 9.3,
+      "NPV_CI95": [
+       6.2,
+       13.7
+      ]
+     }
+    },
+    "macro_sensitivity": 75.5
+   },
+   "medqa": {
+    "n": 42,
+    "no_call": 0,
+    "accuracy": 73.8,
+    "classes": {
+     "primary": {
+      "n": 5,
+      "TP": 2,
+      "FP": 8,
+      "FN": 3,
+      "TN": 29,
+      "sensitivity": 40.0,
+      "sens_CI95": [
+       11.8,
+       76.9
+      ],
+      "specificity": 78.4,
+      "spec_CI95": [
+       62.8,
+       88.6
+      ],
+      "PPV": 20.0,
+      "PPV_CI95": [
+       5.7,
+       51.0
+      ],
+      "NPV": 90.6,
+      "NPV_CI95": [
+       75.8,
+       96.8
+      ]
+     },
+     "secondary": {
+      "n": 37,
+      "TP": 29,
+      "FP": 3,
+      "FN": 8,
+      "TN": 2,
+      "sensitivity": 78.4,
+      "sens_CI95": [
+       62.8,
+       88.6
+      ],
+      "specificity": 40.0,
+      "spec_CI95": [
+       11.8,
+       76.9
+      ],
+      "PPV": 90.6,
+      "PPV_CI95": [
+       75.8,
+       96.8
+      ],
+      "NPV": 20.0,
+      "NPV_CI95": [
+       5.7,
+       51.0
+      ]
+     }
+    },
+    "macro_sensitivity": 59.2
+   }
+  },
+  "v2_data_tuned": {
+   "pmc_heldout": {
+    "n": 1241,
+    "no_call": 0,
+    "accuracy": 98.1,
+    "classes": {
+     "primary": {
+      "n": 32,
+      "TP": 27,
+      "FP": 19,
+      "FN": 5,
+      "TN": 1190,
+      "sensitivity": 84.4,
+      "sens_CI95": [
+       68.2,
+       93.1
+      ],
+      "specificity": 98.4,
+      "spec_CI95": [
+       97.6,
+       99.0
+      ],
+      "PPV": 58.7,
+      "PPV_CI95": [
+       44.3,
+       71.7
+      ],
+      "NPV": 99.6,
+      "NPV_CI95": [
+       99.0,
+       99.8
+      ]
+     },
+     "secondary": {
+      "n": 1209,
+      "TP": 1190,
+      "FP": 5,
+      "FN": 19,
+      "TN": 27,
+      "sensitivity": 98.4,
+      "sens_CI95": [
+       97.6,
+       99.0
+      ],
+      "specificity": 84.4,
+      "spec_CI95": [
+       68.2,
+       93.1
+      ],
+      "PPV": 99.6,
+      "PPV_CI95": [
+       99.0,
+       99.8
+      ],
+      "NPV": 58.7,
+      "NPV_CI95": [
+       44.3,
+       71.7
+      ]
+     }
+    },
+    "macro_sensitivity": 91.4
+   },
+   "medqa": {
+    "n": 42,
+    "no_call": 0,
+    "accuracy": 97.6,
+    "classes": {
+     "primary": {
+      "n": 5,
+      "TP": 4,
+      "FP": 0,
+      "FN": 1,
+      "TN": 37,
+      "sensitivity": 80.0,
+      "sens_CI95": [
+       37.6,
+       96.4
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       90.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       51.0,
+       100.0
+      ],
+      "NPV": 97.4,
+      "NPV_CI95": [
+       86.5,
+       99.5
+      ]
+     },
+     "secondary": {
+      "n": 37,
+      "TP": 37,
+      "FP": 1,
+      "FN": 0,
+      "TN": 4,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       90.6,
+       100.0
+      ],
+      "specificity": 80.0,
+      "spec_CI95": [
+       37.6,
+       96.4
+      ],
+      "PPV": 97.4,
+      "PPV_CI95": [
+       86.5,
+       99.5
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       51.0,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 90.0
+   }
+  }
+ },
+ "top_mined_markers": {
+  "primary": [
+   {
+    "marker": "photophobia",
+    "weight": 1.64,
+    "TP": 47,
+    "FP": 140,
+    "sens": 39.2,
+    "PPV": 25.1,
+    "LR_pos": 7.89
+   },
+   {
+    "marker": "aura",
+    "weight": 1.56,
+    "TP": 29,
+    "FP": 20,
+    "sens": 24.2,
+    "PPV": 59.2,
+    "LR_pos": 33.59
+   },
+   {
+    "marker": "times",
+    "weight": 1.34,
+    "TP": 44,
+    "FP": 85,
+    "sens": 36.7,
+    "PPV": 34.1,
+    "LR_pos": 12.15
+   },
+   {
+    "marker": "disappeared",
+    "weight": 1.12,
+    "TP": 11,
+    "FP": 32,
+    "sens": 9.2,
+    "PPV": 25.6,
+    "LR_pos": 8.26
+   },
+   {
+    "marker": "stress",
+    "weight": 1.03,
+    "TP": 9,
+    "FP": 21,
+    "sens": 7.5,
+    "PPV": 30.0,
+    "LR_pos": 10.31
+   },
+   {
+    "marker": "typical",
+    "weight": 1.02,
+    "TP": 14,
+    "FP": 25,
+    "sens": 11.7,
+    "PPV": 35.9,
+    "LR_pos": 13.27
+   },
+   {
+    "marker": "episode",
+    "weight": 0.97,
+    "TP": 24,
+    "FP": 145,
+    "sens": 20.0,
+    "PPV": 14.2,
+    "LR_pos": 3.93
+   },
+   {
+    "marker": "chronic",
+    "weight": 0.95,
+    "TP": 27,
+    "FP": 200,
+    "sens": 22.5,
+    "PPV": 11.9,
+    "LR_pos": 3.2
+   },
+   {
+    "marker": "resulted",
+    "weight": 0.94,
+    "TP": 5,
+    "FP": 37,
+    "sens": 4.2,
+    "PPV": 11.9,
+    "LR_pos": 3.42
+   },
+   {
+    "marker": "completely",
+    "weight": 0.89,
+    "TP": 12,
+    "FP": 92,
+    "sens": 10.0,
+    "PPV": 11.5,
+    "LR_pos": 3.15
+   },
+   {
+    "marker": "RULE:aura",
+    "weight": 0.88
+   },
+   {
+    "marker": "tried",
+    "weight": 0.87,
+    "TP": 14,
+    "FP": 18,
+    "sens": 11.7,
+    "PPV": 43.8,
+    "LR_pos": 18.29
+   },
+   {
+    "marker": "medications",
+    "weight": 0.86,
+    "TP": 32,
+    "FP": 169,
+    "sens": 26.7,
+    "PPV": 15.9,
+    "LR_pos": 4.47
+   },
+   {
+    "marker": "lasted",
+    "weight": 0.86,
+    "TP": 30,
+    "FP": 68,
+    "sens": 25.0,
+    "PPV": 30.6,
+    "LR_pos": 10.39
+   },
+   {
+    "marker": "sensitivity",
+    "weight": 0.84,
+    "TP": 11,
+    "FP": 20,
+    "sens": 9.2,
+    "PPV": 35.5,
+    "LR_pos": 13.09
+   },
+   {
+    "marker": "hours",
+    "weight": 0.84,
+    "TP": 37,
+    "FP": 227,
+    "sens": 30.8,
+    "PPV": 14.0,
+    "LR_pos": 3.85
+   },
+   {
+    "marker": "either",
+    "weight": 0.83,
+    "TP": 9,
+    "FP": 27,
+    "sens": 7.5,
+    "PPV": 25.0,
+    "LR_pos": 8.06
+   },
+   {
+    "marker": "ibuprofen",
+    "weight": 0.81,
+    "TP": 16,
+    "FP": 29,
+    "sens": 13.3,
+    "PPV": 35.6,
+    "LR_pos": 13.05
+   },
+   {
+    "marker": "would",
+    "weight": 0.8,
+    "TP": 15,
+    "FP": 42,
+    "sens": 12.5,
+    "PPV": 26.3,
+    "LR_pos": 8.51
+   },
+   {
+    "marker": "paracetamol",
+    "weight": 0.76,
+    "TP": 11,
+    "FP": 21,
+    "sens": 9.2,
+    "PPV": 34.4,
+    "LR_pos": 12.48
+   },
+   {
+    "marker": "age",
+    "weight": 0.74,
+    "TP": 25,
+    "FP": 111,
+    "sens": 20.8,
+    "PPV": 18.4,
+    "LR_pos": 5.34
+   },
+   {
+    "marker": "home",
+    "weight": 0.73,
+    "TP": 9,
+    "FP": 85,
+    "sens": 7.5,
+    "PPV": 9.6,
+    "LR_pos": 2.59
+   },
+   {
+    "marker": "failed",
+    "weight": 0.73,
+    "TP": 7,
+    "FP": 30,
+    "sens": 5.8,
+    "PPV": 18.9,
+    "LR_pos": 5.74
+   },
+   {
+    "marker": "experienced",
+    "weight": 0.72,
+    "TP": 26,
+    "FP": 224,
+    "sens": 21.7,
+    "PPV": 10.4,
+    "LR_pos": 2.75
+   },
+   {
+    "marker": "injection",
+    "weight": 0.72,
+    "TP": 17,
+    "FP": 63,
+    "sens": 14.2,
+    "PPV": 21.2,
+    "LR_pos": 6.43
+   }
+  ],
+  "secondary": [
+   {
+    "marker": "fever",
+    "weight": 0.94,
+    "TP": 720,
+    "FP": 8,
+    "sens": 25.5,
+    "PPV": 98.9,
+    "LR_pos": 3.63
+   },
+   {
+    "marker": "severe headache",
+    "weight": 0.79,
+    "TP": 353,
+    "FP": 5,
+    "sens": 12.5,
+    "PPV": 98.6,
+    "LR_pos": 2.75
+   },
+   {
+    "marker": "minute",
+    "weight": 0.76,
+    "TP": 204,
+    "FP": 3,
+    "sens": 7.2,
+    "PPV": 98.6,
+    "LR_pos": 2.5
+   },
+   {
+    "marker": "diplopia",
+    "weight": 0.72,
+    "TP": 174,
+    "FP": 1,
+    "sens": 6.2,
+    "PPV": 99.4,
+    "LR_pos": 4.98
+   },
+   {
+    "marker": "anterior",
+    "weight": 0.71,
+    "TP": 183,
+    "FP": 2,
+    "sens": 6.5,
+    "PPV": 98.9,
+    "LR_pos": 3.14
+   },
+   {
+    "marker": "consciousness",
+    "weight": 0.67,
+    "TP": 374,
+    "FP": 3,
+    "sens": 13.2,
+    "PPV": 99.2,
+    "LR_pos": 4.58
+   },
+   {
+    "marker": "progressive",
+    "weight": 0.65,
+    "TP": 252,
+    "FP": 0,
+    "sens": 8.9,
+    "PPV": 100.0,
+    "LR_pos": 21.64
+   },
+   {
+    "marker": "smoking",
+    "weight": 0.62,
+    "TP": 100,
+    "FP": 0,
+    "sens": 3.5,
+    "PPV": 100.0,
+    "LR_pos": 8.61
+   },
+   {
+    "marker": "count",
+    "weight": 0.61,
+    "TP": 239,
+    "FP": 0,
+    "sens": 8.5,
+    "PPV": 100.0,
+    "LR_pos": 20.52
+   },
+   {
+    "marker": "complaints",
+    "weight": 0.6,
+    "TP": 252,
+    "FP": 3,
+    "sens": 8.9,
+    "PPV": 98.8,
+    "LR_pos": 3.09
+   },
+   {
+    "marker": "RULE:subacute_worsening",
+    "weight": 0.6
+   },
+   {
+    "marker": "RULE:systemic_illness",
+    "weight": 0.58
+   },
+   {
+    "marker": "RULE:abnormal_neuro_exam",
+    "weight": 0.57
+   },
+   {
+    "marker": "placed",
+    "weight": 0.55,
+    "TP": 130,
+    "FP": 1,
+    "sens": 4.6,
+    "PPV": 99.2,
+    "LR_pos": 3.73
+   },
+   {
+    "marker": "gait",
+    "weight": 0.52,
+    "TP": 146,
+    "FP": 2,
+    "sens": 5.2,
+    "PPV": 98.6,
+    "LR_pos": 2.51
+   },
+   {
+    "marker": "oriented",
+    "weight": 0.51,
+    "TP": 149,
+    "FP": 0,
+    "sens": 5.3,
+    "PPV": 100.0,
+    "LR_pos": 12.81
+   },
+   {
+    "marker": "images",
+    "weight": 0.51,
+    "TP": 102,
+    "FP": 1,
+    "sens": 3.6,
+    "PPV": 99.0,
+    "LR_pos": 2.93
+   },
+   {
+    "marker": "pressure mmhg",
+    "weight": 0.51,
+    "TP": 329,
+    "FP": 3,
+    "sens": 11.7,
+    "PPV": 99.1,
+    "LR_pos": 4.03
+   },
+   {
+    "marker": "extremities",
+    "weight": 0.51,
+    "TP": 138,
+    "FP": 1,
+    "sens": 4.9,
+    "PPV": 99.3,
+    "LR_pos": 3.96
+   },
+   {
+    "marker": "mental",
+    "weight": 0.5,
+    "TP": 181,
+    "FP": 1,
+    "sens": 6.4,
+    "PPV": 99.5,
+    "LR_pos": 5.18
+   },
+   {
+    "marker": "worsening",
+    "weight": 0.49,
+    "TP": 204,
+    "FP": 2,
+    "sens": 7.2,
+    "PPV": 99.0,
+    "LR_pos": 3.5
+   },
+   {
+    "marker": "brain",
+    "weight": 0.49,
+    "TP": 139,
+    "FP": 1,
+    "sens": 4.9,
+    "PPV": 99.3,
+    "LR_pos": 3.98
+   },
+   {
+    "marker": "stable",
+    "weight": 0.49,
+    "TP": 155,
+    "FP": 0,
+    "sens": 5.5,
+    "PPV": 100.0,
+    "LR_pos": 13.33
+   },
+   {
+    "marker": "alert",
+    "weight": 0.47,
+    "TP": 164,
+    "FP": 0,
+    "sens": 5.8,
+    "PPV": 100.0,
+    "LR_pos": 14.1
+   },
+   {
+    "marker": "protein",
+    "weight": 0.46,
+    "TP": 164,
+    "FP": 0,
+    "sens": 5.8,
+    "PPV": 100.0,
+    "LR_pos": 14.1
+   }
+  ]
+ }
+}

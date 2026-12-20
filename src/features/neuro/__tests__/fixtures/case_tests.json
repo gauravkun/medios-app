@@ -1,0 +1,622 @@
+[
+ {
+  "exp": "cerebrum / MCA_territory",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 67-year-old. Sudden onset. Aphasia, unable to repeat phrases. Right facial droop with right arm and right leg weakness. Right arm weakness greater than leg. Right Babinski sign, upgoing plantar. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "cognition_language",
+   "umn_signs",
+   "sudden_onset",
+   "hemibody_face_same_side",
+   "hemi_weakness"
+  ],
+  "top": "cerebrum",
+  "p": 1,
+  "markers": [
+   "RULE:hemi_weakness",
+   "aphasia",
+   "RULE:umn_signs",
+   "repeat",
+   "RULE:hemibody_face_same_side"
+  ],
+  "subs": [
+   "frontal_lobe_or_ACA:3",
+   "MCA_territory:7",
+   "internal_capsule_lacunar:2.5",
+   "posterior_columns:1",
+   "anterior_horn_or_ALS:2"
+  ],
+  "sub": "MCA_territory"
+ },
+ {
+  "exp": "cerebrum / internal_capsule_lacunar",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 70-year-old. Sudden onset. Hypertension and diabetes. Right facial droop with right arm and right leg weakness. No aphasia. Visual fields are full. Sensation is intact. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "cognition_language",
+   "visual_field_defect",
+   "sensation_normal",
+   "sudden_onset",
+   "hemibody_face_same_side",
+   "hemi_weakness"
+  ],
+  "top": "cerebrum",
+  "p": 0.99,
+  "markers": [
+   "RULE:hemi_weakness",
+   "aphasia",
+   "RULE:visual_field_defect",
+   "RULE:hemibody_face_same_side",
+   "facial droop"
+  ],
+  "subs": [
+   "frontal_lobe_or_ACA:3",
+   "MCA_territory:4",
+   "internal_capsule_lacunar:9.5",
+   "anterior_horn_or_ALS:2",
+   "polyneuropathy_GBS:3"
+  ],
+  "sub": "internal_capsule_lacunar"
+ },
+ {
+  "exp": "cerebrum / thalamus",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 66-year-old. Sudden onset. Numbness of the right face, arm and leg. Strength is normal 5/5. Hypertension and diabetes. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "sensory_loss",
+   "sudden_onset",
+   "hemibody_face_same_side"
+  ],
+  "top": "cerebrum",
+  "p": 0.52,
+  "markers": [
+   "RULE:hemibody_face_same_side",
+   "arm leg",
+   "RULE:sudden_onset",
+   "leg",
+   "numbness"
+  ],
+  "subs": [
+   "MCA_territory:3",
+   "internal_capsule_lacunar:3.5",
+   "thalamus:6",
+   "polyneuropathy_GBS:3"
+  ],
+  "sub": "thalamus"
+ },
+ {
+  "exp": "cerebrum / basal_ganglia",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 68-year-old. Resting pill-rolling tremor. Bradykinesia and masked facies. Cogwheel rigidity. Shuffling gait. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "movement_disorder"
+  ],
+  "top": "cerebrum",
+  "p": 0.65,
+  "markers": [
+   "RULE:movement_disorder",
+   "tremor",
+   "bradykinesia"
+  ],
+  "subs": [
+   "basal_ganglia:5"
+  ],
+  "sub": "basal_ganglia"
+ },
+ {
+  "exp": "cerebrum / occipital_lobe_or_PCA",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 59-year-old. Sudden onset. Right homonymous hemianopia. Macular sparing. Unable to recognize faces. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "visual_field_defect",
+   "sudden_onset"
+  ],
+  "top": "cerebrum",
+  "p": 0.46,
+  "markers": [
+   "RULE:visual_field_defect",
+   "RULE:sudden_onset",
+   "homonymous"
+  ],
+  "subs": [
+   "occipital_lobe_or_PCA:13",
+   "MCA_territory:1"
+  ],
+  "sub": "occipital_lobe_or_PCA"
+ },
+ {
+  "exp": "brainstem / lateral_medulla",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 55-year-old. Sudden onset. Vertigo. Hoarse voice. Difficulty swallowing. Hiccups. Horner syndrome with ptosis and miosis. Loss of pain and temperature on the right half of the face and the left side of the body. Ataxia with dysmetria on finger to nose. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "cranial_nerve_sign",
+   "crossed_pain_temp",
+   "sudden_onset",
+   "bs_posterior_circulation_cluster",
+   "bs_lower_cranial_nerves",
+   "bs_horner",
+   "bs_nystagmus_ataxia"
+  ],
+  "top": "brainstem",
+  "p": 1,
+  "markers": [
+   "RULE:crossed_pain_temp",
+   "RULE:cranial_nerve_sign",
+   "swallowing",
+   "RULE:bs_nystagmus_ataxia",
+   "vertigo"
+  ],
+  "subs": [
+   "lateral_medulla:16",
+   "C7_C8_T1:4",
+   "lower_trunk_klumpke:5",
+   "postsynaptic_MG:3"
+  ],
+  "sub": "lateral_medulla"
+ },
+ {
+  "exp": "brainstem / midbrain",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 61-year-old. Sudden onset. Double vision. Right eye down and out with ptosis, third nerve palsy. Dilated pupil not reactive to light. Weakness of the left arm and left leg. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "cranial_nerve_sign",
+   "ocular_bulbar_bilateral",
+   "sudden_onset",
+   "bs_eye_movement",
+   "hemi_weakness"
+  ],
+  "top": "brainstem",
+  "p": 0.87,
+  "markers": [
+   "RULE:cranial_nerve_sign",
+   "light",
+   "palsy",
+   "RULE:sudden_onset",
+   "RULE:bs_eye_movement"
+  ],
+  "subs": [
+   "midbrain:10",
+   "lateral_medulla:3",
+   "medial_medulla:1",
+   "postsynaptic_MG:3"
+  ],
+  "sub": "midbrain"
+ },
+ {
+  "exp": "brainstem / medial_medulla",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 63-year-old. Sudden onset. Tongue deviates to the left. Weakness of the right arm and right leg. Loss of vibration and position sense. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "cranial_nerve_sign",
+   "dorsal_column",
+   "sudden_onset",
+   "bs_lower_cranial_nerves"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.3,
+  "markers": [
+   "right leg",
+   "sense",
+   "RULE:dorsal_column",
+   "leg"
+  ],
+  "subs": [
+   "medial_medulla:7",
+   "posterior_columns:4"
+  ],
+  "sub": "no_call"
+ },
+ {
+  "exp": "spinal_cord / transverse_or_compressive",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 34-year-old. Back pain. Weakness of both lower extremities. Urinary retention. Spasticity with increased tone. Brisk reflexes 3+. Right Babinski sign, upgoing plantar. Sensory level at T10, below the umbilicus. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "back_or_neck_pain",
+   "paraparesis_quadriparesis",
+   "sensory_level",
+   "sphincter",
+   "umn_signs"
+  ],
+  "top": "spinal_cord",
+  "p": 0.99,
+  "markers": [
+   "RULE:back_or_neck_pain",
+   "RULE:paraparesis_quadriparesis",
+   "below",
+   "back",
+   "spasticity"
+  ],
+  "subs": [
+   "posterior_columns:1",
+   "anterior_horn_or_ALS:2",
+   "transverse_or_compressive:9",
+   "cauda_equina:4"
+  ],
+  "sub": "transverse_or_compressive"
+ },
+ {
+  "exp": "spinal_cord / central_cord_syrinx",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 30-year-old. Painless burns on the hands. Cape-like loss of pain and temperature over both shoulders and arms. Wasting of the hand muscles. Loss of pain and temperature with vibration and position sense preserved. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "dissociated_sensory"
+  ],
+  "top": "spinal_cord",
+  "p": 0.62,
+  "markers": [
+   "arms",
+   "muscles",
+   "vibration",
+   "RULE:dissociated_sensory",
+   "hand"
+  ],
+  "subs": [
+   "central_cord_syrinx:13",
+   "anterior_cord:7",
+   "anterior_horn_or_ALS:2"
+  ],
+  "sub": "central_cord_syrinx"
+ },
+ {
+  "exp": "spinal_cord / posterior_columns",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 58-year-old. Vegan diet. Loss of vibration and position sense. Romberg sign positive. Numbness tingling in both feet. Hyperreflexia. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "dorsal_column",
+   "stocking_glove",
+   "sensory_loss",
+   "umn_signs"
+  ],
+  "top": "spinal_cord",
+  "p": 0.64,
+  "markers": [
+   "RULE:dorsal_column",
+   "RULE:umn_signs",
+   "numbness tingling",
+   "hyperreflexia",
+   "vibration"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "posterior_columns:9",
+   "anterior_horn_or_ALS:2",
+   "polyneuropathy_GBS:3"
+  ],
+  "sub": "posterior_columns"
+ },
+ {
+  "exp": "spinal_cord / anterior_horn_or_ALS",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 57-year-old. Wasting of the hand muscles. Fasciculations. Hyperreflexia. Right Babinski sign, upgoing plantar. Sensation is intact. Dysarthria. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "cranial_nerve_sign",
+   "mixed_umn_lmn",
+   "sensation_normal",
+   "umn_signs"
+  ],
+  "top": "spinal_cord",
+  "p": 0.95,
+  "markers": [
+   "fasciculations",
+   "RULE:mixed_umn_lmn",
+   "RULE:umn_signs",
+   "dysarthria",
+   "hyperreflexia"
+  ],
+  "subs": [
+   "internal_capsule_lacunar:3",
+   "central_cord_syrinx:2",
+   "posterior_columns:1",
+   "anterior_horn_or_ALS:11"
+  ],
+  "sub": "anterior_horn_or_ALS"
+ },
+ {
+  "exp": "spinal_roots / L5",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 45-year-old. Back pain. Pain radiating down the leg. Weakness of great toe dorsiflexion, cannot heel walk. Sensory loss in the L5 dermatome. Numbness over the dorsum of the foot. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "back_or_neck_pain",
+   "radiating_pain",
+   "root_pattern",
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "top": "spinal_roots",
+  "p": 0.98,
+  "markers": [
+   "RULE:root_pattern",
+   "pain",
+   "RULE:radiating_pain",
+   "back",
+   "pain radiating"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "transverse_or_compressive:2",
+   "L5:4",
+   "common_peroneal:4"
+  ],
+  "sub": "L5"
+ },
+ {
+  "exp": "spinal_roots / S1",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 40-year-old. Low back pain. Pain radiating down the leg. Absent ankle reflex. Numbness of the lateral foot. Weakness of plantar flexion, cannot stand on toes. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "back_or_neck_pain",
+   "radiating_pain",
+   "reflex_loss",
+   "sensory_loss"
+  ],
+  "top": "spinal_roots",
+  "p": 0.98,
+  "markers": [
+   "pain",
+   "low back",
+   "RULE:radiating_pain",
+   "ankle",
+   "back"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "transverse_or_compressive:2",
+   "S1:4",
+   "tibial:4",
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "sub": "S1"
+ },
+ {
+  "exp": "spinal_roots / cauda_equina",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 50-year-old. Back pain. Pain radiating down the leg. Saddle numbness. Urinary retention. Perianal numbness. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "back_or_neck_pain",
+   "sphincter",
+   "radiating_pain",
+   "sensory_loss"
+  ],
+  "top": "spinal_roots",
+  "p": 0.73,
+  "markers": [
+   "pain",
+   "RULE:radiating_pain",
+   "back",
+   "pain radiating",
+   "RULE:back_or_neck_pain"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "transverse_or_compressive:7",
+   "cauda_equina:4"
+  ],
+  "sub": "cauda_equina"
+ },
+ {
+  "exp": "peripheral_nerve / radial",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 41-year-old. Wrist drop, unable to extend the wrist and fingers. Numbness over the dorsum of the hand. Uses crutches. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.84,
+  "markers": [
+   "RULE:single_nerve_pattern",
+   "fingers",
+   "RULE:sensory_loss",
+   "wrist",
+   "numbness"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "radial:4"
+  ],
+  "sub": "radial"
+ },
+ {
+  "exp": "peripheral_nerve / median",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 38-year-old. Pregnancy. Nocturnal tingling of the hand. Numbness of the thumb, index and middle fingers. Positive Tinel sign and Phalen test. Thenar wasting. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.97,
+  "markers": [
+   "tinel",
+   "RULE:single_nerve_pattern",
+   "fingers",
+   "RULE:sensory_loss",
+   "tingling"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "anterior_horn_or_ALS:2",
+   "C5_C6:4",
+   "C7_C8_T1:4",
+   "median:4"
+  ],
+  "sub": "median"
+ },
+ {
+  "exp": "peripheral_nerve / ulnar",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 45-year-old. Numbness of the little finger and ring finger. Weak interossei, cannot spread the fingers. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.73,
+  "markers": [
+   "RULE:single_nerve_pattern",
+   "fingers",
+   "RULE:sensory_loss",
+   "numbness",
+   "finger"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "C7_C8_T1:4",
+   "ulnar:4"
+  ],
+  "sub": "ulnar"
+ },
+ {
+  "exp": "peripheral_nerve / common_peroneal",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 35-year-old. Crosses her legs. Foot drop, unable to dorsiflex and evert the foot. Numbness over the dorsum of the foot. High-stepping gait. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.67,
+  "markers": [
+   "RULE:single_nerve_pattern",
+   "RULE:sensory_loss",
+   "legs",
+   "foot",
+   "numbness"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "L5:4",
+   "common_peroneal:4"
+  ],
+  "sub": "common_peroneal"
+ },
+ {
+  "exp": "peripheral_nerve / polyneuropathy_GBS",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 28-year-old. Diarrhea two weeks before the weakness. Ascending weakness starting in the feet. Areflexia. Albuminocytologic dissociation. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "ascending_areflexic"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.93,
+  "markers": [
+   "areflexia",
+   "RULE:ascending_areflexic",
+   "diarrhea",
+   "ascending",
+   "feet"
+  ],
+  "subs": [
+   "polyneuropathy_GBS:3"
+  ],
+  "sub": "polyneuropathy_GBS"
+ },
+ {
+  "exp": "peripheral_nerve / polyneuropathy_GBS (length-dependent)",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 60-year-old. Hypertension and diabetes. Burning pain in both feet. Stocking and glove sensory loss. Absent ankle reflex. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "reflex_loss",
+   "stocking_glove",
+   "sensory_loss"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.91,
+  "markers": [
+   "RULE:stocking_glove",
+   "burning",
+   "RULE:sensory_loss",
+   "sensory",
+   "RULE:reflex_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "internal_capsule_lacunar:1",
+   "thalamus:4",
+   "S1:4",
+   "polyneuropathy_GBS:3",
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "sub": "polyneuropathy_GBS"
+ },
+ {
+  "exp": "NMJ / postsynaptic_MG",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 29-year-old. Bilateral ptosis. Double vision. Weakness worse at the end of the day and improves after rest. Difficulty chewing. Sensation is intact. Reflexes are normal. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "cranial_nerve_sign",
+   "fatigable",
+   "ocular_bulbar_bilateral",
+   "sensation_normal"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.97,
+  "markers": [
+   "RULE:fatigable",
+   "ptosis",
+   "RULE:ocular_bulbar_bilateral",
+   "RULE:cranial_nerve_sign",
+   "bilateral ptosis"
+  ],
+  "subs": [
+   "internal_capsule_lacunar:3",
+   "lateral_medulla:3",
+   "anterior_horn_or_ALS:2",
+   "cauda_equina:1",
+   "postsynaptic_MG:4"
+  ],
+  "sub": "postsynaptic_MG"
+ },
+ {
+  "exp": "NMJ / presynaptic_LEMS",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 62-year-old. Smoker with a lung mass. Proximal weakness of the hip and shoulder girdle. Strength improves after repeated exercise. Dry mouth with weakness. Constipation. Absent patellar reflex. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "reflex_loss",
+   "fatigable",
+   "ocular_bulbar_bilateral",
+   "proximal_weakness"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.97,
+  "markers": [
+   "RULE:fatigable",
+   "RULE:ocular_bulbar_bilateral",
+   "exercise",
+   "reflex",
+   "RULE:proximal_weakness"
+  ],
+  "subs": [
+   "L4:4",
+   "femoral:4",
+   "presynaptic_LEMS_botulism:3",
+   "inflammatory_myopathy:3"
+  ],
+  "sub": "presynaptic_LEMS_botulism"
+ },
+ {
+  "exp": "muscle / inflammatory_myopathy",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 50-year-old. Proximal weakness of the hip and shoulder girdle. Difficulty combing her hair. Heliotrope rash and Gottron papules. Muscle pain. Elevated creatine kinase. Sensation is intact. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "proximal_weakness",
+   "muscle_markers",
+   "sensation_normal"
+  ],
+  "top": "muscle",
+  "p": 1,
+  "markers": [
+   "RULE:muscle_markers",
+   "hip",
+   "muscle",
+   "kinase",
+   "proximal"
+  ],
+  "subs": [
+   "internal_capsule_lacunar:3",
+   "anterior_horn_or_ALS:2",
+   "presynaptic_LEMS_botulism:3",
+   "inflammatory_myopathy:3"
+  ],
+  "sub": "inflammatory_myopathy"
+ },
+ {
+  "exp": "muscle / dystrophy",
+  "text": "== ONSET AND COURSE == == BEFORE ONSET == == ACHES == A 5-year-old. Delayed walking. Gowers sign. Enlarged calves. Waddling gait. Family history in a brother and uncle. Elevated creatine kinase. == CONTINENCE == == OTHER SYMPTOMS == == BACKGROUND == == MENTAL STATE == == CRANIAL NERVES == == MOTOR INSPECTION AND TONE == == MOTOR POWER AND PATTERN == == TENDON JERKS == == SENSIBILITY == == COORDINATION == == STANCE AND WALKING == == BEDSIDE TESTS ==",
+  "rules": [
+   "proximal_weakness",
+   "muscle_markers"
+  ],
+  "top": "muscle",
+  "p": 0.95,
+  "markers": [
+   "RULE:muscle_markers",
+   "brother",
+   "kinase",
+   "elevated",
+   "RULE:proximal_weakness"
+  ],
+  "subs": [
+   "basal_ganglia:1",
+   "superior_gluteal:5",
+   "dystrophy:3"
+  ],
+  "sub": "dystrophy"
+ }
+]

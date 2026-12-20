@@ -1,0 +1,2587 @@
+[
+ {
+  "sec": "H1 Onset and course",
+  "label": "Sudden onset",
+  "phrase": "sudden onset",
+  "rules": [
+   "sudden_onset"
+  ],
+  "subs": [],
+  "top": "cerebrum",
+  "p": 0.28
+ },
+ {
+  "sec": "H1 Onset and course",
+  "label": "Onset over hours (state number)",
+  "phrase": "onset 3 hours ago",
+  "rules": [
+   "sudden_onset"
+  ],
+  "subs": [],
+  "top": "cerebrum",
+  "p": 0.28
+ },
+ {
+  "sec": "H1 Onset and course",
+  "label": "Ascending weakness",
+  "phrase": "ascending weakness starting in the feet",
+  "rules": [
+   "ascending_areflexic"
+  ],
+  "subs": [
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.61
+ },
+ {
+  "sec": "H1 Onset and course",
+  "label": "Fatigable, worse in the evening",
+  "phrase": "weakness worse at the end of the day and improves after rest",
+  "rules": [
+   "fatigable"
+  ],
+  "subs": [
+   "postsynaptic_MG:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.6
+ },
+ {
+  "sec": "H1 Onset and course",
+  "label": "Improves with repeated effort",
+  "phrase": "strength improves after repeated exercise",
+  "rules": [
+   "fatigable"
+  ],
+  "subs": [
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.75
+ },
+ {
+  "sec": "H1 Onset and course",
+  "label": "Descending weakness",
+  "phrase": "descending weakness",
+  "rules": [],
+  "subs": [
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H1 Onset and course",
+  "label": "Delayed motor milestones",
+  "phrase": "delayed walking",
+  "rules": [],
+  "subs": [
+   "dystrophy:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Diarrhoea before weakness",
+  "phrase": "diarrhea two weeks before the weakness",
+  "rules": [
+   "ascending_areflexic"
+  ],
+  "subs": [
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.43
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Upper respiratory infection before weakness",
+  "phrase": "upper respiratory infection before the weakness",
+  "rules": [
+   "ascending_areflexic"
+  ],
+  "subs": [
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.59
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Recent vaccination before weakness",
+  "phrase": "recent vaccination before the weakness",
+  "rules": [
+   "ascending_areflexic"
+  ],
+  "subs": [
+   "transverse_or_compressive:2",
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.31
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Head trauma",
+  "phrase": "head trauma",
+  "rules": [
+   "headache_raised_icp"
+  ],
+  "subs": [],
+  "top": "cerebrum",
+  "p": 0.31
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Loss of consciousness then lucid interval",
+  "phrase": "loss of consciousness with a lucid interval",
+  "rules": [
+   "headache_raised_icp"
+  ],
+  "subs": [],
+  "top": "brainstem",
+  "p": 0.36
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Stab wound to the back",
+  "phrase": "stab wound to the back",
+  "rules": [],
+  "subs": [
+   "hemicord_brown_sequard:3"
+  ],
+  "top": "spinal_cord",
+  "p": 0.28
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Neck hyperextension or whiplash injury",
+  "phrase": "hyperextension injury of the neck in a motor vehicle accident",
+  "rules": [],
+  "subs": [
+   "central_cord_syrinx:3"
+  ],
+  "top": "spinal_cord",
+  "p": 0.28
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Fall onto the shoulder",
+  "phrase": "fall onto the shoulder",
+  "rules": [],
+  "subs": [
+   "upper_trunk_erb:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Shoulder dystocia at birth",
+  "phrase": "shoulder dystocia at birth",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "C5_C6:4",
+   "upper_trunk_erb:5"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.25
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Grabbed a branch while falling (upward traction)",
+  "phrase": "grabbed a tree branch while falling",
+  "rules": [],
+  "subs": [
+   "lower_trunk_klumpke:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Aortic aneurysm repair or hypotension",
+  "phrase": "aortic aneurysm repair with hypotension",
+  "rules": [],
+  "subs": [
+   "anterior_cord:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Pelvic surgery or lithotomy position",
+  "phrase": "pelvic surgery in the lithotomy position",
+  "rules": [],
+  "subs": [
+   "femoral:4",
+   "obturator:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Mastectomy or axillary dissection",
+  "phrase": "mastectomy with axillary lymph node dissection",
+  "rules": [],
+  "subs": [
+   "long_thoracic:5"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.25
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Gluteal intramuscular injection",
+  "phrase": "gluteal intramuscular injection",
+  "rules": [],
+  "subs": [
+   "superior_gluteal:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Rapid correction of low sodium",
+  "phrase": "rapid correction of hyponatremia",
+  "rules": [],
+  "subs": [
+   "pons:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H2 Preceding events",
+  "label": "Home-canned food or honey (infant)",
+  "phrase": "ate home-canned food",
+  "rules": [
+   "ocular_bulbar_bilateral"
+  ],
+  "subs": [
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.39
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Headache",
+  "phrase": "headache",
+  "rules": [],
+  "subs": [],
+  "top": "cerebrum",
+  "p": 0.43
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Back pain",
+  "phrase": "back pain",
+  "rules": [
+   "back_or_neck_pain"
+  ],
+  "subs": [
+   "transverse_or_compressive:2"
+  ],
+  "top": "spinal_roots",
+  "p": 0.4
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Neck pain",
+  "phrase": "neck pain",
+  "rules": [
+   "back_or_neck_pain"
+  ],
+  "subs": [],
+  "top": "spinal_roots",
+  "p": 0.38
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Pain radiating down the leg",
+  "phrase": "pain radiating down the leg",
+  "rules": [
+   "radiating_pain"
+  ],
+  "subs": [],
+  "top": "spinal_roots",
+  "p": 0.66
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Pain radiating down the arm",
+  "phrase": "pain radiating down the arm",
+  "rules": [
+   "radiating_pain"
+  ],
+  "subs": [],
+  "top": "spinal_roots",
+  "p": 0.71
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Pain relieved by sitting or bending forward",
+  "phrase": "leg pain relieved by sitting or bending forward",
+  "rules": [
+   "root_pattern"
+  ],
+  "subs": [],
+  "top": "spinal_roots",
+  "p": 0.89
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Burning feet",
+  "phrase": "burning pain in both feet",
+  "rules": [
+   "stocking_glove"
+  ],
+  "subs": [
+   "thalamus:4",
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.77
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Muscle pain",
+  "phrase": "muscle pain",
+  "rules": [
+   "muscle_markers"
+  ],
+  "subs": [],
+  "top": "muscle",
+  "p": 0.87
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Burning one-sided pain months after a stroke",
+  "phrase": "burning pain months after the stroke",
+  "rules": [],
+  "subs": [
+   "thalamus:4",
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.37
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Painless burns (does not feel burns)",
+  "phrase": "painless burns on the hands",
+  "rules": [],
+  "subs": [
+   "central_cord_syrinx:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H3 Pain",
+  "label": "Night-time hand symptoms",
+  "phrase": "nocturnal tingling of the hand",
+  "rules": [
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "subs": [
+   "median:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.55
+ },
+ {
+  "sec": "H4 Bladder, bowel and sexual function",
+  "label": "Urinary retention",
+  "phrase": "urinary retention",
+  "rules": [
+   "sphincter"
+  ],
+  "subs": [
+   "transverse_or_compressive:3",
+   "cauda_equina:4"
+  ],
+  "top": "spinal_cord",
+  "p": 0.29
+ },
+ {
+  "sec": "H4 Bladder, bowel and sexual function",
+  "label": "Urinary incontinence",
+  "phrase": "urinary incontinence",
+  "rules": [
+   "sphincter"
+  ],
+  "subs": [
+   "frontal_lobe_or_ACA:3",
+   "transverse_or_compressive:3",
+   "cauda_equina:4"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.55
+ },
+ {
+  "sec": "H4 Bladder, bowel and sexual function",
+  "label": "Bowel incontinence",
+  "phrase": "fecal incontinence",
+  "rules": [
+   "sphincter"
+  ],
+  "subs": [
+   "transverse_or_compressive:3",
+   "cauda_equina:4"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.33
+ },
+ {
+  "sec": "H4 Bladder, bowel and sexual function",
+  "label": "Saddle numbness",
+  "phrase": "saddle numbness",
+  "rules": [
+   "sphincter",
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "transverse_or_compressive:2",
+   "cauda_equina:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.26
+ },
+ {
+  "sec": "H4 Bladder, bowel and sexual function",
+  "label": "Erectile dysfunction",
+  "phrase": "erectile dysfunction",
+  "rules": [],
+  "subs": [
+   "cauda_equina:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H4 Bladder, bowel and sexual function",
+  "label": "Constipation",
+  "phrase": "constipation",
+  "rules": [],
+  "subs": [
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.21
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Confusion",
+  "phrase": "confusion",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [],
+  "top": "cerebrum",
+  "p": 0.31
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Memory loss",
+  "phrase": "memory loss",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "temporal_lobe_or_hippocampus:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.51
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Personality or behaviour change",
+  "phrase": "personality change",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "frontal_lobe_or_ACA:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.4
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Seizure",
+  "phrase": "seizure",
+  "rules": [
+   "seizure"
+  ],
+  "subs": [],
+  "top": "cerebrum",
+  "p": 0.59
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Lip smacking automatisms",
+  "phrase": "lip smacking automatisms",
+  "rules": [
+   "seizure"
+  ],
+  "subs": [
+   "temporal_lobe_or_hippocampus:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.41
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Deja vu or smell aura",
+  "phrase": "deja vu aura",
+  "rules": [
+   "seizure"
+  ],
+  "subs": [
+   "temporal_lobe_or_hippocampus:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.33
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Double vision",
+  "phrase": "double vision",
+  "rules": [
+   "cranial_nerve_sign"
+  ],
+  "subs": [
+   "postsynaptic_MG:3"
+  ],
+  "top": "brainstem",
+  "p": 0.41
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Vertigo",
+  "phrase": "vertigo",
+  "rules": [
+   "cranial_nerve_sign"
+  ],
+  "subs": [
+   "lateral_medulla:3"
+  ],
+  "top": "brainstem",
+  "p": 0.65
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Slurred speech",
+  "phrase": "slurred speech",
+  "rules": [],
+  "subs": [
+   "MCA_territory:2",
+   "anterior_horn_or_ALS:1"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Difficulty swallowing",
+  "phrase": "difficulty swallowing",
+  "rules": [
+   "cranial_nerve_sign"
+  ],
+  "subs": [
+   "lateral_medulla:4"
+  ],
+  "top": "brainstem",
+  "p": 0.65
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Hoarse voice",
+  "phrase": "hoarse voice",
+  "rules": [
+   "cranial_nerve_sign",
+   "bs_lower_cranial_nerves"
+  ],
+  "subs": [
+   "lateral_medulla:4"
+  ],
+  "top": "brainstem",
+  "p": 0.34
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Hiccups",
+  "phrase": "hiccups",
+  "rules": [
+   "cranial_nerve_sign",
+   "bs_lower_cranial_nerves"
+  ],
+  "subs": [
+   "lateral_medulla:2"
+  ],
+  "top": "brainstem",
+  "p": 0.34
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Difficulty chewing",
+  "phrase": "difficulty chewing",
+  "rules": [
+   "ocular_bulbar_bilateral"
+  ],
+  "subs": [
+   "postsynaptic_MG:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.39
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Dry mouth",
+  "phrase": "dry mouth with weakness",
+  "rules": [
+   "ocular_bulbar_bilateral"
+  ],
+  "subs": [
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.46
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Hearing loss or tinnitus",
+  "phrase": "hearing loss and tinnitus",
+  "rules": [
+   "bs_hearing_or_facial_sensation"
+  ],
+  "subs": [],
+  "top": "brainstem",
+  "p": 0.34
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Difficulty climbing stairs",
+  "phrase": "difficulty climbing stairs",
+  "rules": [
+   "proximal_weakness"
+  ],
+  "subs": [
+   "dystrophy:3"
+  ],
+  "top": "muscle",
+  "p": 0.37
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Difficulty rising from a chair",
+  "phrase": "difficulty rising from a chair",
+  "rules": [
+   "proximal_weakness"
+  ],
+  "subs": [],
+  "top": "neuromuscular_junction",
+  "p": 0.2
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Difficulty combing hair",
+  "phrase": "difficulty combing her hair",
+  "rules": [
+   "proximal_weakness"
+  ],
+  "subs": [
+   "inflammatory_myopathy:3"
+  ],
+  "top": "muscle",
+  "p": 0.25
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Fever",
+  "phrase": "fever",
+  "rules": [],
+  "subs": [
+   "transverse_or_compressive:2"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Weight loss",
+  "phrase": "weight loss",
+  "rules": [],
+  "subs": [
+   "transverse_or_compressive:2",
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H5 Other symptoms",
+  "label": "Skin rash (purple eyelids, knuckle papules)",
+  "phrase": "heliotrope rash and Gottron papules",
+  "rules": [
+   "muscle_markers"
+  ],
+  "subs": [
+   "inflammatory_myopathy:3"
+  ],
+  "top": "muscle",
+  "p": 0.95
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Hypertension or diabetes",
+  "phrase": "hypertension and diabetes",
+  "rules": [],
+  "subs": [
+   "internal_capsule_lacunar:1",
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Alcohol use",
+  "phrase": "alcohol use",
+  "rules": [],
+  "subs": [
+   "temporal_lobe_or_hippocampus:2"
+  ],
+  "top": "brainstem",
+  "p": 0.32
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Smoker or lung mass",
+  "phrase": "smoker with a lung mass",
+  "rules": [],
+  "subs": [
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Known cancer or metastases",
+  "phrase": "known cancer with metastasis",
+  "rules": [],
+  "subs": [
+   "transverse_or_compressive:2"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Intravenous drug use",
+  "phrase": "intravenous drug use",
+  "rules": [],
+  "subs": [
+   "transverse_or_compressive:2"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Vegan diet, gastrectomy, metformin or nitrous oxide",
+  "phrase": "vegan diet",
+  "rules": [],
+  "subs": [
+   "posterior_columns:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Syphilis",
+  "phrase": "syphilis",
+  "rules": [],
+  "subs": [
+   "posterior_columns:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "On anticoagulant (warfarin, heparin) or haemophilia",
+  "phrase": "on warfarin",
+  "rules": [],
+  "subs": [
+   "femoral:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Liver disease (copper)",
+  "phrase": "liver disease",
+  "rules": [],
+  "subs": [
+   "basal_ganglia:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Pregnancy, hypothyroidism or typing",
+  "phrase": "pregnancy",
+  "rules": [],
+  "subs": [
+   "median:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Uses crutches",
+  "phrase": "uses crutches",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "radial:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.25
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Tight belt or obesity",
+  "phrase": "tight belt",
+  "rules": [],
+  "subs": [
+   "lateral_femoral_cutaneous:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Habitually crosses legs or leg in a cast",
+  "phrase": "crosses her legs",
+  "rules": [],
+  "subs": [],
+  "top": "spinal_cord",
+  "p": 0.21
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Unvaccinated with fever (polio)",
+  "phrase": "unvaccinated",
+  "rules": [],
+  "subs": [
+   "anterior_horn_or_ALS:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Family history (brother, uncle)",
+  "phrase": "family history in a brother and uncle",
+  "rules": [],
+  "subs": [
+   "basal_ganglia:1",
+   "dystrophy:3"
+  ],
+  "top": "muscle",
+  "p": 0.3
+ },
+ {
+  "sec": "H6 Background and risk factors",
+  "label": "Thymoma",
+  "phrase": "thymoma",
+  "rules": [
+   "fatigable"
+  ],
+  "subs": [
+   "postsynaptic_MG:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.6
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Disoriented",
+  "phrase": "disoriented",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "internal_capsule_lacunar:1.5"
+  ],
+  "top": "brainstem",
+  "p": 0.27
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Poor recall",
+  "phrase": "recall only one of three objects",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "temporal_lobe_or_hippocampus:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.49
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Non-fluent speech",
+  "phrase": "nonfluent speech in short, simple sentences",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "frontal_lobe_or_ACA:4",
+   "temporal_lobe_or_hippocampus:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.31
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Aphasia, cannot repeat",
+  "phrase": "aphasia, unable to repeat phrases",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "MCA_territory:2"
+  ],
+  "top": "cerebrum",
+  "p": 0.74
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Fluent speech with neologisms",
+  "phrase": "fluent speech with neologisms",
+  "rules": [],
+  "subs": [
+   "temporal_lobe_or_hippocampus:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Comprehension impaired",
+  "phrase": "comprehension is impaired",
+  "rules": [],
+  "subs": [
+   "temporal_lobe_or_hippocampus:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.3
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Comprehension intact, follows commands (useful normal)",
+  "phrase": "comprehension intact and follows commands",
+  "rules": [],
+  "subs": [
+   "frontal_lobe_or_ACA:1",
+   "internal_capsule_lacunar:1.5"
+  ],
+  "top": "cerebrum",
+  "p": 0.36
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Speech and language normal (useful normal)",
+  "phrase": "no aphasia",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "MCA_territory:2",
+   "internal_capsule_lacunar:1.5"
+  ],
+  "top": "cerebrum",
+  "p": 0.56
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Neglect of one side",
+  "phrase": "neglect of the [SIDE] side",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "parietal_lobe:5",
+   "MCA_territory:2"
+  ],
+  "top": "cerebrum",
+  "p": 0.31
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Acalculia, agraphia, finger agnosia, right-left confusion",
+  "phrase": "acalculia, agraphia, finger agnosia and right-left confusion",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "parietal_lobe:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.37
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Dressing or constructional apraxia",
+  "phrase": "dressing apraxia",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "parietal_lobe:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.39
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Astereognosis or impaired graphesthesia",
+  "phrase": "astereognosis",
+  "rules": [],
+  "subs": [
+   "parietal_lobe:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Cannot recognise faces",
+  "phrase": "unable to recognize faces",
+  "rules": [],
+  "subs": [
+   "occipital_lobe_or_PCA:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Alexia without agraphia",
+  "phrase": "alexia without agraphia",
+  "rules": [],
+  "subs": [
+   "parietal_lobe:5",
+   "occipital_lobe_or_PCA:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Disinhibition or apathy",
+  "phrase": "disinhibited behavior and apathy",
+  "rules": [
+   "cognition_language"
+  ],
+  "subs": [
+   "frontal_lobe_or_ACA:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.53
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Abulia or grasp reflex",
+  "phrase": "grasp reflex",
+  "rules": [],
+  "subs": [
+   "frontal_lobe_or_ACA:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.25
+ },
+ {
+  "sec": "E1 Mental state and higher functions",
+  "label": "Coma",
+  "phrase": "coma",
+  "rules": [],
+  "subs": [],
+  "top": "brainstem",
+  "p": 0.29
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Homonymous hemianopia (side)",
+  "phrase": "[SIDE] homonymous hemianopia",
+  "rules": [
+   "visual_field_defect"
+  ],
+  "subs": [
+   "occipital_lobe_or_PCA:10",
+   "MCA_territory:1"
+  ],
+  "top": "cerebrum",
+  "p": 0.4
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Macular sparing",
+  "phrase": "macular sparing",
+  "rules": [],
+  "subs": [
+   "occipital_lobe_or_PCA:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Superior quadrantanopia",
+  "phrase": "[SIDE] superior quadrantanopia",
+  "rules": [
+   "visual_field_defect"
+  ],
+  "subs": [
+   "temporal_lobe_or_hippocampus:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.4
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Visual fields full (useful normal)",
+  "phrase": "visual fields are full",
+  "rules": [
+   "visual_field_defect"
+  ],
+  "subs": [
+   "internal_capsule_lacunar:1.5"
+  ],
+  "top": "cerebrum",
+  "p": 0.4
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Papilledema",
+  "phrase": "papilledema",
+  "rules": [
+   "headache_raised_icp"
+  ],
+  "subs": [],
+  "top": "cerebrum",
+  "p": 0.28
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Dilated pupil not reactive to light",
+  "phrase": "dilated pupil not reactive to light",
+  "rules": [],
+  "subs": [
+   "midbrain:5"
+  ],
+  "top": "brainstem",
+  "p": 0.4
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Pinpoint pupils",
+  "phrase": "pinpoint pupils",
+  "rules": [
+   "bs_coma_quadriplegia_eyes"
+  ],
+  "subs": [
+   "pons:3"
+  ],
+  "top": "brainstem",
+  "p": 0.23
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Light-near dissociation or Argyll Robertson pupils",
+  "phrase": "Argyll Robertson pupils",
+  "rules": [
+   "dorsal_column"
+  ],
+  "subs": [
+   "posterior_columns:4"
+  ],
+  "top": "spinal_cord",
+  "p": 0.26
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Horner syndrome (ptosis and miosis)",
+  "phrase": "Horner syndrome with ptosis and miosis",
+  "rules": [
+   "cranial_nerve_sign",
+   "bs_horner"
+  ],
+  "subs": [
+   "lateral_medulla:3",
+   "C7_C8_T1:4",
+   "lower_trunk_klumpke:5",
+   "postsynaptic_MG:3"
+  ],
+  "top": "brainstem",
+  "p": 0.42
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Eye down and out with ptosis (third nerve)",
+  "phrase": "[SIDE] eye down and out with ptosis, third nerve palsy",
+  "rules": [
+   "cranial_nerve_sign",
+   "bs_eye_movement"
+  ],
+  "subs": [
+   "midbrain:5",
+   "lateral_medulla:3",
+   "postsynaptic_MG:3"
+  ],
+  "top": "brainstem",
+  "p": 0.64
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Eye does not move outward (sixth nerve)",
+  "phrase": "[SIDE] sixth nerve palsy, [SIDE] eye does not move outward",
+  "rules": [
+   "bs_eye_movement"
+  ],
+  "subs": [
+   "pons:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.36
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Internuclear ophthalmoplegia",
+  "phrase": "internuclear ophthalmoplegia, unable to adduct the [SIDE] eye with nystagmus in the abducting eye",
+  "rules": [
+   "cranial_nerve_sign",
+   "single_nerve_pattern",
+   "bs_eye_movement",
+   "bs_nystagmus_ataxia"
+  ],
+  "subs": [
+   "pons:9",
+   "lateral_medulla:3"
+  ],
+  "top": "brainstem",
+  "p": 0.52
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Upward or vertical gaze palsy",
+  "phrase": "unable to look upward, vertical gaze palsy",
+  "rules": [
+   "cranial_nerve_sign",
+   "bs_eye_movement"
+  ],
+  "subs": [
+   "midbrain:5"
+  ],
+  "top": "brainstem",
+  "p": 0.82
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Horizontal (lateral) gaze palsy",
+  "phrase": "[SIDE] lateral gaze palsy",
+  "rules": [
+   "cranial_nerve_sign",
+   "bs_eye_movement"
+  ],
+  "subs": [
+   "pons:4"
+  ],
+  "top": "brainstem",
+  "p": 0.82
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Skew deviation",
+  "phrase": "skew deviation",
+  "rules": [
+   "bs_eye_movement"
+  ],
+  "subs": [],
+  "top": "brainstem",
+  "p": 0.29
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Bilateral ptosis",
+  "phrase": "bilateral ptosis",
+  "rules": [
+   "ocular_bulbar_bilateral"
+  ],
+  "subs": [
+   "lateral_medulla:3",
+   "cauda_equina:1",
+   "postsynaptic_MG:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.83
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Nystagmus",
+  "phrase": "nystagmus",
+  "rules": [
+   "cranial_nerve_sign",
+   "bs_nystagmus_ataxia"
+  ],
+  "subs": [
+   "lateral_medulla:3"
+  ],
+  "top": "brainstem",
+  "p": 0.66
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Facial numbness",
+  "phrase": "facial numbness",
+  "rules": [
+   "sensory_loss",
+   "bs_hearing_or_facial_sensation"
+  ],
+  "subs": [
+   "MCA_territory:1"
+  ],
+  "top": "brainstem",
+  "p": 0.37
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Absent corneal reflex",
+  "phrase": "absent corneal reflex",
+  "rules": [
+   "reflex_loss",
+   "bs_hearing_or_facial_sensation"
+  ],
+  "subs": [
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "brainstem",
+  "p": 0.32
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Facial droop (side)",
+  "phrase": "[SIDE] facial droop",
+  "rules": [],
+  "subs": [],
+  "top": "cerebrum",
+  "p": 0.35
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Facial weakness with opposite limb weakness",
+  "phrase": "[SIDE] facial weakness with contralateral hemiparesis",
+  "rules": [
+   "bs_cranial_nerve_plus_long_tract",
+   "hemibody_face_same_side",
+   "hemi_weakness"
+  ],
+  "subs": [
+   "pons:3",
+   "medial_medulla:1"
+  ],
+  "top": "cerebrum",
+  "p": 0.72
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Palate or uvula deviates; absent gag",
+  "phrase": "uvula deviates to the [SIDE] and absent gag reflex",
+  "rules": [
+   "cranial_nerve_sign",
+   "reflex_loss",
+   "bs_lower_cranial_nerves"
+  ],
+  "subs": [
+   "lateral_medulla:4",
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "brainstem",
+  "p": 0.31
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Tongue deviates (side)",
+  "phrase": "tongue deviates to the [SIDE]",
+  "rules": [
+   "cranial_nerve_sign",
+   "bs_lower_cranial_nerves"
+  ],
+  "subs": [
+   "medial_medulla:6"
+  ],
+  "top": "brainstem",
+  "p": 0.34
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Tongue fasciculations or atrophy",
+  "phrase": "tongue atrophy with tongue fasciculations",
+  "rules": [
+   "bs_lower_cranial_nerves"
+  ],
+  "subs": [
+   "anterior_horn_or_ALS:11"
+  ],
+  "top": "spinal_cord",
+  "p": 0.23
+ },
+ {
+  "sec": "E2 Cranial nerves",
+  "label": "Dysarthria",
+  "phrase": "dysarthria",
+  "rules": [
+   "cranial_nerve_sign"
+  ],
+  "subs": [
+   "anterior_horn_or_ALS:1"
+  ],
+  "top": "brainstem",
+  "p": 0.34
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Wasting (say where)",
+  "phrase": "wasting of the hand muscles",
+  "rules": [],
+  "subs": [
+   "central_cord_syrinx:2",
+   "anterior_horn_or_ALS:2"
+  ],
+  "top": "spinal_cord",
+  "p": 0.28
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Fasciculations",
+  "phrase": "fasciculations",
+  "rules": [],
+  "subs": [
+   "anterior_horn_or_ALS:4"
+  ],
+  "top": "spinal_cord",
+  "p": 0.32
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Winging of the scapula",
+  "phrase": "winging of the scapula",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "long_thoracic:5"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.25
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Calf enlargement",
+  "phrase": "enlarged calves",
+  "rules": [
+   "muscle_markers"
+  ],
+  "subs": [
+   "dystrophy:3"
+  ],
+  "top": "muscle",
+  "p": 0.62
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Chorea or ballism",
+  "phrase": "choreiform involuntary movements",
+  "rules": [
+   "movement_disorder"
+  ],
+  "subs": [
+   "basal_ganglia:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.61
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Resting tremor",
+  "phrase": "resting pill-rolling tremor",
+  "rules": [
+   "movement_disorder"
+  ],
+  "subs": [
+   "basal_ganglia:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.7
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Bradykinesia and masked face",
+  "phrase": "bradykinesia and masked facies",
+  "rules": [
+   "movement_disorder"
+  ],
+  "subs": [
+   "basal_ganglia:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.63
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Rigidity",
+  "phrase": "cogwheel rigidity",
+  "rules": [
+   "movement_disorder"
+  ],
+  "subs": [
+   "basal_ganglia:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.43
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Spasticity or increased tone",
+  "phrase": "spasticity with increased tone",
+  "rules": [
+   "umn_signs"
+  ],
+  "subs": [
+   "posterior_columns:1",
+   "anterior_horn_or_ALS:2"
+  ],
+  "top": "spinal_cord",
+  "p": 0.37
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Flaccid, floppy (infant)",
+  "phrase": "6-month-old infant who is floppy and flaccid",
+  "rules": [
+   "infant_flaccid"
+  ],
+  "subs": [
+   "anterior_cord:3",
+   "anterior_horn_or_ALS:5"
+  ],
+  "top": "spinal_cord",
+  "p": 0.39
+ },
+ {
+  "sec": "E3 Motor: inspection and tone",
+  "label": "Myotonia (cannot release grip)",
+  "phrase": "myotonia, unable to release grip",
+  "rules": [
+   "muscle_markers"
+  ],
+  "subs": [
+   "dystrophy:3"
+  ],
+  "top": "muscle",
+  "p": 0.75
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Hemiparesis, arm and leg same side",
+  "phrase": "weakness of the [SIDE] arm and [SIDE] leg",
+  "rules": [
+   "hemi_weakness"
+  ],
+  "subs": [
+   "medial_medulla:1"
+  ],
+  "top": "cerebrum",
+  "p": 0.57
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Face, arm and leg same side",
+  "phrase": "[SIDE] facial droop with [SIDE] arm and [SIDE] leg weakness",
+  "rules": [
+   "hemibody_face_same_side",
+   "hemi_weakness"
+  ],
+  "subs": [
+   "frontal_lobe_or_ACA:3",
+   "MCA_territory:2",
+   "internal_capsule_lacunar:2.5"
+  ],
+  "top": "cerebrum",
+  "p": 0.87
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Arm weaker than leg",
+  "phrase": "[SIDE] arm weakness greater than leg",
+  "rules": [],
+  "subs": [
+   "MCA_territory:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.25
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Leg weaker than arm",
+  "phrase": "[SIDE] leg weakness greater than arm",
+  "rules": [],
+  "subs": [
+   "frontal_lobe_or_ACA:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.36
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Strength normal 5/5 (useful normal)",
+  "phrase": "strength is normal 5/5",
+  "rules": [],
+  "subs": [
+   "thalamus:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Pronator drift (side)",
+  "phrase": "[SIDE] pronator drift",
+  "rules": [],
+  "subs": [
+   "median:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Both legs weak",
+  "phrase": "weakness of both lower extremities",
+  "rules": [
+   "paraparesis_quadriparesis"
+  ],
+  "subs": [],
+  "top": "spinal_cord",
+  "p": 0.29
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "All four limbs weak",
+  "phrase": "quadriparesis",
+  "rules": [
+   "paraparesis_quadriparesis"
+  ],
+  "subs": [],
+  "top": "spinal_cord",
+  "p": 0.27
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Cannot move limbs, eyes only (locked-in)",
+  "phrase": "quadriplegia, can only blink and move the eyes vertically",
+  "rules": [
+   "cranial_nerve_sign",
+   "paraparesis_quadriparesis",
+   "bs_coma_quadriplegia_eyes"
+  ],
+  "subs": [
+   "pons:5"
+  ],
+  "top": "brainstem",
+  "p": 0.51
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Proximal weakness",
+  "phrase": "proximal weakness of the hip and shoulder girdle",
+  "rules": [
+   "proximal_weakness"
+  ],
+  "subs": [
+   "presynaptic_LEMS_botulism:3",
+   "inflammatory_myopathy:3"
+  ],
+  "top": "muscle",
+  "p": 0.6
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Gowers sign",
+  "phrase": "Gowers sign",
+  "rules": [
+   "proximal_weakness"
+  ],
+  "subs": [
+   "dystrophy:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.2
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Distal weakness",
+  "phrase": "distal weakness",
+  "rules": [],
+  "subs": [],
+  "top": "peripheral_nerve",
+  "p": 0.24
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Wrist drop",
+  "phrase": "wrist drop, unable to extend the wrist and fingers",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "radial:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.64
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Foot drop",
+  "phrase": "foot drop, unable to dorsiflex and evert the foot",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "L5:4",
+   "common_peroneal:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.4
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak great toe extension, heel walking",
+  "phrase": "weakness of great toe dorsiflexion, cannot heel walk",
+  "rules": [],
+  "subs": [
+   "L5:4",
+   "common_peroneal:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.25
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak plantar flexion, cannot stand on toes",
+  "phrase": "weakness of plantar flexion, cannot stand on toes",
+  "rules": [],
+  "subs": [
+   "S1:4",
+   "tibial:4"
+  ],
+  "top": "muscle",
+  "p": 0.34
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak knee extension",
+  "phrase": "weakness of knee extension",
+  "rules": [],
+  "subs": [
+   "L4:4",
+   "femoral:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.28
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak hip flexion",
+  "phrase": "weakness of hip flexion",
+  "rules": [],
+  "subs": [
+   "femoral:4"
+  ],
+  "top": "muscle",
+  "p": 0.38
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak thigh adduction",
+  "phrase": "weakness when trying to adduct the thigh",
+  "rules": [],
+  "subs": [
+   "pons:5",
+   "obturator:5"
+  ],
+  "top": "muscle",
+  "p": 0.23
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak hip abduction, Trendelenburg sign",
+  "phrase": "Trendelenburg sign, pelvis sags",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "superior_gluteal:5"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.25
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak shoulder abduction (deltoid)",
+  "phrase": "weakness of shoulder abduction, deltoid",
+  "rules": [],
+  "subs": [
+   "pons:4",
+   "C5_C6:4",
+   "axillary:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak elbow flexion (biceps)",
+  "phrase": "biceps weakness with weak forearm supination",
+  "rules": [],
+  "subs": [
+   "C5_C6:4",
+   "musculocutaneous:4"
+  ],
+  "top": "spinal_cord",
+  "p": 0.2
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak elbow extension (triceps)",
+  "phrase": "weakness of the triceps",
+  "rules": [],
+  "subs": [
+   "C7_C8_T1:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Arm held adducted, internally rotated (waiter's tip)",
+  "phrase": "arm adducted and internally rotated, waiter tip",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "pons:5",
+   "C5_C6:4",
+   "upper_trunk_erb:5"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.25
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Claw hand",
+  "phrase": "claw hand",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "C7_C8_T1:4",
+   "ulnar:4",
+   "lower_trunk_klumpke:5"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.27
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Thenar wasting",
+  "phrase": "thenar wasting",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "anterior_horn_or_ALS:2",
+   "median:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.33
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak finger spreading (interossei)",
+  "phrase": "weak interossei, cannot spread the fingers",
+  "rules": [],
+  "subs": [
+   "ulnar:4"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.21
+ },
+ {
+  "sec": "E4 Motor: power and pattern",
+  "label": "Weak grip",
+  "phrase": "weak grip",
+  "rules": [],
+  "subs": [],
+  "top": "muscle",
+  "p": 0.24
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Hyperreflexia (side)",
+  "phrase": "hyperreflexia",
+  "rules": [
+   "umn_signs"
+  ],
+  "subs": [
+   "posterior_columns:1",
+   "anterior_horn_or_ALS:2"
+  ],
+  "top": "spinal_cord",
+  "p": 0.33
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Brisk reflexes 3+",
+  "phrase": "brisk reflexes 3+",
+  "rules": [
+   "umn_signs"
+  ],
+  "subs": [
+   "anterior_horn_or_ALS:2"
+  ],
+  "top": "spinal_cord",
+  "p": 0.4
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Clonus",
+  "phrase": "ankle clonus",
+  "rules": [
+   "umn_signs"
+  ],
+  "subs": [],
+  "top": "cerebrum",
+  "p": 0.37
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Babinski sign (side)",
+  "phrase": "[SIDE] Babinski sign, upgoing plantar",
+  "rules": [
+   "umn_signs"
+  ],
+  "subs": [
+   "posterior_columns:1",
+   "anterior_horn_or_ALS:2"
+  ],
+  "top": "cerebrum",
+  "p": 0.45
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Areflexia",
+  "phrase": "areflexia",
+  "rules": [],
+  "subs": [
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.39
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Absent ankle reflex",
+  "phrase": "absent ankle reflex",
+  "rules": [
+   "reflex_loss"
+  ],
+  "subs": [
+   "S1:4",
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "spinal_roots",
+  "p": 0.35
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Absent knee reflex",
+  "phrase": "absent patellar reflex",
+  "rules": [
+   "reflex_loss"
+  ],
+  "subs": [
+   "L4:4",
+   "femoral:4",
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "spinal_roots",
+  "p": 0.24
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Absent biceps reflex",
+  "phrase": "absent biceps reflex",
+  "rules": [
+   "reflex_loss"
+  ],
+  "subs": [
+   "C5_C6:4",
+   "musculocutaneous:4",
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.24
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Absent triceps reflex",
+  "phrase": "absent triceps reflex",
+  "rules": [
+   "reflex_loss"
+  ],
+  "subs": [
+   "C7_C8_T1:4",
+   "presynaptic_LEMS_botulism:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.24
+ },
+ {
+  "sec": "E5 Reflexes",
+  "label": "Reflexes normal (useful normal)",
+  "phrase": "reflexes are normal",
+  "rules": [],
+  "subs": [
+   "postsynaptic_MG:1"
+  ],
+  "top": "cerebrum",
+  "p": 0.17
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Sensory level (state level)",
+  "phrase": "sensory level at [LEVEL], below the umbilicus",
+  "rules": [
+   "sensory_level"
+  ],
+  "subs": [
+   "transverse_or_compressive:4"
+  ],
+  "top": "spinal_cord",
+  "p": 0.44
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Pain and temperature lost, vibration and position kept",
+  "phrase": "loss of pain and temperature with vibration and position sense preserved",
+  "rules": [
+   "dissociated_sensory"
+  ],
+  "subs": [
+   "central_cord_syrinx:3",
+   "anterior_cord:4"
+  ],
+  "top": "spinal_cord",
+  "p": 0.28
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Cape distribution pain and temperature loss",
+  "phrase": "cape-like loss of pain and temperature over both shoulders and arms",
+  "rules": [
+   "dissociated_sensory"
+  ],
+  "subs": [
+   "central_cord_syrinx:8"
+  ],
+  "top": "spinal_cord",
+  "p": 0.4
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Vibration and position sense lost",
+  "phrase": "loss of vibration and position sense",
+  "rules": [
+   "dorsal_column"
+  ],
+  "subs": [
+   "posterior_columns:4"
+  ],
+  "top": "spinal_cord",
+  "p": 0.32
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Romberg positive",
+  "phrase": "Romberg sign positive",
+  "rules": [
+   "dorsal_column"
+  ],
+  "subs": [
+   "posterior_columns:4"
+  ],
+  "top": "spinal_cord",
+  "p": 0.34
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Hemicord: weak leg one side, pain loss other side",
+  "phrase": "[SIDE] leg weakness with loss of pain and temperature in the [OTHER SIDE] leg",
+  "rules": [
+   "hemicord"
+  ],
+  "subs": [
+   "frontal_lobe_or_ACA:3",
+   "hemicord_brown_sequard:5"
+  ],
+  "top": "spinal_roots",
+  "p": 0.32
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Crossed: face one side, body other side",
+  "phrase": "loss of pain and temperature on the [SIDE] half of the face and the [OTHER SIDE] side of the body",
+  "rules": [
+   "crossed_pain_temp"
+  ],
+  "subs": [
+   "lateral_medulla:4"
+  ],
+  "top": "brainstem",
+  "p": 0.3
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Hemisensory loss face, arm, leg",
+  "phrase": "numbness of the [SIDE] face, arm and leg",
+  "rules": [
+   "sensory_loss",
+   "hemibody_face_same_side"
+  ],
+  "subs": [
+   "MCA_territory:3",
+   "internal_capsule_lacunar:2.5",
+   "thalamus:3"
+  ],
+  "top": "cerebrum",
+  "p": 0.43
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Stocking and glove loss",
+  "phrase": "stocking and glove sensory loss",
+  "rules": [
+   "stocking_glove",
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.65
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Dermatomal loss (name root)",
+  "phrase": "sensory loss in the [ROOT] dermatome",
+  "rules": [
+   "root_pattern",
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1"
+  ],
+  "top": "spinal_roots",
+  "p": 0.38
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Thumb, index and middle fingers",
+  "phrase": "numbness of the thumb, index and middle fingers",
+  "rules": [
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "C5_C6:4",
+   "C7_C8_T1:4",
+   "median:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.69
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Little and ring finger",
+  "phrase": "numbness of the little finger and ring finger",
+  "rules": [
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "C7_C8_T1:4",
+   "ulnar:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.51
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Back of the hand",
+  "phrase": "numbness over the dorsum of the hand",
+  "rules": [
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "radial:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.31
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Lateral forearm",
+  "phrase": "numbness of the lateral forearm",
+  "rules": [
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "thalamus:3",
+   "C5_C6:4",
+   "musculocutaneous:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.28
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Medial forearm",
+  "phrase": "numbness of the medial forearm",
+  "rules": [
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "thalamus:3",
+   "C7_C8_T1:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.28
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Lateral shoulder",
+  "phrase": "numbness over the lateral shoulder",
+  "rules": [
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "C5_C6:4",
+   "axillary:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.28
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Lateral thigh",
+  "phrase": "numbness of the lateral thigh",
+  "rules": [
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "lateral_femoral_cutaneous:5"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.54
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Front and inner thigh, inner leg",
+  "phrase": "numbness of the anteromedial thigh and medial leg",
+  "rules": [
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "thalamus:3",
+   "L4:4",
+   "femoral:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.37
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Inner thigh",
+  "phrase": "numbness of the medial thigh",
+  "rules": [
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "obturator:5"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.38
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Top of the foot or first web space",
+  "phrase": "numbness over the dorsum of the foot",
+  "rules": [
+   "single_nerve_pattern",
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "L5:4",
+   "common_peroneal:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.55
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Sole of the foot",
+  "phrase": "numbness of the sole",
+  "rules": [
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "S1:4",
+   "tibial:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.28
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Outer foot",
+  "phrase": "numbness of the lateral foot",
+  "rules": [
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "S1:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.36
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Saddle or perianal area",
+  "phrase": "perianal numbness",
+  "rules": [
+   "sensory_loss"
+  ],
+  "subs": [
+   "MCA_territory:1",
+   "cauda_equina:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.28
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Tinel or Phalen sign",
+  "phrase": "positive Tinel sign and Phalen test",
+  "rules": [
+   "single_nerve_pattern"
+  ],
+  "subs": [
+   "median:4"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.61
+ },
+ {
+  "sec": "E6 Sensory",
+  "label": "Sensation intact (useful normal)",
+  "phrase": "sensation is intact",
+  "rules": [
+   "sensation_normal"
+  ],
+  "subs": [
+   "internal_capsule_lacunar:3",
+   "anterior_horn_or_ALS:2"
+  ],
+  "top": "cerebrum",
+  "p": 0.32
+ },
+ {
+  "sec": "E7 Coordination",
+  "label": "Limb ataxia or dysmetria",
+  "phrase": "ataxia with dysmetria on finger to nose",
+  "rules": [
+   "bs_nystagmus_ataxia"
+  ],
+  "subs": [
+   "lateral_medulla:3"
+  ],
+  "top": "brainstem",
+  "p": 0.35
+ },
+ {
+  "sec": "E8 Gait",
+  "label": "Unsteady, veers to one side",
+  "phrase": "unsteady gait, veers to the [SIDE]",
+  "rules": [
+   "bs_nystagmus_ataxia"
+  ],
+  "subs": [
+   "lateral_medulla:3"
+  ],
+  "top": "brainstem",
+  "p": 0.33
+ },
+ {
+  "sec": "E8 Gait",
+  "label": "Shuffling gait",
+  "phrase": "shuffling gait",
+  "rules": [
+   "movement_disorder"
+  ],
+  "subs": [
+   "basal_ganglia:5"
+  ],
+  "top": "cerebrum",
+  "p": 0.56
+ },
+ {
+  "sec": "E8 Gait",
+  "label": "Waddling gait",
+  "phrase": "waddling gait",
+  "rules": [
+   "proximal_weakness"
+  ],
+  "subs": [
+   "superior_gluteal:5",
+   "dystrophy:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.2
+ },
+ {
+  "sec": "E8 Gait",
+  "label": "High-stepping gait",
+  "phrase": "high-stepping gait",
+  "rules": [],
+  "subs": [
+   "common_peroneal:4"
+  ],
+  "top": "cerebrum",
+  "p": 0.23
+ },
+ {
+  "sec": "E8 Gait",
+  "label": "Toe walking",
+  "phrase": "toe walking",
+  "rules": [
+   "muscle_markers"
+  ],
+  "subs": [
+   "S1:4",
+   "dystrophy:3"
+  ],
+  "top": "muscle",
+  "p": 0.54
+ },
+ {
+  "sec": "E8 Gait",
+  "label": "Gait problem with incontinence and memory loss",
+  "phrase": "urinary incontinence with gait difficulty and memory loss",
+  "rules": [
+   "cognition_language",
+   "gait_incontinence_dementia",
+   "sphincter"
+  ],
+  "subs": [
+   "frontal_lobe_or_ACA:3",
+   "temporal_lobe_or_hippocampus:3",
+   "transverse_or_compressive:3",
+   "cauda_equina:4"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.65
+ },
+ {
+  "sec": "E9 Bedside and first tests",
+  "label": "Raised creatine kinase",
+  "phrase": "elevated creatine kinase",
+  "rules": [
+   "muscle_markers"
+  ],
+  "subs": [],
+  "top": "muscle",
+  "p": 0.86
+ },
+ {
+  "sec": "E9 Bedside and first tests",
+  "label": "High CSF protein, normal cells",
+  "phrase": "albuminocytologic dissociation",
+  "rules": [
+   "ascending_areflexic"
+  ],
+  "subs": [
+   "polyneuropathy_GBS:3"
+  ],
+  "top": "peripheral_nerve",
+  "p": 0.31
+ },
+ {
+  "sec": "E9 Bedside and first tests",
+  "label": "Ice pack test positive",
+  "phrase": "ice pack test positive",
+  "rules": [
+   "fatigable"
+  ],
+  "subs": [
+   "postsynaptic_MG:3"
+  ],
+  "top": "neuromuscular_junction",
+  "p": 0.6
+ }
+]

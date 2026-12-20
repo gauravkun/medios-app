@@ -1,0 +1,1171 @@
+{
+ "metrics": {
+  "pmc_test": {
+   "v2": {
+    "n": 2224,
+    "accuracy": 72.3,
+    "levels": {
+     "cerebrum": {
+      "n": 1176,
+      "TP": 935,
+      "FP": 69,
+      "FN": 241,
+      "TN": 979,
+      "sensitivity": 79.5,
+      "sens_CI": [
+       77,
+       82
+      ],
+      "specificity": 93.4,
+      "PPV": 93.1,
+      "NPV": 80.2
+     },
+     "brainstem": {
+      "n": 65,
+      "TP": 29,
+      "FP": 96,
+      "FN": 36,
+      "TN": 2063,
+      "sensitivity": 44.6,
+      "sens_CI": [
+       33,
+       57
+      ],
+      "specificity": 95.6,
+      "PPV": 23.2,
+      "NPV": 98.3
+     },
+     "spinal_cord": {
+      "n": 299,
+      "TP": 185,
+      "FP": 103,
+      "FN": 114,
+      "TN": 1822,
+      "sensitivity": 61.9,
+      "sens_CI": [
+       56,
+       67
+      ],
+      "specificity": 94.6,
+      "PPV": 64.2,
+      "NPV": 94.1
+     },
+     "spinal_roots": {
+      "n": 92,
+      "TP": 57,
+      "FP": 74,
+      "FN": 35,
+      "TN": 2058,
+      "sensitivity": 62.0,
+      "sens_CI": [
+       52,
+       71
+      ],
+      "specificity": 96.5,
+      "PPV": 43.5,
+      "NPV": 98.3
+     },
+     "peripheral_nerve": {
+      "n": 182,
+      "TP": 110,
+      "FP": 97,
+      "FN": 72,
+      "TN": 1945,
+      "sensitivity": 60.4,
+      "sens_CI": [
+       53,
+       67
+      ],
+      "specificity": 95.2,
+      "PPV": 53.1,
+      "NPV": 96.4
+     },
+     "neuromuscular_junction": {
+      "n": 82,
+      "TP": 60,
+      "FP": 76,
+      "FN": 22,
+      "TN": 2066,
+      "sensitivity": 73.2,
+      "sens_CI": [
+       63,
+       82
+      ],
+      "specificity": 96.5,
+      "PPV": 44.1,
+      "NPV": 98.9
+     },
+     "muscle": {
+      "n": 328,
+      "TP": 231,
+      "FP": 102,
+      "FN": 97,
+      "TN": 1794,
+      "sensitivity": 70.4,
+      "sens_CI": [
+       65,
+       75
+      ],
+      "specificity": 94.6,
+      "PPV": 69.4,
+      "NPV": 94.9
+     }
+    },
+    "macro_sensitivity": 64.6
+   },
+   "v2_1": {
+    "n": 2224,
+    "accuracy": 71.1,
+    "levels": {
+     "cerebrum": {
+      "n": 1176,
+      "TP": 916,
+      "FP": 83,
+      "FN": 260,
+      "TN": 965,
+      "sensitivity": 77.9,
+      "sens_CI95": [
+       75.4,
+       80.2
+      ],
+      "specificity": 92.1,
+      "PPV": 91.7,
+      "NPV": 78.8
+     },
+     "brainstem": {
+      "n": 65,
+      "TP": 29,
+      "FP": 116,
+      "FN": 36,
+      "TN": 2043,
+      "sensitivity": 44.6,
+      "sens_CI95": [
+       33.2,
+       56.7
+      ],
+      "specificity": 94.6,
+      "PPV": 20.0,
+      "NPV": 98.3
+     },
+     "spinal_cord": {
+      "n": 299,
+      "TP": 175,
+      "FP": 109,
+      "FN": 124,
+      "TN": 1816,
+      "sensitivity": 58.5,
+      "sens_CI95": [
+       52.9,
+       64.0
+      ],
+      "specificity": 94.3,
+      "PPV": 61.6,
+      "NPV": 93.6
+     },
+     "spinal_roots": {
+      "n": 92,
+      "TP": 59,
+      "FP": 82,
+      "FN": 33,
+      "TN": 2050,
+      "sensitivity": 64.1,
+      "sens_CI95": [
+       53.9,
+       73.2
+      ],
+      "specificity": 96.2,
+      "PPV": 41.8,
+      "NPV": 98.4
+     },
+     "peripheral_nerve": {
+      "n": 182,
+      "TP": 115,
+      "FP": 94,
+      "FN": 67,
+      "TN": 1948,
+      "sensitivity": 63.2,
+      "sens_CI95": [
+       56.0,
+       69.9
+      ],
+      "specificity": 95.4,
+      "PPV": 55.0,
+      "NPV": 96.7
+     },
+     "neuromuscular_junction": {
+      "n": 82,
+      "TP": 59,
+      "FP": 74,
+      "FN": 23,
+      "TN": 2068,
+      "sensitivity": 72.0,
+      "sens_CI95": [
+       61.4,
+       80.5
+      ],
+      "specificity": 96.5,
+      "PPV": 44.4,
+      "NPV": 98.9
+     },
+     "muscle": {
+      "n": 328,
+      "TP": 229,
+      "FP": 84,
+      "FN": 99,
+      "TN": 1812,
+      "sensitivity": 69.8,
+      "sens_CI95": [
+       64.6,
+       74.5
+      ],
+      "specificity": 95.6,
+      "PPV": 73.2,
+      "NPV": 94.8
+     }
+    },
+    "macro_sensitivity": 64.3
+   }
+  },
+  "medqa_test": {
+   "v2": {
+    "n": 62,
+    "accuracy": 77.4,
+    "levels": {
+     "cerebrum": {
+      "n": 24,
+      "TP": 19,
+      "FP": 0,
+      "FN": 5,
+      "TN": 38,
+      "sensitivity": 79.2,
+      "sens_CI": [
+       60,
+       91
+      ],
+      "specificity": 100.0,
+      "PPV": 100.0,
+      "NPV": 88.4
+     },
+     "brainstem": {
+      "n": 3,
+      "TP": 3,
+      "FP": 4,
+      "FN": 0,
+      "TN": 55,
+      "sensitivity": 100.0,
+      "sens_CI": [
+       44,
+       100
+      ],
+      "specificity": 93.2,
+      "PPV": 42.9,
+      "NPV": 100.0
+     },
+     "spinal_cord": {
+      "n": 7,
+      "TP": 3,
+      "FP": 1,
+      "FN": 4,
+      "TN": 54,
+      "sensitivity": 42.9,
+      "sens_CI": [
+       16,
+       75
+      ],
+      "specificity": 98.2,
+      "PPV": 75.0,
+      "NPV": 93.1
+     },
+     "spinal_roots": {
+      "n": 1,
+      "TP": 1,
+      "FP": 3,
+      "FN": 0,
+      "TN": 58,
+      "sensitivity": 100.0,
+      "sens_CI": [
+       21,
+       100
+      ],
+      "specificity": 95.1,
+      "PPV": 25.0,
+      "NPV": 100.0
+     },
+     "peripheral_nerve": {
+      "n": 19,
+      "TP": 18,
+      "FP": 4,
+      "FN": 1,
+      "TN": 39,
+      "sensitivity": 94.7,
+      "sens_CI": [
+       75,
+       99
+      ],
+      "specificity": 90.7,
+      "PPV": 81.8,
+      "NPV": 97.5
+     },
+     "neuromuscular_junction": {
+      "n": 5,
+      "TP": 2,
+      "FP": 0,
+      "FN": 3,
+      "TN": 57,
+      "sensitivity": 40.0,
+      "sens_CI": [
+       12,
+       77
+      ],
+      "specificity": 100.0,
+      "PPV": 100.0,
+      "NPV": 95.0
+     },
+     "muscle": {
+      "n": 3,
+      "TP": 2,
+      "FP": 2,
+      "FN": 1,
+      "TN": 57,
+      "sensitivity": 66.7,
+      "sens_CI": [
+       21,
+       94
+      ],
+      "specificity": 96.6,
+      "PPV": 50.0,
+      "NPV": 98.3
+     }
+    },
+    "macro_sensitivity": 74.8
+   },
+   "v2_1": {
+    "n": 62,
+    "accuracy": 79.0,
+    "levels": {
+     "cerebrum": {
+      "n": 24,
+      "TP": 20,
+      "FP": 0,
+      "FN": 4,
+      "TN": 38,
+      "sensitivity": 83.3,
+      "sens_CI95": [
+       64.1,
+       93.3
+      ],
+      "specificity": 100.0,
+      "PPV": 100.0,
+      "NPV": 90.5
+     },
+     "brainstem": {
+      "n": 3,
+      "TP": 3,
+      "FP": 2,
+      "FN": 0,
+      "TN": 57,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 96.6,
+      "PPV": 60.0,
+      "NPV": 100.0
+     },
+     "spinal_cord": {
+      "n": 7,
+      "TP": 5,
+      "FP": 2,
+      "FN": 2,
+      "TN": 53,
+      "sensitivity": 71.4,
+      "sens_CI95": [
+       35.9,
+       91.8
+      ],
+      "specificity": 96.4,
+      "PPV": 71.4,
+      "NPV": 96.4
+     },
+     "spinal_roots": {
+      "n": 1,
+      "TP": 1,
+      "FP": 2,
+      "FN": 0,
+      "TN": 59,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       20.7,
+       100.0
+      ],
+      "specificity": 96.7,
+      "PPV": 33.3,
+      "NPV": 100.0
+     },
+     "peripheral_nerve": {
+      "n": 19,
+      "TP": 17,
+      "FP": 4,
+      "FN": 2,
+      "TN": 39,
+      "sensitivity": 89.5,
+      "sens_CI95": [
+       68.6,
+       97.1
+      ],
+      "specificity": 90.7,
+      "PPV": 81.0,
+      "NPV": 95.1
+     },
+     "neuromuscular_junction": {
+      "n": 5,
+      "TP": 2,
+      "FP": 0,
+      "FN": 3,
+      "TN": 57,
+      "sensitivity": 40.0,
+      "sens_CI95": [
+       11.8,
+       76.9
+      ],
+      "specificity": 100.0,
+      "PPV": 100.0,
+      "NPV": 95.0
+     },
+     "muscle": {
+      "n": 3,
+      "TP": 1,
+      "FP": 3,
+      "FN": 2,
+      "TN": 56,
+      "sensitivity": 33.3,
+      "sens_CI95": [
+       6.1,
+       79.2
+      ],
+      "specificity": 94.9,
+      "PPV": 25.0,
+      "NPV": 96.6
+     }
+    },
+    "macro_sensitivity": 73.9
+   }
+  }
+ },
+ "brainstem_rules": [
+  {
+   "rule": "bs_posterior_circulation_cluster",
+   "TP": 7,
+   "FP": 20,
+   "sensitivity": 10.8,
+   "specificity": 99.1,
+   "PPV": 25.9,
+   "NPV": 97.4,
+   "LR_pos": 11.97
+  },
+  {
+   "rule": "bs_eye_movement",
+   "TP": 6,
+   "FP": 32,
+   "sensitivity": 9.2,
+   "specificity": 98.5,
+   "PPV": 15.8,
+   "NPV": 97.3,
+   "LR_pos": 6.55
+  },
+  {
+   "rule": "bs_cranial_nerve_plus_long_tract",
+   "TP": 0,
+   "FP": 0,
+   "sensitivity": 0.0,
+   "specificity": 100.0,
+   "PPV": 0.0,
+   "NPV": 97.1,
+   "LR_pos": 32.73
+  },
+  {
+   "rule": "bs_lower_cranial_nerves",
+   "TP": 9,
+   "FP": 48,
+   "sensitivity": 13.8,
+   "specificity": 97.8,
+   "PPV": 15.8,
+   "NPV": 97.4,
+   "LR_pos": 6.41
+  },
+  {
+   "rule": "bs_horner",
+   "TP": 4,
+   "FP": 1,
+   "sensitivity": 6.2,
+   "specificity": 100.0,
+   "PPV": 80.0,
+   "NPV": 97.3,
+   "LR_pos": 98.18
+  },
+  {
+   "rule": "bs_coma_quadriplegia_eyes",
+   "TP": 1,
+   "FP": 8,
+   "sensitivity": 1.5,
+   "specificity": 99.6,
+   "PPV": 11.1,
+   "NPV": 97.1,
+   "LR_pos": 5.78
+  },
+  {
+   "rule": "bs_nystagmus_ataxia",
+   "TP": 20,
+   "FP": 99,
+   "sensitivity": 30.8,
+   "specificity": 95.4,
+   "PPV": 16.8,
+   "NPV": 97.9,
+   "LR_pos": 6.74
+  },
+  {
+   "rule": "bs_hearing_or_facial_sensation",
+   "TP": 5,
+   "FP": 37,
+   "sensitivity": 7.7,
+   "specificity": 98.3,
+   "PPV": 11.9,
+   "NPV": 97.3,
+   "LR_pos": 4.8
+  }
+ ],
+ "n_markers": 702,
+ "top": {
+  "cerebrum": [
+   [
+    "RULE:movement_disorder",
+    1.28
+   ],
+   [
+    "RULE:hemi_weakness",
+    1.11
+   ],
+   [
+    "memory",
+    0.97
+   ],
+   [
+    "headaches",
+    0.93
+   ],
+   [
+    "aphasia",
+    0.9
+   ],
+   [
+    "RULE:umn_signs",
+    0.9
+   ],
+   [
+    "headache",
+    0.87
+   ],
+   [
+    "behavioral",
+    0.82
+   ],
+   [
+    "RULE:seizure",
+    0.8
+   ],
+   [
+    "repeat",
+    0.77
+   ],
+   [
+    "words",
+    0.75
+   ],
+   [
+    "surrounding",
+    0.74
+   ],
+   [
+    "skull",
+    0.72
+   ],
+   [
+    "RULE:visual_field_defect",
+    0.71
+   ],
+   [
+    "recall",
+    0.68
+   ],
+   [
+    "year-old headache",
+    0.68
+   ],
+   [
+    "questions",
+    0.67
+   ],
+   [
+    "superior sagittal",
+    0.67
+   ],
+   [
+    "seizure",
+    0.66
+   ],
+   [
+    "RULE:hemibody_face_same_side",
+    0.63
+   ],
+   [
+    "tonic-clonic",
+    0.63
+   ],
+   [
+    "behavior",
+    0.62
+   ]
+  ],
+  "brainstem": [
+   [
+    "psychiatric",
+    1.36
+   ],
+   [
+    "RULE:crossed_pain_temp",
+    1.24
+   ],
+   [
+    "metformin",
+    1.22
+   ],
+   [
+    "RULE:cranial_nerve_sign",
+    1.19
+   ],
+   [
+    "light",
+    1.13
+   ],
+   [
+    "swallowing",
+    1.05
+   ],
+   [
+    "RULE:bs_nystagmus_ataxia",
+    1.01
+   ],
+   [
+    "RULE:bs_hearing_or_facial_sensation",
+    0.94
+   ],
+   [
+    "altered mental",
+    0.93
+   ],
+   [
+    "commands",
+    0.87
+   ],
+   [
+    "vertigo",
+    0.86
+   ],
+   [
+    "thrombolysis",
+    0.86
+   ],
+   [
+    "RULE:bs_posterior_circulation_cluster",
+    0.84
+   ],
+   [
+    "alcohol",
+    0.81
+   ],
+   [
+    "diarrhea",
+    0.81
+   ],
+   [
+    "exertion",
+    0.81
+   ],
+   [
+    "disoriented",
+    0.79
+   ],
+   [
+    "tract infection",
+    0.78
+   ],
+   [
+    "aggravated",
+    0.76
+   ],
+   [
+    "relief",
+    0.76
+   ],
+   [
+    "gaze",
+    0.74
+   ],
+   [
+    "coma",
+    0.73
+   ]
+  ],
+  "spinal_cord": [
+   [
+    "fasciculations",
+    0.99
+   ],
+   [
+    "RULE:back_or_neck_pain",
+    0.95
+   ],
+   [
+    "RULE:infant_flaccid",
+    0.92
+   ],
+   [
+    "RULE:paraparesis_quadriparesis",
+    0.91
+   ],
+   [
+    "RULE:mixed_umn_lmn",
+    0.89
+   ],
+   [
+    "groups",
+    0.88
+   ],
+   [
+    "paraplegia",
+    0.87
+   ],
+   [
+    "traumatic",
+    0.87
+   ],
+   [
+    "accident",
+    0.85
+   ],
+   [
+    "below",
+    0.85
+   ],
+   [
+    "drop",
+    0.82
+   ],
+   [
+    "back",
+    0.79
+   ],
+   [
+    "spasticity",
+    0.76
+   ],
+   [
+    "RULE:dorsal_column",
+    0.74
+   ],
+   [
+    "knee ankle",
+    0.73
+   ],
+   [
+    "toward",
+    0.72
+   ],
+   [
+    "RULE:umn_signs",
+    0.7
+   ],
+   [
+    "spastic",
+    0.68
+   ],
+   [
+    "arms",
+    0.68
+   ],
+   [
+    "retention",
+    0.64
+   ],
+   [
+    "RULE:reflex_loss",
+    0.64
+   ],
+   [
+    "paraparesis",
+    0.64
+   ]
+  ],
+  "spinal_roots": [
+   [
+    "RULE:root_pattern",
+    1.6
+   ],
+   [
+    "pain",
+    1.01
+   ],
+   [
+    "head trauma",
+    0.92
+   ],
+   [
+    "sitting",
+    0.91
+   ],
+   [
+    "low back",
+    0.88
+   ],
+   [
+    "straight",
+    0.87
+   ],
+   [
+    "RULE:bs_lower_cranial_nerves",
+    0.86
+   ],
+   [
+    "recall",
+    0.86
+   ],
+   [
+    "radiographs",
+    0.84
+   ],
+   [
+    "ldh",
+    0.82
+   ],
+   [
+    "tender",
+    0.81
+   ],
+   [
+    "quadriceps",
+    0.81
+   ],
+   [
+    "RULE:radiating_pain",
+    0.81
+   ],
+   [
+    "paresthesias",
+    0.8
+   ],
+   [
+    "ankle",
+    0.8
+   ],
+   [
+    "erythematous",
+    0.75
+   ],
+   [
+    "motor weakness",
+    0.75
+   ],
+   [
+    "pedicle",
+    0.74
+   ],
+   [
+    "anal",
+    0.74
+   ],
+   [
+    "claudication",
+    0.74
+   ],
+   [
+    "RULE:paraparesis_quadriparesis",
+    0.74
+   ],
+   [
+    "left transverse",
+    0.73
+   ]
+  ],
+  "peripheral_nerve": [
+   [
+    "areflexia",
+    1.34
+   ],
+   [
+    "RULE:stocking_glove",
+    1.06
+   ],
+   [
+    "RULE:ascending_areflexic",
+    1.06
+   ],
+   [
+    "severe pain",
+    1.06
+   ],
+   [
+    "demyelinating",
+    1.03
+   ],
+   [
+    "burning",
+    0.98
+   ],
+   [
+    "right leg",
+    0.98
+   ],
+   [
+    "upper respiratory",
+    0.96
+   ],
+   [
+    "gastrointestinal",
+    0.92
+   ],
+   [
+    "RULE:bs_eye_movement",
+    0.88
+   ],
+   [
+    "palpable",
+    0.82
+   ],
+   [
+    "axillary",
+    0.81
+   ],
+   [
+    "diarrhea",
+    0.77
+   ],
+   [
+    "inability",
+    0.77
+   ],
+   [
+    "distal",
+    0.76
+   ],
+   [
+    "paresthesia",
+    0.76
+   ],
+   [
+    "tinel",
+    0.75
+   ],
+   [
+    "RULE:single_nerve_pattern",
+    0.73
+   ],
+   [
+    "difficulty walking",
+    0.73
+   ],
+   [
+    "ulnar",
+    0.71
+   ],
+   [
+    "fingers",
+    0.7
+   ],
+   [
+    "peroneal",
+    0.69
+   ]
+  ],
+  "neuromuscular_junction": [
+   [
+    "crisis",
+    1.92
+   ],
+   [
+    "RULE:fatigable",
+    1.92
+   ],
+   [
+    "ptosis",
+    1.67
+   ],
+   [
+    "bulbar",
+    1.34
+   ],
+   [
+    "RULE:ocular_bulbar_bilateral",
+    1.18
+   ],
+   [
+    "ocular",
+    1.17
+   ],
+   [
+    "diplopia",
+    1.14
+   ],
+   [
+    "neuromuscular",
+    1.1
+   ],
+   [
+    "repetitive",
+    0.97
+   ],
+   [
+    "smoking",
+    0.93
+   ],
+   [
+    "receptor",
+    0.92
+   ],
+   [
+    "nmol",
+    0.88
+   ],
+   [
+    "occupying",
+    0.87
+   ],
+   [
+    "dysarthria",
+    0.86
+   ],
+   [
+    "urinary incontinence",
+    0.83
+   ],
+   [
+    "elevated serum",
+    0.82
+   ],
+   [
+    "fatigue",
+    0.8
+   ],
+   [
+    "american",
+    0.79
+   ],
+   [
+    "stimulation",
+    0.77
+   ],
+   [
+    "posturing",
+    0.76
+   ],
+   [
+    "muscles",
+    0.75
+   ],
+   [
+    "cutaneous",
+    0.73
+   ]
+  ],
+  "muscle": [
+   [
+    "RULE:muscle_markers",
+    2.01
+   ],
+   [
+    "hyperthyroidism",
+    1.09
+   ],
+   [
+    "erythema",
+    1.02
+   ],
+   [
+    "tachycardic",
+    0.97
+   ],
+   [
+    "auscultation",
+    0.97
+   ],
+   [
+    "hip",
+    0.93
+   ],
+   [
+    "stand",
+    0.93
+   ],
+   [
+    "bpm",
+    0.88
+   ],
+   [
+    "dark",
+    0.86
+   ],
+   [
+    "brother",
+    0.84
+   ],
+   [
+    "thighs",
+    0.84
+   ],
+   [
+    "rashes",
+    0.83
+   ],
+   [
+    "cardio",
+    0.81
+   ],
+   [
+    "enzyme",
+    0.8
+   ],
+   [
+    "muscle weakness",
+    0.77
+   ],
+   [
+    "muscle",
+    0.72
+   ],
+   [
+    "exercise",
+    0.71
+   ],
+   [
+    "palpitations",
+    0.69
+   ],
+   [
+    "dehydrated",
+    0.67
+   ],
+   [
+    "bowel",
+    0.66
+   ],
+   [
+    "kinase",
+    0.66
+   ],
+   [
+    "denied recent",
+    0.65
+   ]
+  ]
+ }
+}

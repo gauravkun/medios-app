@@ -1,0 +1,2608 @@
+{
+ "id": "cns_demyelination",
+ "title": "CNS inflammatory demyelination: MS, NMOSD, MOGAD or ADEM",
+ "source": "Harrison 21e Ch 444 (multiple sclerosis) and Ch 445 (neuromyelitis optica; table comparing MS, NMOSD and MOGAD; ADEM)",
+ "input": "history and examination text (presentation only)",
+ "classes": {
+  "multiple_sclerosis": {
+   "next_tests": [
+    "MRI brain and spine with gadolinium (dissemination in space and time)",
+    "CSF oligoclonal bands and IgG index",
+    "Aquaporin-4 and MOG antibodies if atypical",
+    "Visual evoked potentials",
+    "Exclude mimics: B12, ANA, HIV, syphilis, Lyme where relevant"
+   ],
+   "label_pattern_used_for_testing": "multiple sclerosis"
+  },
+  "nmosd": {
+   "next_tests": [
+    "Serum aquaporin-4 IgG (cell-based assay)",
+    "MRI spine (lesion over 3 or more segments) and brain (area postrema, periependymal)",
+    "MRI orbits (long, posterior, chiasmal lesion)",
+    "CSF (neutrophils or eosinophils, bands often absent)",
+    "MOG-IgG if AQP4 negative",
+    "Screen for coexisting autoimmunity (ANA, SSA)"
+   ],
+   "label_pattern_used_for_testing": "neuromyelitis optica|\\bnmosd?\\b|devic.?s? (?:disease|syndrome)|aquaporin"
+  },
+  "mogad": {
+   "next_tests": [
+    "Serum MOG-IgG (cell-based assay)",
+    "MRI orbits (anterior, long, perineural enhancement)",
+    "MRI spine (conus involvement) and brain",
+    "Aquaporin-4 IgG",
+    "CSF"
+   ],
+   "label_pattern_used_for_testing": "\\bmog\\b|\\bmogad\\b|myelin oligodendrocyte"
+  },
+  "adem": {
+   "next_tests": [
+    "MRI brain and spine (large, bilateral, simultaneous enhancing lesions; deep grey matter)",
+    "CSF (pleocytosis, bands usually absent)",
+    "MOG-IgG",
+    "Exclude infective encephalitis: CSF PCR for HSV and others",
+    "Follow-up MRI at 3 months"
+   ],
+   "label_pattern_used_for_testing": "acute disseminated encephalomyelitis|\\badem\\b|acute h(?:a)?emorrhagic leuko"
+  }
+ },
+ "rules": [
+  {
+   "id": "relapsing_course",
+   "pattern": "relaps|remitt|previous (?:episode|attack)|prior (?:episode|attack)|recurrent episodes|(?:years|months) (?:earlier|before|ago)|history of optic neuritis|resolved spontaneously|second (?:episode|attack)",
+   "harrison_weights": {
+    "multiple_sclerosis": 2,
+    "nmosd": 1
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": 0.9,
+    "nmosd": -0.07,
+    "mogad": -0.09,
+    "adem": -0.75
+   },
+   "performance": [
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 64,
+     "FP": 25,
+     "FN": 128,
+     "TN": 144,
+     "sensitivity": 33.3,
+     "specificity": 85.2,
+     "PPV": 71.9,
+     "NPV": 52.9,
+     "LR_pos": 2.23
+    },
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 24,
+     "FP": 15,
+     "FN": 65,
+     "TN": 68,
+     "sensitivity": 27.0,
+     "specificity": 81.9,
+     "PPV": 61.5,
+     "NPV": 51.1,
+     "LR_pos": 1.48
+    },
+    {
+     "votes_for": "nmosd",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 15,
+     "FP": 74,
+     "FN": 76,
+     "TN": 196,
+     "sensitivity": 16.5,
+     "specificity": 72.6,
+     "PPV": 16.9,
+     "NPV": 72.1,
+     "LR_pos": 0.61
+    },
+    {
+     "votes_for": "nmosd",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 10,
+     "FP": 29,
+     "FN": 33,
+     "TN": 100,
+     "sensitivity": 23.3,
+     "specificity": 77.5,
+     "PPV": 25.6,
+     "NPV": 75.2,
+     "LR_pos": 1.05
+    }
+   ]
+  },
+  {
+   "id": "ms_classic",
+   "pattern": "lhermitte|uhthoff|internuclear|trigeminal neuralgia|heat sensitiv|worse (?:with|in) heat|band[- ]like|ms hug|fatigue",
+   "harrison_weights": {
+    "multiple_sclerosis": 3
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": 1.08,
+    "nmosd": 0.54,
+    "mogad": -0.38,
+    "adem": -1.24
+   },
+   "performance": [
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 26,
+     "FP": 12,
+     "FN": 166,
+     "TN": 157,
+     "sensitivity": 13.5,
+     "specificity": 92.9,
+     "PPV": 68.4,
+     "NPV": 48.6,
+     "LR_pos": 1.87
+    },
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 20,
+     "FP": 6,
+     "FN": 69,
+     "TN": 77,
+     "sensitivity": 22.5,
+     "specificity": 92.8,
+     "PPV": 76.9,
+     "NPV": 52.7,
+     "LR_pos": 2.94
+    }
+   ]
+  },
+  {
+   "id": "ms_mild_sensory",
+   "pattern": "numbness|paresthesi|paraesthesi|tingling|diplopia|vertigo|unsteady|ataxi|mild",
+   "harrison_weights": {
+    "multiple_sclerosis": 1
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": 0.22,
+    "nmosd": 0.08,
+    "mogad": -0.12,
+    "adem": -0.18
+   },
+   "performance": [
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 87,
+     "FP": 69,
+     "FN": 105,
+     "TN": 100,
+     "sensitivity": 45.3,
+     "specificity": 59.2,
+     "PPV": 55.8,
+     "NPV": 48.8,
+     "LR_pos": 1.11
+    },
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 40,
+     "FP": 28,
+     "FN": 49,
+     "TN": 55,
+     "sensitivity": 44.9,
+     "specificity": 66.3,
+     "PPV": 58.8,
+     "NPV": 52.9,
+     "LR_pos": 1.33
+    }
+   ]
+  },
+  {
+   "id": "unilateral_on",
+   "pattern": "(?:left|right|unilateral|one) (?:eye|optic|sided visual)|pain(?:ful)? (?:on|with) eye movement|monocular",
+   "harrison_weights": {
+    "multiple_sclerosis": 2,
+    "mogad": 1
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.58,
+    "nmosd": 0.14,
+    "mogad": 1.34,
+    "adem": -0.91
+   },
+   "performance": [
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 25,
+     "FP": 40,
+     "FN": 167,
+     "TN": 129,
+     "sensitivity": 13.0,
+     "specificity": 76.3,
+     "PPV": 38.5,
+     "NPV": 43.6,
+     "LR_pos": 0.55
+    },
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 13,
+     "FP": 26,
+     "FN": 76,
+     "TN": 57,
+     "sensitivity": 14.6,
+     "specificity": 68.7,
+     "PPV": 33.3,
+     "NPV": 42.9,
+     "LR_pos": 0.48
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 14,
+     "FP": 51,
+     "FN": 20,
+     "TN": 276,
+     "sensitivity": 41.2,
+     "specificity": 84.4,
+     "PPV": 21.5,
+     "NPV": 93.2,
+     "LR_pos": 2.64
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 12,
+     "FP": 27,
+     "FN": 6,
+     "TN": 127,
+     "sensitivity": 66.7,
+     "specificity": 82.5,
+     "PPV": 30.8,
+     "NPV": 95.5,
+     "LR_pos": 3.71
+    }
+   ]
+  },
+  {
+   "id": "young_adult",
+   "pattern": "\\b(?:2\\d|3\\d)[- ]year[- ]old",
+   "harrison_weights": {
+    "multiple_sclerosis": 1
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": 0.4,
+    "nmosd": 0.06,
+    "mogad": 0.08,
+    "adem": -0.55
+   },
+   "performance": [
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 93,
+     "FP": 65,
+     "FN": 99,
+     "TN": 104,
+     "sensitivity": 48.4,
+     "specificity": 61.5,
+     "PPV": 58.9,
+     "NPV": 51.2,
+     "LR_pos": 1.26
+    },
+    {
+     "votes_for": "multiple_sclerosis",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 37,
+     "FP": 24,
+     "FN": 52,
+     "TN": 59,
+     "sensitivity": 41.6,
+     "specificity": 71.1,
+     "PPV": 60.7,
+     "NPV": 53.2,
+     "LR_pos": 1.43
+    }
+   ]
+  },
+  {
+   "id": "severe_bilateral_on",
+   "pattern": "bilateral (?:optic neuritis|visual loss|vision loss|blindness)|both eyes|severe visual loss|no light perception|light perception|counting fingers|hand motion|blind",
+   "harrison_weights": {
+    "nmosd": 3,
+    "mogad": 2
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.32,
+    "nmosd": 0.82,
+    "mogad": -0.73,
+    "adem": 0.23
+   },
+   "performance": [
+    {
+     "votes_for": "nmosd",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 17,
+     "FP": 17,
+     "FN": 74,
+     "TN": 253,
+     "sensitivity": 18.7,
+     "specificity": 93.7,
+     "PPV": 50.0,
+     "NPV": 77.4,
+     "LR_pos": 2.95
+    },
+    {
+     "votes_for": "nmosd",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 10,
+     "FN": 35,
+     "TN": 119,
+     "sensitivity": 18.6,
+     "specificity": 92.2,
+     "PPV": 44.4,
+     "NPV": 77.3,
+     "LR_pos": 2.39
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 2,
+     "FP": 32,
+     "FN": 32,
+     "TN": 295,
+     "sensitivity": 5.9,
+     "specificity": 90.2,
+     "PPV": 5.9,
+     "NPV": 90.2,
+     "LR_pos": 0.72
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 15,
+     "FN": 15,
+     "TN": 139,
+     "sensitivity": 16.7,
+     "specificity": 90.3,
+     "PPV": 16.7,
+     "NPV": 90.3,
+     "LR_pos": 1.84
+    }
+   ]
+  },
+  {
+   "id": "letm",
+   "pattern": "longitudinally extensive|paraplegi|quadripleg|tetrapleg|quadripar|tetrapar|paraparesis|sensory level|complete (?:transverse )?myelitis|urinary retention|bladder|bowel|unable to walk",
+   "harrison_weights": {
+    "nmosd": 2,
+    "mogad": 1
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.3,
+    "nmosd": 0.96,
+    "mogad": -0.46,
+    "adem": -0.2
+   },
+   "performance": [
+    {
+     "votes_for": "nmosd",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 30,
+     "FP": 33,
+     "FN": 61,
+     "TN": 237,
+     "sensitivity": 33.0,
+     "specificity": 87.8,
+     "PPV": 47.6,
+     "NPV": 79.5,
+     "LR_pos": 2.68
+    },
+    {
+     "votes_for": "nmosd",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 12,
+     "FP": 9,
+     "FN": 31,
+     "TN": 120,
+     "sensitivity": 27.9,
+     "specificity": 93.0,
+     "PPV": 57.1,
+     "NPV": 79.5,
+     "LR_pos": 3.89
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 3,
+     "FP": 60,
+     "FN": 31,
+     "TN": 267,
+     "sensitivity": 8.8,
+     "specificity": 81.7,
+     "PPV": 4.8,
+     "NPV": 89.6,
+     "LR_pos": 0.54
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 1,
+     "FP": 20,
+     "FN": 17,
+     "TN": 134,
+     "sensitivity": 5.6,
+     "specificity": 87.0,
+     "PPV": 4.8,
+     "NPV": 88.7,
+     "LR_pos": 0.6
+    }
+   ]
+  },
+  {
+   "id": "area_postrema",
+   "pattern": "hiccup|intractable (?:nausea|vomiting)|persistent vomiting|vomiting|area postrema|narcolep|hypersomn",
+   "harrison_weights": {
+    "nmosd": 3
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.83,
+    "nmosd": 0.8,
+    "mogad": -0.25,
+    "adem": 0.28
+   },
+   "performance": [
+    {
+     "votes_for": "nmosd",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 21,
+     "FP": 26,
+     "FN": 70,
+     "TN": 244,
+     "sensitivity": 23.1,
+     "specificity": 90.4,
+     "PPV": 44.7,
+     "NPV": 77.7,
+     "LR_pos": 2.39
+    },
+    {
+     "votes_for": "nmosd",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 7,
+     "FP": 7,
+     "FN": 36,
+     "TN": 122,
+     "sensitivity": 16.3,
+     "specificity": 94.6,
+     "PPV": 50.0,
+     "NPV": 77.2,
+     "LR_pos": 2.95
+    }
+   ]
+  },
+  {
+   "id": "tonic_spasm",
+   "pattern": "tonic spasm|painful spasm|pruritus|itching|neuropathic pain|girdle|respiratory failure",
+   "harrison_weights": {
+    "nmosd": 2
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.11,
+    "nmosd": -0.28,
+    "mogad": -0.78,
+    "adem": 1.18
+   },
+   "performance": [
+    {
+     "votes_for": "nmosd",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 3,
+     "FP": 9,
+     "FN": 88,
+     "TN": 261,
+     "sensitivity": 3.3,
+     "specificity": 96.7,
+     "PPV": 25.0,
+     "NPV": 74.8,
+     "LR_pos": 1.09
+    },
+    {
+     "votes_for": "nmosd",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 1,
+     "FP": 7,
+     "FN": 42,
+     "TN": 122,
+     "sensitivity": 2.3,
+     "specificity": 94.6,
+     "PPV": 12.5,
+     "NPV": 74.4,
+     "LR_pos": 0.59
+    }
+   ]
+  },
+  {
+   "id": "autoimmune_comorbid",
+   "pattern": "sj[oö]gren|lupus|\\bsle\\b|thyroiditis|myasthenia|autoimmune|african|asian|afro",
+   "harrison_weights": {
+    "nmosd": 2
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": 0.38,
+    "nmosd": 0.03,
+    "mogad": 0.12,
+    "adem": -0.53
+   },
+   "performance": [
+    {
+     "votes_for": "nmosd",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 17,
+     "FP": 46,
+     "FN": 74,
+     "TN": 224,
+     "sensitivity": 18.7,
+     "specificity": 83.0,
+     "PPV": 27.0,
+     "NPV": 75.2,
+     "LR_pos": 1.11
+    },
+    {
+     "votes_for": "nmosd",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 13,
+     "FP": 19,
+     "FN": 30,
+     "TN": 110,
+     "sensitivity": 30.2,
+     "specificity": 85.3,
+     "PPV": 40.6,
+     "NPV": 78.6,
+     "LR_pos": 2.05
+    }
+   ]
+  },
+  {
+   "id": "older_woman",
+   "pattern": "\\b(?:4\\d|5\\d|6\\d|7\\d)[- ]year[- ]old (?:\\w+ )?(?:woman|female|lady)",
+   "harrison_weights": {
+    "nmosd": 2
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": 0.39,
+    "nmosd": 0.32,
+    "mogad": -0.15,
+    "adem": -0.55
+   },
+   "performance": [
+    {
+     "votes_for": "nmosd",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 27,
+     "FP": 60,
+     "FN": 64,
+     "TN": 210,
+     "sensitivity": 29.7,
+     "specificity": 77.8,
+     "PPV": 31.0,
+     "NPV": 76.6,
+     "LR_pos": 1.34
+    },
+    {
+     "votes_for": "nmosd",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 15,
+     "FP": 29,
+     "FN": 28,
+     "TN": 100,
+     "sensitivity": 34.9,
+     "specificity": 77.5,
+     "PPV": 34.1,
+     "NPV": 78.1,
+     "LR_pos": 1.55
+    }
+   ]
+  },
+  {
+   "id": "child",
+   "pattern": "\\b(?:\\d|1[0-7])[- ]year[- ]old|\\bchild|\\bboy\\b|\\bgirl\\b|month[- ]old|p(?:a)?ediatric|toddler|infant",
+   "harrison_weights": {
+    "adem": 3,
+    "mogad": 2
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.43,
+    "nmosd": -0.28,
+    "mogad": -0.24,
+    "adem": 0.95
+   },
+   "performance": [
+    {
+     "votes_for": "adem",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 22,
+     "FP": 28,
+     "FN": 22,
+     "TN": 289,
+     "sensitivity": 50.0,
+     "specificity": 91.2,
+     "PPV": 44.0,
+     "NPV": 92.9,
+     "LR_pos": 5.58
+    },
+    {
+     "votes_for": "adem",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 15,
+     "FP": 22,
+     "FN": 7,
+     "TN": 128,
+     "sensitivity": 68.2,
+     "specificity": 85.3,
+     "PPV": 40.5,
+     "NPV": 94.8,
+     "LR_pos": 4.52
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 3,
+     "FP": 47,
+     "FN": 31,
+     "TN": 280,
+     "sensitivity": 8.8,
+     "specificity": 85.6,
+     "PPV": 6.0,
+     "NPV": 90.0,
+     "LR_pos": 0.69
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 6,
+     "FP": 31,
+     "FN": 12,
+     "TN": 123,
+     "sensitivity": 33.3,
+     "specificity": 79.9,
+     "PPV": 16.2,
+     "NPV": 91.1,
+     "LR_pos": 1.68
+    }
+   ]
+  },
+  {
+   "id": "post_infectious",
+   "pattern": "(?:after|following|preceded by|prior|recent|post)[- ]?(?:\\w+ ){0,4}(?:infection|vaccin|immuni[sz]ation|illness|febrile|flu|gastroenteritis|measles|varicella|covid)|upper respiratory|vaccin|viral (?:illness|prodrome)",
+   "harrison_weights": {
+    "adem": 3,
+    "mogad": 1
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": 0.17,
+    "nmosd": 0.18,
+    "mogad": -1.18,
+    "adem": 0.83
+   },
+   "performance": [
+    {
+     "votes_for": "adem",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 8,
+     "FP": 15,
+     "FN": 36,
+     "TN": 302,
+     "sensitivity": 18.2,
+     "specificity": 95.3,
+     "PPV": 34.8,
+     "NPV": 89.3,
+     "LR_pos": 3.88
+    },
+    {
+     "votes_for": "adem",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 3,
+     "FN": 14,
+     "TN": 147,
+     "sensitivity": 36.4,
+     "specificity": 98.0,
+     "PPV": 72.7,
+     "NPV": 91.3,
+     "LR_pos": 15.94
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 0,
+     "FP": 23,
+     "FN": 34,
+     "TN": 304,
+     "sensitivity": 0.0,
+     "specificity": 93.0,
+     "PPV": 0.0,
+     "NPV": 89.9,
+     "LR_pos": 0.2
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 1,
+     "FP": 10,
+     "FN": 17,
+     "TN": 144,
+     "sensitivity": 5.6,
+     "specificity": 93.5,
+     "PPV": 9.1,
+     "NPV": 89.4,
+     "LR_pos": 1.17
+    }
+   ]
+  },
+  {
+   "id": "encephalopathy",
+   "pattern": "encephalopath|altered (?:mental|consciousness|sensorium)|drows|letharg|confus|irritab|coma|stupor|somnolen|unresponsive|behaviou?ral change|gcs",
+   "harrison_weights": {
+    "adem": 3
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.49,
+    "nmosd": -0.04,
+    "mogad": -0.18,
+    "adem": 0.71
+   },
+   "performance": [
+    {
+     "votes_for": "adem",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 25,
+     "FP": 42,
+     "FN": 19,
+     "TN": 275,
+     "sensitivity": 56.8,
+     "specificity": 86.8,
+     "PPV": 37.3,
+     "NPV": 93.5,
+     "LR_pos": 4.24
+    },
+    {
+     "votes_for": "adem",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 13,
+     "FP": 13,
+     "FN": 9,
+     "TN": 137,
+     "sensitivity": 59.1,
+     "specificity": 91.3,
+     "PPV": 50.0,
+     "NPV": 93.8,
+     "LR_pos": 6.57
+    }
+   ]
+  },
+  {
+   "id": "fever_meningism",
+   "pattern": "fever|febrile|headache|neck stiffness|mening|seizure|convuls",
+   "harrison_weights": {
+    "adem": 2,
+    "mogad": 1
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.27,
+    "nmosd": -0.96,
+    "mogad": 0.4,
+    "adem": 0.83
+   },
+   "performance": [
+    {
+     "votes_for": "adem",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 32,
+     "FP": 83,
+     "FN": 12,
+     "TN": 234,
+     "sensitivity": 72.7,
+     "specificity": 73.8,
+     "PPV": 27.8,
+     "NPV": 95.1,
+     "LR_pos": 2.75
+    },
+    {
+     "votes_for": "adem",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 20,
+     "FP": 53,
+     "FN": 2,
+     "TN": 97,
+     "sensitivity": 90.9,
+     "specificity": 64.7,
+     "PPV": 27.4,
+     "NPV": 98.0,
+     "LR_pos": 2.52
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 17,
+     "FP": 98,
+     "FN": 17,
+     "TN": 229,
+     "sensitivity": 50.0,
+     "specificity": 70.0,
+     "PPV": 14.8,
+     "NPV": 93.1,
+     "LR_pos": 1.66
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 9,
+     "FP": 64,
+     "FN": 9,
+     "TN": 90,
+     "sensitivity": 50.0,
+     "specificity": 58.4,
+     "PPV": 12.3,
+     "NPV": 90.9,
+     "LR_pos": 1.2
+    }
+   ]
+  },
+  {
+   "id": "multifocal",
+   "pattern": "multifocal|polysymptomatic|hemipar|aphasi|cranial nerve",
+   "harrison_weights": {
+    "adem": 1
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.09,
+    "nmosd": 0.1,
+    "mogad": 0.14,
+    "adem": -0.15
+   },
+   "performance": [
+    {
+     "votes_for": "adem",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 8,
+     "FP": 44,
+     "FN": 36,
+     "TN": 273,
+     "sensitivity": 18.2,
+     "specificity": 86.1,
+     "PPV": 15.4,
+     "NPV": 88.3,
+     "LR_pos": 1.35
+    },
+    {
+     "votes_for": "adem",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 1,
+     "FP": 16,
+     "FN": 21,
+     "TN": 134,
+     "sensitivity": 4.5,
+     "specificity": 89.3,
+     "PPV": 5.9,
+     "NPV": 86.5,
+     "LR_pos": 0.6
+    }
+   ]
+  },
+  {
+   "id": "disc_swelling",
+   "pattern": "disc (?:swelling|(?:o)?edema)|optic disc|papillitis|papill(?:o)?edema|steroid[- ]depend|relapse\\w* (?:on|after|upon) (?:steroid|tapering|withdrawal)",
+   "harrison_weights": {
+    "mogad": 3
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": 0.09,
+    "nmosd": -0.42,
+    "mogad": -0.27,
+    "adem": 0.61
+   },
+   "performance": [
+    {
+     "votes_for": "mogad",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 1,
+     "FP": 11,
+     "FN": 33,
+     "TN": 316,
+     "sensitivity": 2.9,
+     "specificity": 96.6,
+     "PPV": 8.3,
+     "NPV": 90.5,
+     "LR_pos": 1.22
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 6,
+     "FP": 6,
+     "FN": 12,
+     "TN": 148,
+     "sensitivity": 33.3,
+     "specificity": 96.1,
+     "PPV": 50.0,
+     "NPV": 92.5,
+     "LR_pos": 8.16
+    }
+   ]
+  },
+  {
+   "id": "conus",
+   "pattern": "conus|erectile|sexual dysfunction|cortical encephalitis|flair-hyperintense|seizure",
+   "harrison_weights": {
+    "mogad": 2
+   },
+   "fitted_weights": {
+    "multiple_sclerosis": -0.56,
+    "nmosd": -0.2,
+    "mogad": 0.8,
+    "adem": -0.03
+   },
+   "performance": [
+    {
+     "votes_for": "mogad",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 7,
+     "FP": 18,
+     "FN": 27,
+     "TN": 309,
+     "sensitivity": 20.6,
+     "specificity": 94.5,
+     "PPV": 28.0,
+     "NPV": 92.0,
+     "LR_pos": 3.8
+    },
+    {
+     "votes_for": "mogad",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 11,
+     "FN": 15,
+     "TN": 143,
+     "sensitivity": 16.7,
+     "specificity": 92.9,
+     "PPV": 21.4,
+     "NPV": 90.5,
+     "LR_pos": 2.48
+    }
+   ]
+  }
+ ],
+ "decision": "v1: add harrison_weights of every rule whose pattern is present and not negated; highest total wins; ties go to the commoner diagnosis; zero total = no call. v2: logistic model in models_v2.json over rules plus mined markers.",
+ "test_results": {
+  "title": "CNS inflammatory demyelination: MS, NMOSD, MOGAD or ADEM",
+  "source": "Harrison 21e Ch 444 (multiple sclerosis) and Ch 445 (neuromyelitis optica; table comparing MS, NMOSD and MOGAD; ADEM)",
+  "n_train": 361,
+  "train_counts": {
+   "multiple_sclerosis": 192,
+   "nmosd": 91,
+   "adem": 44,
+   "mogad": 34
+  },
+  "n_mined_markers": 197,
+  "v1_harrison_rules": {
+   "pmc_heldout": {
+    "n": 172,
+    "no_call": 3,
+    "accuracy": 55.2,
+    "classes": {
+     "multiple_sclerosis": {
+      "n": 89,
+      "TP": 46,
+      "FP": 17,
+      "FN": 43,
+      "TN": 66,
+      "sensitivity": 51.7,
+      "sens_CI95": [
+       41.5,
+       61.8
+      ],
+      "specificity": 79.5,
+      "spec_CI95": [
+       69.6,
+       86.8
+      ],
+      "PPV": 73.0,
+      "PPV_CI95": [
+       61.0,
+       82.4
+      ],
+      "NPV": 60.6,
+      "NPV_CI95": [
+       51.2,
+       69.2
+      ]
+     },
+     "nmosd": {
+      "n": 43,
+      "TP": 20,
+      "FP": 25,
+      "FN": 23,
+      "TN": 104,
+      "sensitivity": 46.5,
+      "sens_CI95": [
+       32.5,
+       61.1
+      ],
+      "specificity": 80.6,
+      "spec_CI95": [
+       73.0,
+       86.5
+      ],
+      "PPV": 44.4,
+      "PPV_CI95": [
+       30.9,
+       58.8
+      ],
+      "NPV": 81.9,
+      "NPV_CI95": [
+       74.3,
+       87.6
+      ]
+     },
+     "mogad": {
+      "n": 18,
+      "TP": 7,
+      "FP": 5,
+      "FN": 11,
+      "TN": 149,
+      "sensitivity": 38.9,
+      "sens_CI95": [
+       20.3,
+       61.4
+      ],
+      "specificity": 96.8,
+      "spec_CI95": [
+       92.6,
+       98.6
+      ],
+      "PPV": 58.3,
+      "PPV_CI95": [
+       32.0,
+       80.7
+      ],
+      "NPV": 93.1,
+      "NPV_CI95": [
+       88.1,
+       96.1
+      ]
+     },
+     "adem": {
+      "n": 22,
+      "TP": 22,
+      "FP": 27,
+      "FN": 0,
+      "TN": 123,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       85.1,
+       100.0
+      ],
+      "specificity": 82.0,
+      "spec_CI95": [
+       75.1,
+       87.3
+      ],
+      "PPV": 44.9,
+      "PPV_CI95": [
+       31.9,
+       58.7
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       97.0,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 59.3
+   },
+   "medqa": {
+    "n": 3,
+    "no_call": 2,
+    "accuracy": 33.3,
+    "classes": {
+     "multiple_sclerosis": {
+      "n": 2,
+      "TP": 1,
+      "FP": 0,
+      "FN": 1,
+      "TN": 1,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       9.5,
+       90.5
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       20.7,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 50.0,
+      "NPV_CI95": [
+       9.5,
+       90.5
+      ]
+     },
+     "nmosd": {
+      "n": 1,
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 2,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       79.3
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       34.2,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 66.7,
+      "NPV_CI95": [
+       20.8,
+       93.9
+      ]
+     },
+     "mogad": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 3,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       43.8,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       43.8,
+       100.0
+      ]
+     },
+     "adem": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 3,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       43.8,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       43.8,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 25.0
+   },
+   "pmc_train": {
+    "n": 361,
+    "no_call": 7,
+    "accuracy": 48.2,
+    "classes": {
+     "multiple_sclerosis": {
+      "n": 192,
+      "TP": 88,
+      "FP": 45,
+      "FN": 104,
+      "TN": 124,
+      "sensitivity": 45.8,
+      "sens_CI95": [
+       38.9,
+       52.9
+      ],
+      "specificity": 73.4,
+      "spec_CI95": [
+       66.2,
+       79.5
+      ],
+      "PPV": 66.2,
+      "PPV_CI95": [
+       57.8,
+       73.7
+      ],
+      "NPV": 54.4,
+      "NPV_CI95": [
+       47.9,
+       60.7
+      ]
+     },
+     "nmosd": {
+      "n": 91,
+      "TP": 50,
+      "FP": 71,
+      "FN": 41,
+      "TN": 199,
+      "sensitivity": 54.9,
+      "sens_CI95": [
+       44.7,
+       64.8
+      ],
+      "specificity": 73.7,
+      "spec_CI95": [
+       68.1,
+       78.6
+      ],
+      "PPV": 41.3,
+      "PPV_CI95": [
+       32.9,
+       50.2
+      ],
+      "NPV": 82.9,
+      "NPV_CI95": [
+       77.6,
+       87.2
+      ]
+     },
+     "mogad": {
+      "n": 34,
+      "TP": 4,
+      "FP": 8,
+      "FN": 30,
+      "TN": 319,
+      "sensitivity": 11.8,
+      "sens_CI95": [
+       4.7,
+       26.6
+      ],
+      "specificity": 97.6,
+      "spec_CI95": [
+       95.2,
+       98.8
+      ],
+      "PPV": 33.3,
+      "PPV_CI95": [
+       13.8,
+       60.9
+      ],
+      "NPV": 91.4,
+      "NPV_CI95": [
+       88.0,
+       93.9
+      ]
+     },
+     "adem": {
+      "n": 44,
+      "TP": 32,
+      "FP": 56,
+      "FN": 12,
+      "TN": 261,
+      "sensitivity": 72.7,
+      "sens_CI95": [
+       58.2,
+       83.7
+      ],
+      "specificity": 82.3,
+      "spec_CI95": [
+       77.8,
+       86.1
+      ],
+      "PPV": 36.4,
+      "PPV_CI95": [
+       27.1,
+       46.8
+      ],
+      "NPV": 95.6,
+      "NPV_CI95": [
+       92.5,
+       97.5
+      ]
+     }
+    },
+    "macro_sensitivity": 46.3
+   }
+  },
+  "v1b_harrison_rules_reweighted": {
+   "pmc_heldout": {
+    "n": 172,
+    "no_call": 0,
+    "accuracy": 62.8,
+    "classes": {
+     "multiple_sclerosis": {
+      "n": 89,
+      "TP": 60,
+      "FP": 13,
+      "FN": 29,
+      "TN": 70,
+      "sensitivity": 67.4,
+      "sens_CI95": [
+       57.1,
+       76.3
+      ],
+      "specificity": 84.3,
+      "spec_CI95": [
+       75.0,
+       90.6
+      ],
+      "PPV": 82.2,
+      "PPV_CI95": [
+       71.9,
+       89.3
+      ],
+      "NPV": 70.7,
+      "NPV_CI95": [
+       61.1,
+       78.8
+      ]
+     },
+     "nmosd": {
+      "n": 43,
+      "TP": 17,
+      "FP": 12,
+      "FN": 26,
+      "TN": 117,
+      "sensitivity": 39.5,
+      "sens_CI95": [
+       26.4,
+       54.4
+      ],
+      "specificity": 90.7,
+      "spec_CI95": [
+       84.4,
+       94.6
+      ],
+      "PPV": 58.6,
+      "PPV_CI95": [
+       40.7,
+       74.5
+      ],
+      "NPV": 81.8,
+      "NPV_CI95": [
+       74.7,
+       87.3
+      ]
+     },
+     "mogad": {
+      "n": 18,
+      "TP": 10,
+      "FP": 22,
+      "FN": 8,
+      "TN": 132,
+      "sensitivity": 55.6,
+      "sens_CI95": [
+       33.7,
+       75.4
+      ],
+      "specificity": 85.7,
+      "spec_CI95": [
+       79.3,
+       90.4
+      ],
+      "PPV": 31.2,
+      "PPV_CI95": [
+       18.0,
+       48.6
+      ],
+      "NPV": 94.3,
+      "NPV_CI95": [
+       89.1,
+       97.1
+      ]
+     },
+     "adem": {
+      "n": 22,
+      "TP": 21,
+      "FP": 17,
+      "FN": 1,
+      "TN": 133,
+      "sensitivity": 95.5,
+      "sens_CI95": [
+       78.2,
+       99.2
+      ],
+      "specificity": 88.7,
+      "spec_CI95": [
+       82.6,
+       92.8
+      ],
+      "PPV": 55.3,
+      "PPV_CI95": [
+       39.7,
+       69.9
+      ],
+      "NPV": 99.3,
+      "NPV_CI95": [
+       95.9,
+       99.9
+      ]
+     }
+    },
+    "macro_sensitivity": 64.5
+   },
+   "medqa": {
+    "n": 3,
+    "no_call": 0,
+    "accuracy": 33.3,
+    "classes": {
+     "multiple_sclerosis": {
+      "n": 2,
+      "TP": 1,
+      "FP": 1,
+      "FN": 1,
+      "TN": 0,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       9.5,
+       90.5
+      ],
+      "specificity": 0.0,
+      "spec_CI95": [
+       0.0,
+       79.3
+      ],
+      "PPV": 50.0,
+      "PPV_CI95": [
+       9.5,
+       90.5
+      ],
+      "NPV": 0.0,
+      "NPV_CI95": [
+       0.0,
+       79.3
+      ]
+     },
+     "nmosd": {
+      "n": 1,
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 2,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       79.3
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       34.2,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 66.7,
+      "NPV_CI95": [
+       20.8,
+       93.9
+      ]
+     },
+     "mogad": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 2,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 66.7,
+      "spec_CI95": [
+       20.8,
+       93.9
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       34.2,
+       100.0
+      ]
+     },
+     "adem": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 3,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       43.8,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       43.8,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 25.0
+   }
+  },
+  "v2_data_tuned": {
+   "pmc_heldout": {
+    "n": 172,
+    "no_call": 0,
+    "accuracy": 66.3,
+    "classes": {
+     "multiple_sclerosis": {
+      "n": 89,
+      "TP": 73,
+      "FP": 21,
+      "FN": 16,
+      "TN": 62,
+      "sensitivity": 82.0,
+      "sens_CI95": [
+       72.8,
+       88.6
+      ],
+      "specificity": 74.7,
+      "spec_CI95": [
+       64.4,
+       82.8
+      ],
+      "PPV": 77.7,
+      "PPV_CI95": [
+       68.2,
+       84.9
+      ],
+      "NPV": 79.5,
+      "NPV_CI95": [
+       69.2,
+       87.0
+      ]
+     },
+     "nmosd": {
+      "n": 43,
+      "TP": 14,
+      "FP": 5,
+      "FN": 29,
+      "TN": 124,
+      "sensitivity": 32.6,
+      "sens_CI95": [
+       20.5,
+       47.5
+      ],
+      "specificity": 96.1,
+      "spec_CI95": [
+       91.2,
+       98.3
+      ],
+      "PPV": 73.7,
+      "PPV_CI95": [
+       51.2,
+       88.2
+      ],
+      "NPV": 81.0,
+      "NPV_CI95": [
+       74.1,
+       86.5
+      ]
+     },
+     "mogad": {
+      "n": 18,
+      "TP": 10,
+      "FP": 19,
+      "FN": 8,
+      "TN": 135,
+      "sensitivity": 55.6,
+      "sens_CI95": [
+       33.7,
+       75.4
+      ],
+      "specificity": 87.7,
+      "spec_CI95": [
+       81.5,
+       92.0
+      ],
+      "PPV": 34.5,
+      "PPV_CI95": [
+       19.9,
+       52.7
+      ],
+      "NPV": 94.4,
+      "NPV_CI95": [
+       89.3,
+       97.1
+      ]
+     },
+     "adem": {
+      "n": 22,
+      "TP": 17,
+      "FP": 13,
+      "FN": 5,
+      "TN": 137,
+      "sensitivity": 77.3,
+      "sens_CI95": [
+       56.6,
+       89.9
+      ],
+      "specificity": 91.3,
+      "spec_CI95": [
+       85.7,
+       94.9
+      ],
+      "PPV": 56.7,
+      "PPV_CI95": [
+       39.2,
+       72.6
+      ],
+      "NPV": 96.5,
+      "NPV_CI95": [
+       92.0,
+       98.5
+      ]
+     }
+    },
+    "macro_sensitivity": 61.9
+   },
+   "medqa": {
+    "n": 3,
+    "no_call": 0,
+    "accuracy": 0.0,
+    "classes": {
+     "multiple_sclerosis": {
+      "n": 2,
+      "TP": 0,
+      "FP": 1,
+      "FN": 2,
+      "TN": 0,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       65.8
+      ],
+      "specificity": 0.0,
+      "spec_CI95": [
+       0.0,
+       79.3
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 0.0,
+      "NPV_CI95": [
+       0.0,
+       65.8
+      ]
+     },
+     "nmosd": {
+      "n": 1,
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 2,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       79.3
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       34.2,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 66.7,
+      "NPV_CI95": [
+       20.8,
+       93.9
+      ]
+     },
+     "mogad": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 2,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 66.7,
+      "spec_CI95": [
+       20.8,
+       93.9
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       34.2,
+       100.0
+      ]
+     },
+     "adem": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 2,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 66.7,
+      "spec_CI95": [
+       20.8,
+       93.9
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       34.2,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 0.0
+   }
+  }
+ },
+ "top_mined_markers": {
+  "multiple_sclerosis": [
+   {
+    "marker": "taking",
+    "weight": 0.42,
+    "TP": 12,
+    "FP": 1,
+    "sens": 6.2,
+    "PPV": 92.3,
+    "LR_pos": 7.34
+   },
+   {
+    "marker": "RULE:relapsing_course",
+    "weight": 0.4
+   },
+   {
+    "marker": "blurred",
+    "weight": 0.36,
+    "TP": 15,
+    "FP": 1,
+    "sens": 7.8,
+    "PPV": 93.8,
+    "LR_pos": 9.1
+   },
+   {
+    "marker": "blurred vision",
+    "weight": 0.33,
+    "TP": 14,
+    "FP": 1,
+    "sens": 7.3,
+    "PPV": 93.3,
+    "LR_pos": 8.51
+   },
+   {
+    "marker": "hands",
+    "weight": 0.33,
+    "TP": 13,
+    "FP": 1,
+    "sens": 6.8,
+    "PPV": 92.9,
+    "LR_pos": 7.93
+   },
+   {
+    "marker": "walking",
+    "weight": 0.32,
+    "TP": 24,
+    "FP": 8,
+    "sens": 12.5,
+    "PPV": 75.0,
+    "LR_pos": 2.54
+   },
+   {
+    "marker": "RULE:ms_classic",
+    "weight": 0.32
+   },
+   {
+    "marker": "fatigue",
+    "weight": 0.32,
+    "TP": 22,
+    "FP": 7,
+    "sens": 11.5,
+    "PPV": 75.9,
+    "LR_pos": 2.64
+   },
+   {
+    "marker": "leg",
+    "weight": 0.32,
+    "TP": 20,
+    "FP": 5,
+    "sens": 10.4,
+    "PPV": 80.0,
+    "LR_pos": 3.28
+   },
+   {
+    "marker": "relapsing-remitting",
+    "weight": 0.32,
+    "TP": 13,
+    "FP": 0,
+    "sens": 6.8,
+    "PPV": 100.0,
+    "LR_pos": 23.78
+   },
+   {
+    "marker": "activity",
+    "weight": 0.3,
+    "TP": 16,
+    "FP": 2,
+    "sens": 8.3,
+    "PPV": 88.9,
+    "LR_pos": 5.81
+   },
+   {
+    "marker": "stable",
+    "weight": 0.29,
+    "TP": 19,
+    "FP": 6,
+    "sens": 9.9,
+    "PPV": 76.0,
+    "LR_pos": 2.64
+   },
+   {
+    "marker": "RULE:young_adult",
+    "weight": 0.29
+   },
+   {
+    "marker": "right hand",
+    "weight": 0.28,
+    "TP": 11,
+    "FP": 1,
+    "sens": 5.7,
+    "PPV": 91.7,
+    "LR_pos": 6.75
+   },
+   {
+    "marker": "mmhg",
+    "weight": 0.28
+   },
+   {
+    "marker": "retinal",
+    "weight": 0.28,
+    "TP": 7,
+    "FP": 2,
+    "sens": 3.6,
+    "PPV": 77.8,
+    "LR_pos": 2.64
+   },
+   {
+    "marker": "hand",
+    "weight": 0.28,
+    "TP": 18,
+    "FP": 6,
+    "sens": 9.4,
+    "PPV": 75.0,
+    "LR_pos": 2.51
+   },
+   {
+    "marker": "several",
+    "weight": 0.27,
+    "TP": 22,
+    "FP": 6,
+    "sens": 11.5,
+    "PPV": 78.6,
+    "LR_pos": 3.05
+   },
+   {
+    "marker": "RULE:autoimmune_comorbid",
+    "weight": 0.27
+   },
+   {
+    "marker": "increase",
+    "weight": 0.26,
+    "TP": 9,
+    "FP": 0,
+    "sens": 4.7,
+    "PPV": 100.0,
+    "LR_pos": 16.74
+   },
+   {
+    "marker": "problem",
+    "weight": 0.26,
+    "TP": 7,
+    "FP": 1,
+    "sens": 3.6,
+    "PPV": 87.5,
+    "LR_pos": 4.4
+   },
+   {
+    "marker": "described",
+    "weight": 0.26,
+    "TP": 12,
+    "FP": 2,
+    "sens": 6.2,
+    "PPV": 85.7,
+    "LR_pos": 4.4
+   },
+   {
+    "marker": "bnt",
+    "weight": 0.25,
+    "TP": 10,
+    "FP": 0,
+    "sens": 5.2,
+    "PPV": 100.0,
+    "LR_pos": 18.5
+   },
+   {
+    "marker": "points",
+    "weight": 0.25,
+    "TP": 9,
+    "FP": 1,
+    "sens": 4.7,
+    "PPV": 90.0,
+    "LR_pos": 5.58
+   },
+   {
+    "marker": "painful",
+    "weight": 0.25,
+    "TP": 9,
+    "FP": 2,
+    "sens": 4.7,
+    "PPV": 81.8,
+    "LR_pos": 3.35
+   }
+  ],
+  "nmosd": [
+   {
+    "marker": "RULE:letm",
+    "weight": 0.68
+   },
+   {
+    "marker": "intractable",
+    "weight": 0.48,
+    "TP": 9,
+    "FP": 2,
+    "sens": 9.9,
+    "PPV": 81.8,
+    "LR_pos": 11.19
+   },
+   {
+    "marker": "hiccups",
+    "weight": 0.43,
+    "TP": 12,
+    "FP": 1,
+    "sens": 13.2,
+    "PPV": 92.3,
+    "LR_pos": 24.55
+   },
+   {
+    "marker": "below",
+    "weight": 0.41,
+    "TP": 14,
+    "FP": 6,
+    "sens": 15.4,
+    "PPV": 70.0,
+    "LR_pos": 6.57
+   },
+   {
+    "marker": "weight loss",
+    "weight": 0.39,
+    "TP": 9,
+    "FP": 9,
+    "sens": 9.9,
+    "PPV": 50.0,
+    "LR_pos": 2.95
+   },
+   {
+    "marker": "RULE:severe_bilateral_on",
+    "weight": 0.37
+   },
+   {
+    "marker": "function",
+    "weight": 0.36,
+    "TP": 17,
+    "FP": 20,
+    "sens": 18.7,
+    "PPV": 45.9,
+    "LR_pos": 2.51
+   },
+   {
+    "marker": "nerves",
+    "weight": 0.35,
+    "TP": 11,
+    "FP": 9,
+    "sens": 12.1,
+    "PPV": 55.0,
+    "LR_pos": 3.57
+   },
+   {
+    "marker": "small",
+    "weight": 0.34,
+    "TP": 6,
+    "FP": 5,
+    "sens": 6.6,
+    "PPV": 54.5,
+    "LR_pos": 3.48
+   },
+   {
+    "marker": "examinations",
+    "weight": 0.33,
+    "TP": 9,
+    "FP": 10,
+    "sens": 9.9,
+    "PPV": 47.4,
+    "LR_pos": 2.67
+   },
+   {
+    "marker": "regular",
+    "weight": 0.33,
+    "TP": 5,
+    "FP": 4,
+    "sens": 5.5,
+    "PPV": 55.6,
+    "LR_pos": 3.6
+   },
+   {
+    "marker": "diminished",
+    "weight": 0.33,
+    "TP": 6,
+    "FP": 2,
+    "sens": 6.6,
+    "PPV": 75.0,
+    "LR_pos": 7.66
+   },
+   {
+    "marker": "region",
+    "weight": 0.33,
+    "TP": 6,
+    "FP": 5,
+    "sens": 6.6,
+    "PPV": 54.5,
+    "LR_pos": 3.48
+   },
+   {
+    "marker": "testing",
+    "weight": 0.32,
+    "TP": 7,
+    "FP": 6,
+    "sens": 7.7,
+    "PPV": 53.8,
+    "LR_pos": 3.4
+   },
+   {
+    "marker": "upper limb",
+    "weight": 0.31,
+    "TP": 12,
+    "FP": 12,
+    "sens": 13.2,
+    "PPV": 50.0,
+    "LR_pos": 2.95
+   },
+   {
+    "marker": "cord",
+    "weight": 0.29,
+    "TP": 14,
+    "FP": 16,
+    "sens": 15.4,
+    "PPV": 46.7,
+    "LR_pos": 2.59
+   },
+   {
+    "marker": "subsided",
+    "weight": 0.29,
+    "TP": 5,
+    "FP": 3,
+    "sens": 5.5,
+    "PPV": 62.5,
+    "LR_pos": 4.63
+   },
+   {
+    "marker": "visual evoked",
+    "weight": 0.28,
+    "TP": 6,
+    "FP": 7,
+    "sens": 6.6,
+    "PPV": 46.2,
+    "LR_pos": 2.55
+   },
+   {
+    "marker": "vital",
+    "weight": 0.28,
+    "TP": 8,
+    "FP": 7,
+    "sens": 8.8,
+    "PPV": 53.3,
+    "LR_pos": 3.34
+   },
+   {
+    "marker": "RULE:area_postrema",
+    "weight": 0.26
+   },
+   {
+    "marker": "evaluated",
+    "weight": 0.26,
+    "TP": 5,
+    "FP": 5,
+    "sens": 5.5,
+    "PPV": 50.0,
+    "LR_pos": 2.95
+   },
+   {
+    "marker": "antinuclear",
+    "weight": 0.26,
+    "TP": 6,
+    "FP": 7,
+    "sens": 6.6,
+    "PPV": 46.2,
+    "LR_pos": 2.55
+   },
+   {
+    "marker": "unsteady",
+    "weight": 0.26,
+    "TP": 6,
+    "FP": 4,
+    "sens": 6.6,
+    "PPV": 60.0,
+    "LR_pos": 4.25
+   },
+   {
+    "marker": "reflexes normal",
+    "weight": 0.25,
+    "TP": 5,
+    "FP": 5,
+    "sens": 5.5,
+    "PPV": 50.0,
+    "LR_pos": 2.95
+   },
+   {
+    "marker": "cerebellar",
+    "weight": 0.25,
+    "TP": 7,
+    "FP": 8,
+    "sens": 7.7,
+    "PPV": 46.7,
+    "LR_pos": 2.6
+   }
+  ],
+  "mogad": [
+   {
+    "marker": "improved",
+    "weight": 0.72,
+    "TP": 13,
+    "FP": 23,
+    "sens": 38.2,
+    "PPV": 36.1,
+    "LR_pos": 5.38
+   },
+   {
+    "marker": "eye",
+    "weight": 0.6,
+    "TP": 16,
+    "FP": 58,
+    "sens": 47.1,
+    "PPV": 21.6,
+    "LR_pos": 2.64
+   },
+   {
+    "marker": "myelitis",
+    "weight": 0.51,
+    "TP": 5,
+    "FP": 11,
+    "sens": 14.7,
+    "PPV": 31.2,
+    "LR_pos": 4.48
+   },
+   {
+    "marker": "right eye",
+    "weight": 0.51,
+    "TP": 10,
+    "FP": 31,
+    "sens": 29.4,
+    "PPV": 24.4,
+    "LR_pos": 3.12
+   },
+   {
+    "marker": "fever",
+    "weight": 0.44
+   },
+   {
+    "marker": "attacks",
+    "weight": 0.43,
+    "TP": 5,
+    "FP": 11,
+    "sens": 14.7,
+    "PPV": 31.2,
+    "LR_pos": 4.48
+   },
+   {
+    "marker": "optic",
+    "weight": 0.38,
+    "TP": 11,
+    "FP": 40,
+    "sens": 32.4,
+    "PPV": 21.6,
+    "LR_pos": 2.66
+   },
+   {
+    "marker": "protein",
+    "weight": 0.36,
+    "TP": 5,
+    "FP": 18,
+    "sens": 14.7,
+    "PPV": 21.7,
+    "LR_pos": 2.79
+   },
+   {
+    "marker": "optic neuritis",
+    "weight": 0.35,
+    "TP": 8,
+    "FP": 21,
+    "sens": 23.5,
+    "PPV": 27.6,
+    "LR_pos": 3.7
+   },
+   {
+    "marker": "RULE:fever_meningism",
+    "weight": 0.35
+   },
+   {
+    "marker": "urinary retention",
+    "weight": 0.35
+   },
+   {
+    "marker": "neuritis",
+    "weight": 0.33,
+    "TP": 8,
+    "FP": 24,
+    "sens": 23.5,
+    "PPV": 25.0,
+    "LR_pos": 3.25
+   },
+   {
+    "marker": "RULE:conus",
+    "weight": 0.33
+   },
+   {
+    "marker": "vertigo",
+    "weight": 0.31
+   },
+   {
+    "marker": "RULE:unilateral_on",
+    "weight": 0.29
+   },
+   {
+    "marker": "symptoms improved",
+    "weight": 0.27,
+    "TP": 5,
+    "FP": 4,
+    "sens": 14.7,
+    "PPV": 55.6,
+    "LR_pos": 11.45
+   },
+   {
+    "marker": "paralysis",
+    "weight": 0.26
+   },
+   {
+    "marker": "seizures",
+    "weight": 0.26,
+    "TP": 6,
+    "FP": 17,
+    "sens": 17.6,
+    "PPV": 26.1,
+    "LR_pos": 3.48
+   },
+   {
+    "marker": "nausea vomiting",
+    "weight": 0.22
+   },
+   {
+    "marker": "tendon",
+    "weight": 0.2
+   },
+   {
+    "marker": "left eye",
+    "weight": 0.18,
+    "TP": 9,
+    "FP": 31,
+    "sens": 26.5,
+    "PPV": 22.5,
+    "LR_pos": 2.83
+   },
+   {
+    "marker": "temperature",
+    "weight": 0.17
+   },
+   {
+    "marker": "fatigue",
+    "weight": 0.16
+   },
+   {
+    "marker": "perception",
+    "weight": 0.16
+   },
+   {
+    "marker": "disturbance",
+    "weight": 0.15
+   }
+  ],
+  "adem": [
+   {
+    "marker": "RULE:child",
+    "weight": 0.52
+   },
+   {
+    "marker": "RULE:encephalopathy",
+    "weight": 0.44
+   },
+   {
+    "marker": "face",
+    "weight": 0.42,
+    "TP": 5,
+    "FP": 9,
+    "sens": 11.4,
+    "PPV": 35.7,
+    "LR_pos": 4.09
+   },
+   {
+    "marker": "recent",
+    "weight": 0.42,
+    "TP": 10,
+    "FP": 18,
+    "sens": 22.7,
+    "PPV": 35.7,
+    "LR_pos": 4.01
+   },
+   {
+    "marker": "clonic",
+    "weight": 0.4,
+    "TP": 7,
+    "FP": 3,
+    "sens": 15.9,
+    "PPV": 70.0,
+    "LR_pos": 15.14
+   },
+   {
+    "marker": "arrival",
+    "weight": 0.39,
+    "TP": 5,
+    "FP": 4,
+    "sens": 11.4,
+    "PPV": 55.6,
+    "LR_pos": 8.64
+   },
+   {
+    "marker": "care",
+    "weight": 0.38,
+    "TP": 8,
+    "FP": 18,
+    "sens": 18.2,
+    "PPV": 30.8,
+    "LR_pos": 3.25
+   },
+   {
+    "marker": "respiratory",
+    "weight": 0.38,
+    "TP": 14,
+    "FP": 23,
+    "sens": 31.8,
+    "PPV": 37.8,
+    "LR_pos": 4.36
+   },
+   {
+    "marker": "range",
+    "weight": 0.37,
+    "TP": 5,
+    "FP": 12,
+    "sens": 11.4,
+    "PPV": 29.4,
+    "LR_pos": 3.11
+   },
+   {
+    "marker": "headache",
+    "weight": 0.37,
+    "TP": 16,
+    "FP": 44,
+    "sens": 36.4,
+    "PPV": 26.7,
+    "LR_pos": 2.62
+   },
+   {
+    "marker": "RULE:tonic_spasm",
+    "weight": 0.34
+   },
+   {
+    "marker": "fever",
+    "weight": 0.34,
+    "TP": 24,
+    "FP": 48,
+    "sens": 54.5,
+    "PPV": 33.3,
+    "LR_pos": 3.57
+   },
+   {
+    "marker": "noticed",
+    "weight": 0.33,
+    "TP": 5,
+    "FP": 10,
+    "sens": 11.4,
+    "PPV": 33.3,
+    "LR_pos": 3.7
+   },
+   {
+    "marker": "initial",
+    "weight": 0.32,
+    "TP": 8,
+    "FP": 23,
+    "sens": 18.2,
+    "PPV": 25.8,
+    "LR_pos": 2.56
+   },
+   {
+    "marker": "tonic",
+    "weight": 0.32,
+    "TP": 6,
+    "FP": 5,
+    "sens": 13.6,
+    "PPV": 54.5,
+    "LR_pos": 8.35
+   },
+   {
+    "marker": "brisk",
+    "weight": 0.32,
+    "TP": 5,
+    "FP": 5,
+    "sens": 11.4,
+    "PPV": 50.0,
+    "LR_pos": 7.07
+   },
+   {
+    "marker": "infection",
+    "weight": 0.3,
+    "TP": 7,
+    "FP": 14,
+    "sens": 15.9,
+    "PPV": 33.3,
+    "LR_pos": 3.66
+   },
+   {
+    "marker": "neck",
+    "weight": 0.3,
+    "TP": 8,
+    "FP": 17,
+    "sens": 18.2,
+    "PPV": 32.0,
+    "LR_pos": 3.43
+   },
+   {
+    "marker": "temperature",
+    "weight": 0.29,
+    "TP": 8,
+    "FP": 14,
+    "sens": 18.2,
+    "PPV": 36.4,
+    "LR_pos": 4.14
+   },
+   {
+    "marker": "multiple",
+    "weight": 0.28,
+    "TP": 6,
+    "FP": 14,
+    "sens": 13.6,
+    "PPV": 30.0,
+    "LR_pos": 3.17
+   },
+   {
+    "marker": "urinary retention",
+    "weight": 0.28
+   },
+   {
+    "marker": "rapid",
+    "weight": 0.27,
+    "TP": 5,
+    "FP": 6,
+    "sens": 11.4,
+    "PPV": 45.5,
+    "LR_pos": 5.98
+   },
+   {
+    "marker": "type",
+    "weight": 0.27,
+    "TP": 5,
+    "FP": 8,
+    "sens": 11.4,
+    "PPV": 38.5,
+    "LR_pos": 4.57
+   },
+   {
+    "marker": "white blood",
+    "weight": 0.26,
+    "TP": 5,
+    "FP": 5,
+    "sens": 11.4,
+    "PPV": 50.0,
+    "LR_pos": 7.07
+   },
+   {
+    "marker": "room",
+    "weight": 0.26,
+    "TP": 7,
+    "FP": 10,
+    "sens": 15.9,
+    "PPV": 41.2,
+    "LR_pos": 5.05
+   }
+  ]
+ }
+}

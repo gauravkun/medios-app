@@ -1,5 +1,105 @@
+# =============================================================================
+# Git attributes for medios-app (Expo / React Native, Bun, Cloudflare Workers)
+#
+# Controls line-ending normalization, binary detection, diff drivers and
+# GitHub language statistics. See: https://git-scm.com/docs/gitattributes
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Defaults
+# Auto-detect text files, store them with LF in the repository and check them
+# out with LF on every platform (avoids CRLF churn between Windows and macOS).
+# -----------------------------------------------------------------------------
 * text=auto eol=lf
-*.png binary
-*.jpg binary
-*.jpeg binary
-*.ttf binary
+
+# -----------------------------------------------------------------------------
+# Source code
+# -----------------------------------------------------------------------------
+*.ts    text eol=lf diff=javascript
+*.tsx   text eol=lf diff=javascript
+*.js    text eol=lf diff=javascript
+*.jsx   text eol=lf diff=javascript
+*.mjs   text eol=lf diff=javascript
+*.cjs   text eol=lf diff=javascript
+
+# -----------------------------------------------------------------------------
+# Config, data and documentation
+# -----------------------------------------------------------------------------
+*.json  text eol=lf
+*.jsonc text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.toml  text eol=lf
+*.md    text eol=lf diff=markdown
+*.css   text eol=lf diff=css
+*.html  text eol=lf diff=html
+*.svg   text eol=lf
+.env*   text eol=lf
+_headers    text eol=lf
+_redirects  text eol=lf
+
+# -----------------------------------------------------------------------------
+# Scripts
+# Shell scripts must keep LF to run on Unix; Windows batch files need CRLF.
+# -----------------------------------------------------------------------------
+*.sh    text eol=lf
+*.cmd   text eol=crlf
+*.bat   text eol=crlf
+*.ps1   text eol=crlf
+
+# -----------------------------------------------------------------------------
+# Lockfiles
+# Kept as text with LF, but collapsed in GitHub diffs and excluded from
+# language stats. Binary bun.lockb (older Bun versions) is treated as binary.
+# -----------------------------------------------------------------------------
+bun.lock            text eol=lf linguist-generated
+package-lock.json   text eol=lf linguist-generated
+yarn.lock           text eol=lf linguist-generated
+pnpm-lock.yaml      text eol=lf linguist-generated
+bun.lockb           binary diff=lockb
+
+# -----------------------------------------------------------------------------
+# Binary assets
+# Never normalize line endings or attempt textual diffs/merges.
+# -----------------------------------------------------------------------------
+# Images
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.avif  binary
+
+# Fonts
+*.ttf   binary
+*.otf   binary
+*.woff  binary
+*.woff2 binary
+
+# Audio / video
+*.mp3   binary
+*.wav   binary
+*.mp4   binary
+*.mov   binary
+
+# Archives and documents
+*.zip   binary
+*.gz    binary
+*.pdf   binary
+
+# Native / signing artifacts
+*.jar       binary
+*.keystore  binary
+*.jks       binary
+*.aab       binary
+*.apk       binary
+*.ipa       binary
+
+# -----------------------------------------------------------------------------
+# GitHub Linguist
+# Keep generated and type-declaration files out of language statistics.
+# -----------------------------------------------------------------------------
+expo-env.d.ts   linguist-generated
+dist/**         linguist-generated
+docs/**         linguist-documentation

@@ -9,7 +9,7 @@ The API lives in the separate `medios-api` repo.
 bun install
 ```
 
-Create `.env.local` (git-ignored):
+Copy `.env.example` to `.env.local` (git-ignored) and fill in the values:
 
 ```
 EXPO_PUBLIC_BACKEND_URL=https://<your-api-host>

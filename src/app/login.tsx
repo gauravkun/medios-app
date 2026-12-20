@@ -13,7 +13,7 @@ const FEATURES = [
   { icon: "check-square", title: "Tap, don't type", sub: "Structured complaints & smart follow-ups" },
   { icon: "cpu", title: "AI documentation", sub: "Turn selections into professional notes" },
   { icon: "shield", title: "Clinician in control", sub: "Every draft is reviewed & editable" },
-];
+] as const;
 
 export default function Login() {
   const styles = useStyles();

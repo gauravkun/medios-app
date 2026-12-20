@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, type ApiBody } from "@/lib/api";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Avatar, Button, Chip, Field } from "@/components/ui";
 import { useToast } from "@/components/toast";
@@ -33,7 +33,7 @@ export default function NewEncounter() {
     mutationFn: () =>
       apiFetch("/encounters", {
         method: "POST",
-        body: { patient_id: patient.id, department: dept, encounter_type: encType },
+        body: { patient_id: patient.id, department: dept, encounter_type: encType } satisfies ApiBody<"EncounterBody">,
       }),
     onSuccess: (e: any) => {
       qc.invalidateQueries({ queryKey: ["dashboard"] });

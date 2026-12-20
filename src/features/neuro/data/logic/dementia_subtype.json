@@ -1,0 +1,3529 @@
+{
+ "id": "dementia_subtype",
+ "title": "Dementia: which syndrome",
+ "source": "Harrison 21e Ch 29 and Ch 431 to 434, 438 (clinical differentiation of the major dementias)",
+ "input": "history and examination text (presentation only)",
+ "classes": {
+  "alzheimer": {
+   "next_tests": [
+    "Cognitive testing (MoCA, MMSE)",
+    "MRI brain (hippocampal, parietal atrophy)",
+    "TSH, B12, syphilis and HIV serology as indicated",
+    "CSF amyloid-beta 42 and tau, or amyloid PET",
+    "FDG-PET (temporoparietal hypometabolism)"
+   ],
+   "label_pattern_used_for_testing": "alzheimer|posterior cortical atrophy|logopenic"
+  },
+  "frontotemporal": {
+   "next_tests": [
+    "MRI brain (frontal and anterior temporal atrophy)",
+    "FDG-PET",
+    "Neuropsychology with behavioural inventory",
+    "Genetic testing: C9orf72, MAPT, GRN",
+    "EMG if motor neuron signs"
+   ],
+   "label_pattern_used_for_testing": "frontotemporal|behaviou?ral variant|semantic dementia|primary progressive aphasia|pick'?s disease|\\bftd\\b|\\bftld\\b"
+  },
+  "lewy_body": {
+   "next_tests": [
+    "Dopamine transporter SPECT",
+    "Polysomnography for REM sleep behaviour disorder",
+    "MIBG cardiac scintigraphy",
+    "MRI brain (relatively preserved hippocampi)",
+    "Avoid neuroleptics"
+   ],
+   "label_pattern_used_for_testing": "lewy bod"
+  },
+  "prion": {
+   "next_tests": [
+    "MRI diffusion (cortical ribboning, basal ganglia, pulvinar)",
+    "EEG (periodic sharp wave complexes)",
+    "CSF RT-QuIC, 14-3-3, tau",
+    "PRNP gene sequencing",
+    "Exclude autoimmune encephalitis"
+   ],
+   "label_pattern_used_for_testing": "creutzfeldt|prion|\\bcjd\\b|fatal familial insomnia|gerstmann"
+  },
+  "normal_pressure_hydrocephalus": {
+   "next_tests": [
+    "MRI or CT (ventriculomegaly, Evans index over 0.3)",
+    "Large-volume lumbar puncture (tap test) with gait timing",
+    "External lumbar drainage trial",
+    "Refer for shunt assessment"
+   ],
+   "label_pattern_used_for_testing": "normal[- ]pressure hydrocephalus"
+  },
+  "vascular": {
+   "next_tests": [
+    "MRI brain (lacunes, white matter hyperintensity, strategic infarct)",
+    "Vascular risk screen: BP, lipids, HbA1c, ECG",
+    "Carotid imaging",
+    "NOTCH3 testing if young with family history"
+   ],
+   "label_pattern_used_for_testing": "vascular (?:dementia|cognitive)|cadasil|binswanger|multi[- ]infarct dementia|strategic infarct"
+  }
+ },
+ "rules": [
+  {
+   "id": "episodic_memory",
+   "pattern": "memory (?:loss|impairment|decline|complaint|difficult|problem|deficit)|forgetful|amnes|repeating (?:questions|herself|himself)|repetitive question|misplac|short[- ]term memory",
+   "harrison_weights": {
+    "alzheimer": 2
+   },
+   "fitted_weights": {
+    "alzheimer": 0.78,
+    "frontotemporal": 0.14,
+    "lewy_body": -1.67,
+    "prion": 0.0,
+    "normal_pressure_hydrocephalus": -0.14,
+    "vascular": 0.89
+   },
+   "performance": [
+    {
+     "votes_for": "alzheimer",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 40,
+     "FP": 83,
+     "FN": 42,
+     "TN": 162,
+     "sensitivity": 48.8,
+     "specificity": 66.1,
+     "PPV": 32.5,
+     "NPV": 79.4,
+     "LR_pos": 1.44
+    },
+    {
+     "votes_for": "alzheimer",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 16,
+     "FP": 16,
+     "FN": 15,
+     "TN": 89,
+     "sensitivity": 51.6,
+     "specificity": 84.8,
+     "PPV": 50.0,
+     "NPV": 85.6,
+     "LR_pos": 3.31
+    }
+   ]
+  },
+  {
+   "id": "getting_lost",
+   "pattern": "getting lost|lost (?:in|while)|topographic|disorientat\\w+ (?:in|to) (?:place|time)|way[- ]?finding|visuospatial|reading difficult|simultanagnos|dressing aprax",
+   "harrison_weights": {
+    "alzheimer": 2
+   },
+   "fitted_weights": {
+    "alzheimer": 0.99,
+    "frontotemporal": -0.22,
+    "lewy_body": 0.88,
+    "prion": -0.6,
+    "normal_pressure_hydrocephalus": -0.2,
+    "vascular": -0.85
+   },
+   "performance": [
+    {
+     "votes_for": "alzheimer",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 15,
+     "FP": 15,
+     "FN": 67,
+     "TN": 230,
+     "sensitivity": 18.3,
+     "specificity": 93.9,
+     "PPV": 50.0,
+     "NPV": 77.4,
+     "LR_pos": 2.96
+    },
+    {
+     "votes_for": "alzheimer",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 7,
+     "FP": 5,
+     "FN": 24,
+     "TN": 100,
+     "sensitivity": 22.6,
+     "specificity": 95.2,
+     "PPV": 58.3,
+     "NPV": 80.6,
+     "LR_pos": 4.52
+    }
+   ]
+  },
+  {
+   "id": "insidious_years",
+   "pattern": "(?:\\d+|two|three|four|five|several)[- ]years? (?:history )?of (?:\\w+ ){0,3}(?:progressive|gradual|memory|cognitive)|gradual(?:ly)? progressive|insidious|slowly progressive",
+   "harrison_weights": {
+    "alzheimer": 1,
+    "frontotemporal": 1
+   },
+   "fitted_weights": {
+    "alzheimer": 0.55,
+    "frontotemporal": 0.19,
+    "lewy_body": -0.91,
+    "prion": 0.12,
+    "normal_pressure_hydrocephalus": -0.21,
+    "vascular": 0.26
+   },
+   "performance": [
+    {
+     "votes_for": "alzheimer",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 11,
+     "FP": 19,
+     "FN": 71,
+     "TN": 226,
+     "sensitivity": 13.4,
+     "specificity": 92.2,
+     "PPV": 36.7,
+     "NPV": 76.1,
+     "LR_pos": 1.75
+    },
+    {
+     "votes_for": "alzheimer",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 4,
+     "FP": 4,
+     "FN": 27,
+     "TN": 101,
+     "sensitivity": 12.9,
+     "specificity": 96.2,
+     "PPV": 50.0,
+     "NPV": 78.9,
+     "LR_pos": 3.31
+    },
+    {
+     "votes_for": "frontotemporal",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 7,
+     "FP": 23,
+     "FN": 70,
+     "TN": 227,
+     "sensitivity": 9.1,
+     "specificity": 90.8,
+     "PPV": 23.3,
+     "NPV": 76.4,
+     "LR_pos": 1.03
+    },
+    {
+     "votes_for": "frontotemporal",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 6,
+     "FN": 26,
+     "TN": 102,
+     "sensitivity": 7.1,
+     "specificity": 94.4,
+     "PPV": 25.0,
+     "NPV": 79.7,
+     "LR_pos": 1.45
+    }
+   ]
+  },
+  {
+   "id": "word_finding",
+   "pattern": "word[- ]finding|anomi",
+   "harrison_weights": {
+    "alzheimer": 1,
+    "frontotemporal": 1
+   },
+   "fitted_weights": {
+    "alzheimer": 0.56,
+    "frontotemporal": 1.02,
+    "lewy_body": -0.56,
+    "prion": 0.5,
+    "normal_pressure_hydrocephalus": -1.16,
+    "vascular": -0.35
+   },
+   "performance": [
+    {
+     "votes_for": "alzheimer",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 9,
+     "FP": 23,
+     "FN": 73,
+     "TN": 222,
+     "sensitivity": 11.0,
+     "specificity": 90.6,
+     "PPV": 28.1,
+     "NPV": 75.3,
+     "LR_pos": 1.2
+    },
+    {
+     "votes_for": "alzheimer",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 6,
+     "FN": 29,
+     "TN": 99,
+     "sensitivity": 6.5,
+     "specificity": 94.3,
+     "PPV": 25.0,
+     "NPV": 77.3,
+     "LR_pos": 1.27
+    },
+    {
+     "votes_for": "frontotemporal",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 15,
+     "FP": 17,
+     "FN": 62,
+     "TN": 233,
+     "sensitivity": 19.5,
+     "specificity": 93.2,
+     "PPV": 46.9,
+     "NPV": 79.0,
+     "LR_pos": 2.85
+    },
+    {
+     "votes_for": "frontotemporal",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 4,
+     "FP": 4,
+     "FN": 24,
+     "TN": 104,
+     "sensitivity": 14.3,
+     "specificity": 96.3,
+     "PPV": 50.0,
+     "NPV": 81.2,
+     "LR_pos": 3.76
+    }
+   ]
+  },
+  {
+   "id": "behaviour_change",
+   "pattern": "disinhibit|personality change|behaviou?ral (?:change|disturbance|symptom)|inappropriate|apath|loss of empathy|social(?:ly)? (?:withdraw|inappropriate)|impulsiv|compulsiv|stereotyp|hoarding|shoplift|tactless|lack of insight",
+   "harrison_weights": {
+    "frontotemporal": 3
+   },
+   "fitted_weights": {
+    "alzheimer": -0.34,
+    "frontotemporal": 1.53,
+    "lewy_body": -0.79,
+    "prion": -0.18,
+    "normal_pressure_hydrocephalus": -0.66,
+    "vascular": 0.43
+   },
+   "performance": [
+    {
+     "votes_for": "frontotemporal",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 39,
+     "FP": 41,
+     "FN": 38,
+     "TN": 209,
+     "sensitivity": 50.6,
+     "specificity": 83.6,
+     "PPV": 48.8,
+     "NPV": 84.6,
+     "LR_pos": 3.06
+    },
+    {
+     "votes_for": "frontotemporal",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 13,
+     "FP": 25,
+     "FN": 15,
+     "TN": 83,
+     "sensitivity": 46.4,
+     "specificity": 76.9,
+     "PPV": 34.2,
+     "NPV": 84.7,
+     "LR_pos": 1.99
+    }
+   ]
+  },
+  {
+   "id": "hyperorality",
+   "pattern": "hyperoral|overeating|sweet (?:food|tooth|craving)|binge|dietary change|food preference",
+   "harrison_weights": {
+    "frontotemporal": 3
+   },
+   "fitted_weights": {
+    "alzheimer": -0.28,
+    "frontotemporal": 0.86,
+    "lewy_body": -0.17,
+    "prion": -0.22,
+    "normal_pressure_hydrocephalus": -0.1,
+    "vascular": -0.09
+   },
+   "performance": [
+    {
+     "votes_for": "frontotemporal",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 5,
+     "FP": 0,
+     "FN": 72,
+     "TN": 250,
+     "sensitivity": 6.5,
+     "specificity": 100.0,
+     "PPV": 100.0,
+     "NPV": 77.6,
+     "LR_pos": 35.4
+    },
+    {
+     "votes_for": "frontotemporal",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 1,
+     "FN": 28,
+     "TN": 107,
+     "sensitivity": 0.0,
+     "specificity": 99.1,
+     "PPV": 0.0,
+     "NPV": 79.3,
+     "LR_pos": 1.25
+    }
+   ]
+  },
+  {
+   "id": "language_led",
+   "pattern": "non[- ]?fluent|agrammat|effortful speech|apraxia of speech|loss of word meaning|semantic|comprehension of (?:single )?words|progressive (?:aphasia|language|speech)|speech (?:difficult|disturbance|impair)|mutis",
+   "harrison_weights": {
+    "frontotemporal": 2
+   },
+   "fitted_weights": {
+    "alzheimer": 0.07,
+    "frontotemporal": 1.64,
+    "lewy_body": -0.93,
+    "prion": 0.46,
+    "normal_pressure_hydrocephalus": -0.49,
+    "vascular": -0.75
+   },
+   "performance": [
+    {
+     "votes_for": "frontotemporal",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 18,
+     "FP": 18,
+     "FN": 59,
+     "TN": 232,
+     "sensitivity": 23.4,
+     "specificity": 92.8,
+     "PPV": 50.0,
+     "NPV": 79.7,
+     "LR_pos": 3.22
+    },
+    {
+     "votes_for": "frontotemporal",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 13,
+     "FN": 23,
+     "TN": 95,
+     "sensitivity": 17.9,
+     "specificity": 88.0,
+     "PPV": 27.8,
+     "NPV": 80.5,
+     "LR_pos": 1.53
+    }
+   ]
+  },
+  {
+   "id": "young_onset",
+   "pattern": "\\b(?:4\\d|5\\d)[- ]year[- ]old",
+   "harrison_weights": {
+    "frontotemporal": 1
+   },
+   "fitted_weights": {
+    "alzheimer": -0.21,
+    "frontotemporal": 0.35,
+    "lewy_body": -0.92,
+    "prion": 0.42,
+    "normal_pressure_hydrocephalus": -0.48,
+    "vascular": 0.84
+   },
+   "performance": [
+    {
+     "votes_for": "frontotemporal",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 27,
+     "FP": 68,
+     "FN": 50,
+     "TN": 182,
+     "sensitivity": 35.1,
+     "specificity": 72.8,
+     "PPV": 28.4,
+     "NPV": 78.4,
+     "LR_pos": 1.29
+    },
+    {
+     "votes_for": "frontotemporal",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 6,
+     "FP": 35,
+     "FN": 22,
+     "TN": 73,
+     "sensitivity": 21.4,
+     "specificity": 67.6,
+     "PPV": 14.6,
+     "NPV": 76.8,
+     "LR_pos": 0.69
+    }
+   ]
+  },
+  {
+   "id": "mnd_signs",
+   "pattern": "fasciculat|motor neuron|amyotroph|bulbar",
+   "harrison_weights": {
+    "frontotemporal": 2
+   },
+   "fitted_weights": {
+    "alzheimer": -0.32,
+    "frontotemporal": 0.46,
+    "lewy_body": -0.14,
+    "prion": 0.39,
+    "normal_pressure_hydrocephalus": -0.12,
+    "vascular": -0.26
+   },
+   "performance": [
+    {
+     "votes_for": "frontotemporal",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 3,
+     "FP": 4,
+     "FN": 74,
+     "TN": 246,
+     "sensitivity": 3.9,
+     "specificity": 98.4,
+     "PPV": 42.9,
+     "NPV": 76.9,
+     "LR_pos": 2.5
+    },
+    {
+     "votes_for": "frontotemporal",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 2,
+     "FN": 26,
+     "TN": 106,
+     "sensitivity": 7.1,
+     "specificity": 98.1,
+     "PPV": 50.0,
+     "NPV": 80.3,
+     "LR_pos": 3.76
+    }
+   ]
+  },
+  {
+   "id": "visual_hallucinations",
+   "pattern": "visual hallucin|seeing (?:people|children|animals|things)|well[- ]formed hallucin|hallucinat",
+   "harrison_weights": {
+    "lewy_body": 3
+   },
+   "fitted_weights": {
+    "alzheimer": -0.3,
+    "frontotemporal": -0.65,
+    "lewy_body": 2.32,
+    "prion": 0.93,
+    "normal_pressure_hydrocephalus": -1.15,
+    "vascular": -1.15
+   },
+   "performance": [
+    {
+     "votes_for": "lewy_body",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 11,
+     "FP": 33,
+     "FN": 10,
+     "TN": 273,
+     "sensitivity": 52.4,
+     "specificity": 89.2,
+     "PPV": 25.0,
+     "NPV": 96.5,
+     "LR_pos": 4.79
+    },
+    {
+     "votes_for": "lewy_body",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 19,
+     "FN": 3,
+     "TN": 112,
+     "sensitivity": 40.0,
+     "specificity": 85.5,
+     "PPV": 9.5,
+     "NPV": 97.4,
+     "LR_pos": 2.82
+    }
+   ]
+  },
+  {
+   "id": "fluctuation",
+   "pattern": "fluctuat",
+   "harrison_weights": {
+    "lewy_body": 3
+   },
+   "fitted_weights": {
+    "alzheimer": -0.54,
+    "frontotemporal": 0.39,
+    "lewy_body": 0.5,
+    "prion": 0.27,
+    "normal_pressure_hydrocephalus": -0.31,
+    "vascular": -0.33
+   },
+   "performance": [
+    {
+     "votes_for": "lewy_body",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 4,
+     "FP": 6,
+     "FN": 17,
+     "TN": 300,
+     "sensitivity": 19.0,
+     "specificity": 98.0,
+     "PPV": 40.0,
+     "NPV": 94.6,
+     "LR_pos": 9.66
+    },
+    {
+     "votes_for": "lewy_body",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 4,
+     "FN": 5,
+     "TN": 127,
+     "sensitivity": 0.0,
+     "specificity": 96.9,
+     "PPV": 0.0,
+     "NPV": 96.2,
+     "LR_pos": 2.44
+    }
+   ]
+  },
+  {
+   "id": "parkinsonism",
+   "pattern": "parkinson|bradykine|rigidity|shuffling|tremor|cogwheel",
+   "harrison_weights": {
+    "lewy_body": 2
+   },
+   "fitted_weights": {
+    "alzheimer": -0.56,
+    "frontotemporal": -0.16,
+    "lewy_body": 0.94,
+    "prion": 0.94,
+    "normal_pressure_hydrocephalus": 0.45,
+    "vascular": -1.61
+   },
+   "performance": [
+    {
+     "votes_for": "lewy_body",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 9,
+     "FP": 57,
+     "FN": 12,
+     "TN": 249,
+     "sensitivity": 42.9,
+     "specificity": 81.4,
+     "PPV": 13.6,
+     "NPV": 95.4,
+     "LR_pos": 2.31
+    },
+    {
+     "votes_for": "lewy_body",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 28,
+     "FN": 3,
+     "TN": 103,
+     "sensitivity": 40.0,
+     "specificity": 78.6,
+     "PPV": 6.7,
+     "NPV": 97.2,
+     "LR_pos": 1.93
+    }
+   ]
+  },
+  {
+   "id": "rbd",
+   "pattern": "rem sleep|dream[- ]enact|acting out (?:his|her)? ?dreams|shouting (?:in|during) sleep",
+   "harrison_weights": {
+    "lewy_body": 3
+   },
+   "fitted_weights": {
+    "alzheimer": 0.0,
+    "frontotemporal": 0.0,
+    "lewy_body": 0.0,
+    "prion": 0.0,
+    "normal_pressure_hydrocephalus": 0.0,
+    "vascular": 0.0
+   },
+   "performance": [
+    {
+     "votes_for": "lewy_body",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 0,
+     "FP": 0,
+     "FN": 21,
+     "TN": 306,
+     "sensitivity": 0.0,
+     "specificity": 100.0,
+     "PPV": null,
+     "NPV": 93.6,
+     "LR_pos": 13.95
+    },
+    {
+     "votes_for": "lewy_body",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 0,
+     "FN": 5,
+     "TN": 131,
+     "sensitivity": 0.0,
+     "specificity": 100.0,
+     "PPV": null,
+     "NPV": 96.3,
+     "LR_pos": 22.0
+    }
+   ]
+  },
+  {
+   "id": "neuroleptic_sensitivity",
+   "pattern": "neuroleptic sensitiv|worsen\\w+ (?:after|with|following) (?:haloperidol|risperidone|antipsychotic)|delusion|capgras|syncope|orthostatic|falls",
+   "harrison_weights": {
+    "lewy_body": 1
+   },
+   "fitted_weights": {
+    "alzheimer": 0.27,
+    "frontotemporal": 0.43,
+    "lewy_body": 1.43,
+    "prion": -0.46,
+    "normal_pressure_hydrocephalus": -0.45,
+    "vascular": -1.2
+   },
+   "performance": [
+    {
+     "votes_for": "lewy_body",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 10,
+     "FP": 30,
+     "FN": 11,
+     "TN": 276,
+     "sensitivity": 47.6,
+     "specificity": 90.2,
+     "PPV": 25.0,
+     "NPV": 96.2,
+     "LR_pos": 4.8
+    },
+    {
+     "votes_for": "lewy_body",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 16,
+     "FN": 3,
+     "TN": 115,
+     "sensitivity": 40.0,
+     "specificity": 87.8,
+     "PPV": 11.1,
+     "NPV": 97.5,
+     "LR_pos": 3.33
+    }
+   ]
+  },
+  {
+   "id": "rapid",
+   "pattern": "rapid(?:ly)? progressi|(?:\\d+|two|three|four|six|few|several)[- ](?:week|month)s? (?:history )?of|over (?:the (?:past|last) )?(?:\\w+ )?(?:weeks|months)|subacute",
+   "harrison_weights": {
+    "prion": 3
+   },
+   "fitted_weights": {
+    "alzheimer": -1.04,
+    "frontotemporal": 0.09,
+    "lewy_body": -0.58,
+    "prion": 1.32,
+    "normal_pressure_hydrocephalus": 0.44,
+    "vascular": -0.23
+   },
+   "performance": [
+    {
+     "votes_for": "prion",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 31,
+     "FP": 12,
+     "FN": 76,
+     "TN": 208,
+     "sensitivity": 29.0,
+     "specificity": 94.5,
+     "PPV": 72.1,
+     "NPV": 73.2,
+     "LR_pos": 5.16
+    },
+    {
+     "votes_for": "prion",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 22,
+     "FP": 5,
+     "FN": 31,
+     "TN": 78,
+     "sensitivity": 41.5,
+     "specificity": 94.0,
+     "PPV": 81.5,
+     "NPV": 71.6,
+     "LR_pos": 6.36
+    }
+   ]
+  },
+  {
+   "id": "myoclonus",
+   "pattern": "myoclon|startle|involuntary jerk",
+   "harrison_weights": {
+    "prion": 3
+   },
+   "fitted_weights": {
+    "alzheimer": 0.22,
+    "frontotemporal": -0.06,
+    "lewy_body": -0.04,
+    "prion": 1.25,
+    "normal_pressure_hydrocephalus": -0.82,
+    "vascular": -0.54
+   },
+   "performance": [
+    {
+     "votes_for": "prion",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 36,
+     "FP": 7,
+     "FN": 71,
+     "TN": 213,
+     "sensitivity": 33.6,
+     "specificity": 96.8,
+     "PPV": 83.7,
+     "NPV": 75.0,
+     "LR_pos": 9.96
+    },
+    {
+     "votes_for": "prion",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 19,
+     "FP": 2,
+     "FN": 34,
+     "TN": 81,
+     "sensitivity": 35.8,
+     "specificity": 97.6,
+     "PPV": 90.5,
+     "NPV": 70.4,
+     "LR_pos": 12.13
+    }
+   ]
+  },
+  {
+   "id": "prion_extras",
+   "pattern": "ataxi|akinetic mutism|cortical blindness|visual (?:disturbance|distortion)|insomnia|dysarthri|unsteady|pyramidal|bedridden|mute",
+   "harrison_weights": {
+    "prion": 2
+   },
+   "fitted_weights": {
+    "alzheimer": -0.94,
+    "frontotemporal": -0.21,
+    "lewy_body": 0.46,
+    "prion": 1.06,
+    "normal_pressure_hydrocephalus": -0.49,
+    "vascular": 0.11
+   },
+   "performance": [
+    {
+     "votes_for": "prion",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 51,
+     "FP": 27,
+     "FN": 56,
+     "TN": 193,
+     "sensitivity": 47.7,
+     "specificity": 87.7,
+     "PPV": 65.4,
+     "NPV": 77.5,
+     "LR_pos": 3.83
+    },
+    {
+     "votes_for": "prion",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 25,
+     "FP": 14,
+     "FN": 28,
+     "TN": 69,
+     "sensitivity": 47.2,
+     "specificity": 83.1,
+     "PPV": 64.1,
+     "NPV": 71.1,
+     "LR_pos": 2.74
+    }
+   ]
+  },
+  {
+   "id": "gait_first",
+   "pattern": "gait (?:disturbance|difficult|impairment|instability|apraxia|disorder)|magnetic gait|broad[- ]based|short[- ]stepp|shuffling gait|difficulty walking|falls",
+   "harrison_weights": {
+    "normal_pressure_hydrocephalus": 3,
+    "vascular": 1
+   },
+   "fitted_weights": {
+    "alzheimer": -0.54,
+    "frontotemporal": -1.64,
+    "lewy_body": 1.01,
+    "prion": -0.25,
+    "normal_pressure_hydrocephalus": 1.52,
+    "vascular": -0.1
+   },
+   "performance": [
+    {
+     "votes_for": "normal_pressure_hydrocephalus",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 12,
+     "FP": 35,
+     "FN": 10,
+     "TN": 270,
+     "sensitivity": 54.5,
+     "specificity": 88.5,
+     "PPV": 25.5,
+     "NPV": 96.4,
+     "LR_pos": 4.68
+    },
+    {
+     "votes_for": "normal_pressure_hydrocephalus",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 21,
+     "FN": 5,
+     "TN": 107,
+     "sensitivity": 37.5,
+     "specificity": 83.6,
+     "PPV": 12.5,
+     "NPV": 95.5,
+     "LR_pos": 2.33
+    },
+    {
+     "votes_for": "vascular",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 2,
+     "FP": 45,
+     "FN": 16,
+     "TN": 264,
+     "sensitivity": 11.1,
+     "specificity": 85.4,
+     "PPV": 4.3,
+     "NPV": 94.3,
+     "LR_pos": 0.9
+    },
+    {
+     "votes_for": "vascular",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 22,
+     "FN": 9,
+     "TN": 103,
+     "sensitivity": 18.2,
+     "specificity": 82.4,
+     "PPV": 8.3,
+     "NPV": 92.0,
+     "LR_pos": 1.17
+    }
+   ]
+  },
+  {
+   "id": "urinary",
+   "pattern": "urinary (?:incontinence|urgency|frequency)|incontinen",
+   "harrison_weights": {
+    "normal_pressure_hydrocephalus": 3
+   },
+   "fitted_weights": {
+    "alzheimer": 0.11,
+    "frontotemporal": -0.67,
+    "lewy_body": 0.27,
+    "prion": -1.16,
+    "normal_pressure_hydrocephalus": 1.81,
+    "vascular": -0.36
+   },
+   "performance": [
+    {
+     "votes_for": "normal_pressure_hydrocephalus",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 11,
+     "FP": 24,
+     "FN": 11,
+     "TN": 281,
+     "sensitivity": 50.0,
+     "specificity": 92.1,
+     "PPV": 31.4,
+     "NPV": 96.2,
+     "LR_pos": 6.24
+    },
+    {
+     "votes_for": "normal_pressure_hydrocephalus",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 11,
+     "FN": 5,
+     "TN": 117,
+     "sensitivity": 37.5,
+     "specificity": 91.4,
+     "PPV": 21.4,
+     "NPV": 95.9,
+     "LR_pos": 4.36
+    }
+   ]
+  },
+  {
+   "id": "triad",
+   "pattern": "triad",
+   "harrison_weights": {
+    "normal_pressure_hydrocephalus": 2
+   },
+   "fitted_weights": {
+    "alzheimer": 0.0,
+    "frontotemporal": 0.0,
+    "lewy_body": 0.0,
+    "prion": 0.0,
+    "normal_pressure_hydrocephalus": 0.0,
+    "vascular": 0.0
+   },
+   "performance": [
+    {
+     "votes_for": "normal_pressure_hydrocephalus",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 0,
+     "FP": 0,
+     "FN": 22,
+     "TN": 305,
+     "sensitivity": 0.0,
+     "specificity": 100.0,
+     "PPV": null,
+     "NPV": 93.3,
+     "LR_pos": 13.3
+    },
+    {
+     "votes_for": "normal_pressure_hydrocephalus",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 0,
+     "FN": 8,
+     "TN": 128,
+     "sensitivity": 0.0,
+     "specificity": 100.0,
+     "PPV": null,
+     "NPV": 94.1,
+     "LR_pos": 14.33
+    }
+   ]
+  },
+  {
+   "id": "nph_risk",
+   "pattern": "subarachnoid|meningitis|head (?:injury|trauma)",
+   "harrison_weights": {
+    "normal_pressure_hydrocephalus": 1
+   },
+   "fitted_weights": {
+    "alzheimer": -0.44,
+    "frontotemporal": 0.46,
+    "lewy_body": -0.36,
+    "prion": 0.04,
+    "normal_pressure_hydrocephalus": 0.68,
+    "vascular": -0.38
+   },
+   "performance": [
+    {
+     "votes_for": "normal_pressure_hydrocephalus",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 2,
+     "FP": 4,
+     "FN": 20,
+     "TN": 301,
+     "sensitivity": 9.1,
+     "specificity": 98.7,
+     "PPV": 33.3,
+     "NPV": 93.8,
+     "LR_pos": 7.39
+    },
+    {
+     "votes_for": "normal_pressure_hydrocephalus",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 1,
+     "FN": 8,
+     "TN": 127,
+     "sensitivity": 0.0,
+     "specificity": 99.2,
+     "PPV": 0.0,
+     "NPV": 94.1,
+     "LR_pos": 4.78
+    }
+   ]
+  },
+  {
+   "id": "stepwise",
+   "pattern": "step[- ]?wise|stroke|transient isch|hemipar|focal (?:neurological )?(?:deficit|sign)|pseudobulbar|emotional (?:lability|incontinence)",
+   "harrison_weights": {
+    "vascular": 3
+   },
+   "fitted_weights": {
+    "alzheimer": -0.75,
+    "frontotemporal": -0.67,
+    "lewy_body": 0.08,
+    "prion": -0.09,
+    "normal_pressure_hydrocephalus": -0.37,
+    "vascular": 1.81
+   },
+   "performance": [
+    {
+     "votes_for": "vascular",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 8,
+     "FP": 12,
+     "FN": 10,
+     "TN": 297,
+     "sensitivity": 44.4,
+     "specificity": 96.1,
+     "PPV": 40.0,
+     "NPV": 96.7,
+     "LR_pos": 11.09
+    },
+    {
+     "votes_for": "vascular",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 6,
+     "FP": 12,
+     "FN": 5,
+     "TN": 113,
+     "sensitivity": 54.5,
+     "specificity": 90.4,
+     "PPV": 33.3,
+     "NPV": 95.8,
+     "LR_pos": 5.46
+    }
+   ]
+  },
+  {
+   "id": "vascular_risk",
+   "pattern": "hypertensi|diabet|hyperlipid|dyslipid|atrial fibrillation|smok|coronary|migraine",
+   "harrison_weights": {
+    "vascular": 2
+   },
+   "fitted_weights": {
+    "alzheimer": -0.33,
+    "frontotemporal": -0.39,
+    "lewy_body": -0.31,
+    "prion": -0.14,
+    "normal_pressure_hydrocephalus": 0.39,
+    "vascular": 0.78
+   },
+   "performance": [
+    {
+     "votes_for": "vascular",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 10,
+     "FP": 67,
+     "FN": 8,
+     "TN": 242,
+     "sensitivity": 55.6,
+     "specificity": 78.3,
+     "PPV": 13.0,
+     "NPV": 96.8,
+     "LR_pos": 2.54
+    },
+    {
+     "votes_for": "vascular",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 7,
+     "FP": 23,
+     "FN": 4,
+     "TN": 102,
+     "sensitivity": 63.6,
+     "specificity": 81.6,
+     "PPV": 23.3,
+     "NPV": 96.2,
+     "LR_pos": 3.35
+    }
+   ]
+  },
+  {
+   "id": "executive_slowing",
+   "pattern": "executive|psychomotor slow|slowness|depress|family history of (?:stroke|dementia)",
+   "harrison_weights": {
+    "vascular": 1
+   },
+   "fitted_weights": {
+    "alzheimer": 0.31,
+    "frontotemporal": 0.07,
+    "lewy_body": -0.02,
+    "prion": -0.22,
+    "normal_pressure_hydrocephalus": -0.11,
+    "vascular": -0.03
+   },
+   "performance": [
+    {
+     "votes_for": "vascular",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 6,
+     "FP": 84,
+     "FN": 12,
+     "TN": 225,
+     "sensitivity": 33.3,
+     "specificity": 72.8,
+     "PPV": 6.7,
+     "NPV": 94.9,
+     "LR_pos": 1.26
+    },
+    {
+     "votes_for": "vascular",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 27,
+     "FN": 6,
+     "TN": 98,
+     "sensitivity": 45.5,
+     "specificity": 78.4,
+     "PPV": 15.6,
+     "NPV": 94.2,
+     "LR_pos": 2.1
+    }
+   ]
+  }
+ ],
+ "decision": "v1: add harrison_weights of every rule whose pattern is present and not negated; highest total wins; ties go to the commoner diagnosis; zero total = no call. v2: logistic model in models_v2.json over rules plus mined markers.",
+ "test_results": {
+  "title": "Dementia: which syndrome",
+  "source": "Harrison 21e Ch 29 and Ch 431 to 434, 438 (clinical differentiation of the major dementias)",
+  "n_train": 327,
+  "train_counts": {
+   "prion": 107,
+   "lewy_body": 21,
+   "alzheimer": 82,
+   "vascular": 18,
+   "frontotemporal": 77,
+   "normal_pressure_hydrocephalus": 22
+  },
+  "n_mined_markers": 240,
+  "v1_harrison_rules": {
+   "pmc_heldout": {
+    "n": 136,
+    "no_call": 11,
+    "accuracy": 50.0,
+    "classes": {
+     "alzheimer": {
+      "n": 31,
+      "TP": 13,
+      "FP": 5,
+      "FN": 18,
+      "TN": 100,
+      "sensitivity": 41.9,
+      "sens_CI95": [
+       26.4,
+       59.2
+      ],
+      "specificity": 95.2,
+      "spec_CI95": [
+       89.3,
+       97.9
+      ],
+      "PPV": 72.2,
+      "PPV_CI95": [
+       49.1,
+       87.5
+      ],
+      "NPV": 84.7,
+      "NPV_CI95": [
+       77.2,
+       90.1
+      ]
+     },
+     "frontotemporal": {
+      "n": 28,
+      "TP": 14,
+      "FP": 17,
+      "FN": 14,
+      "TN": 91,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       32.6,
+       67.4
+      ],
+      "specificity": 84.3,
+      "spec_CI95": [
+       76.2,
+       89.9
+      ],
+      "PPV": 45.2,
+      "PPV_CI95": [
+       29.2,
+       62.2
+      ],
+      "NPV": 86.7,
+      "NPV_CI95": [
+       78.9,
+       91.9
+      ]
+     },
+     "lewy_body": {
+      "n": 5,
+      "TP": 2,
+      "FP": 14,
+      "FN": 3,
+      "TN": 117,
+      "sensitivity": 40.0,
+      "sens_CI95": [
+       11.8,
+       76.9
+      ],
+      "specificity": 89.3,
+      "spec_CI95": [
+       82.9,
+       93.5
+      ],
+      "PPV": 12.5,
+      "PPV_CI95": [
+       3.5,
+       36.0
+      ],
+      "NPV": 97.5,
+      "NPV_CI95": [
+       92.9,
+       99.1
+      ]
+     },
+     "prion": {
+      "n": 53,
+      "TP": 32,
+      "FP": 6,
+      "FN": 21,
+      "TN": 77,
+      "sensitivity": 60.4,
+      "sens_CI95": [
+       46.9,
+       72.4
+      ],
+      "specificity": 92.8,
+      "spec_CI95": [
+       85.1,
+       96.6
+      ],
+      "PPV": 84.2,
+      "PPV_CI95": [
+       69.6,
+       92.6
+      ],
+      "NPV": 78.6,
+      "NPV_CI95": [
+       69.5,
+       85.5
+      ]
+     },
+     "normal_pressure_hydrocephalus": {
+      "n": 8,
+      "TP": 2,
+      "FP": 5,
+      "FN": 6,
+      "TN": 123,
+      "sensitivity": 25.0,
+      "sens_CI95": [
+       7.1,
+       59.1
+      ],
+      "specificity": 96.1,
+      "spec_CI95": [
+       91.2,
+       98.3
+      ],
+      "PPV": 28.6,
+      "PPV_CI95": [
+       8.2,
+       64.1
+      ],
+      "NPV": 95.3,
+      "NPV_CI95": [
+       90.2,
+       97.9
+      ]
+     },
+     "vascular": {
+      "n": 11,
+      "TP": 5,
+      "FP": 10,
+      "FN": 6,
+      "TN": 115,
+      "sensitivity": 45.5,
+      "sens_CI95": [
+       21.3,
+       72.0
+      ],
+      "specificity": 92.0,
+      "spec_CI95": [
+       85.9,
+       95.6
+      ],
+      "PPV": 33.3,
+      "PPV_CI95": [
+       15.2,
+       58.3
+      ],
+      "NPV": 95.0,
+      "NPV_CI95": [
+       89.6,
+       97.7
+      ]
+     }
+    },
+    "macro_sensitivity": 43.8
+   },
+   "medqa": {
+    "n": 24,
+    "no_call": 1,
+    "accuracy": 41.7,
+    "classes": {
+     "alzheimer": {
+      "n": 4,
+      "TP": 2,
+      "FP": 6,
+      "FN": 2,
+      "TN": 14,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       15.0,
+       85.0
+      ],
+      "specificity": 70.0,
+      "spec_CI95": [
+       48.1,
+       85.5
+      ],
+      "PPV": 25.0,
+      "PPV_CI95": [
+       7.1,
+       59.1
+      ],
+      "NPV": 87.5,
+      "NPV_CI95": [
+       64.0,
+       96.5
+      ]
+     },
+     "frontotemporal": {
+      "n": 3,
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 20,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 95.2,
+      "spec_CI95": [
+       77.3,
+       99.2
+      ],
+      "PPV": 75.0,
+      "PPV_CI95": [
+       30.1,
+       95.4
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       83.9,
+       100.0
+      ]
+     },
+     "lewy_body": {
+      "n": 4,
+      "TP": 0,
+      "FP": 0,
+      "FN": 4,
+      "TN": 20,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       49.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       83.9,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 83.3,
+      "NPV_CI95": [
+       64.1,
+       93.3
+      ]
+     },
+     "prion": {
+      "n": 6,
+      "TP": 1,
+      "FP": 3,
+      "FN": 5,
+      "TN": 15,
+      "sensitivity": 16.7,
+      "sens_CI95": [
+       3.0,
+       56.4
+      ],
+      "specificity": 83.3,
+      "spec_CI95": [
+       60.8,
+       94.2
+      ],
+      "PPV": 25.0,
+      "PPV_CI95": [
+       4.6,
+       69.9
+      ],
+      "NPV": 75.0,
+      "NPV_CI95": [
+       53.1,
+       88.8
+      ]
+     },
+     "normal_pressure_hydrocephalus": {
+      "n": 3,
+      "TP": 2,
+      "FP": 0,
+      "FN": 1,
+      "TN": 21,
+      "sensitivity": 66.7,
+      "sens_CI95": [
+       20.8,
+       93.9
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       84.5,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       34.2,
+       100.0
+      ],
+      "NPV": 95.5,
+      "NPV_CI95": [
+       78.2,
+       99.2
+      ]
+     },
+     "vascular": {
+      "n": 4,
+      "TP": 2,
+      "FP": 3,
+      "FN": 2,
+      "TN": 17,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       15.0,
+       85.0
+      ],
+      "specificity": 85.0,
+      "spec_CI95": [
+       64.0,
+       94.8
+      ],
+      "PPV": 40.0,
+      "PPV_CI95": [
+       11.8,
+       76.9
+      ],
+      "NPV": 89.5,
+      "NPV_CI95": [
+       68.6,
+       97.1
+      ]
+     }
+    },
+    "macro_sensitivity": 47.2
+   },
+   "pmc_train": {
+    "n": 327,
+    "no_call": 29,
+    "accuracy": 53.2,
+    "classes": {
+     "alzheimer": {
+      "n": 82,
+      "TP": 34,
+      "FP": 20,
+      "FN": 48,
+      "TN": 225,
+      "sensitivity": 41.5,
+      "sens_CI95": [
+       31.4,
+       52.3
+      ],
+      "specificity": 91.8,
+      "spec_CI95": [
+       87.7,
+       94.7
+      ],
+      "PPV": 63.0,
+      "PPV_CI95": [
+       49.6,
+       74.6
+      ],
+      "NPV": 82.4,
+      "NPV_CI95": [
+       77.5,
+       86.5
+      ]
+     },
+     "frontotemporal": {
+      "n": 77,
+      "TP": 51,
+      "FP": 32,
+      "FN": 26,
+      "TN": 218,
+      "sensitivity": 66.2,
+      "sens_CI95": [
+       55.1,
+       75.8
+      ],
+      "specificity": 87.2,
+      "spec_CI95": [
+       82.5,
+       90.8
+      ],
+      "PPV": 61.4,
+      "PPV_CI95": [
+       50.7,
+       71.2
+      ],
+      "NPV": 89.3,
+      "NPV_CI95": [
+       84.8,
+       92.6
+      ]
+     },
+     "lewy_body": {
+      "n": 21,
+      "TP": 11,
+      "FP": 15,
+      "FN": 10,
+      "TN": 291,
+      "sensitivity": 52.4,
+      "sens_CI95": [
+       32.4,
+       71.7
+      ],
+      "specificity": 95.1,
+      "spec_CI95": [
+       92.1,
+       97.0
+      ],
+      "PPV": 42.3,
+      "PPV_CI95": [
+       25.5,
+       61.1
+      ],
+      "NPV": 96.7,
+      "NPV_CI95": [
+       94.0,
+       98.2
+      ]
+     },
+     "prion": {
+      "n": 107,
+      "TP": 56,
+      "FP": 12,
+      "FN": 51,
+      "TN": 208,
+      "sensitivity": 52.3,
+      "sens_CI95": [
+       43.0,
+       61.6
+      ],
+      "specificity": 94.5,
+      "spec_CI95": [
+       90.7,
+       96.9
+      ],
+      "PPV": 82.4,
+      "PPV_CI95": [
+       71.6,
+       89.6
+      ],
+      "NPV": 80.3,
+      "NPV_CI95": [
+       75.0,
+       84.7
+      ]
+     },
+     "normal_pressure_hydrocephalus": {
+      "n": 22,
+      "TP": 13,
+      "FP": 21,
+      "FN": 9,
+      "TN": 284,
+      "sensitivity": 59.1,
+      "sens_CI95": [
+       38.7,
+       76.7
+      ],
+      "specificity": 93.1,
+      "spec_CI95": [
+       89.7,
+       95.5
+      ],
+      "PPV": 38.2,
+      "PPV_CI95": [
+       23.9,
+       55.0
+      ],
+      "NPV": 96.9,
+      "NPV_CI95": [
+       94.3,
+       98.4
+      ]
+     },
+     "vascular": {
+      "n": 18,
+      "TP": 9,
+      "FP": 24,
+      "FN": 9,
+      "TN": 285,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       29.0,
+       71.0
+      ],
+      "specificity": 92.2,
+      "spec_CI95": [
+       88.7,
+       94.7
+      ],
+      "PPV": 27.3,
+      "PPV_CI95": [
+       15.1,
+       44.2
+      ],
+      "NPV": 96.9,
+      "NPV_CI95": [
+       94.3,
+       98.4
+      ]
+     }
+    },
+    "macro_sensitivity": 53.6
+   }
+  },
+  "v1b_harrison_rules_reweighted": {
+   "pmc_heldout": {
+    "n": 136,
+    "no_call": 0,
+    "accuracy": 48.5,
+    "classes": {
+     "alzheimer": {
+      "n": 31,
+      "TP": 12,
+      "FP": 18,
+      "FN": 19,
+      "TN": 87,
+      "sensitivity": 38.7,
+      "sens_CI95": [
+       23.7,
+       56.2
+      ],
+      "specificity": 82.9,
+      "spec_CI95": [
+       74.5,
+       88.9
+      ],
+      "PPV": 40.0,
+      "PPV_CI95": [
+       24.6,
+       57.7
+      ],
+      "NPV": 82.1,
+      "NPV_CI95": [
+       73.7,
+       88.2
+      ]
+     },
+     "frontotemporal": {
+      "n": 28,
+      "TP": 11,
+      "FP": 12,
+      "FN": 17,
+      "TN": 96,
+      "sensitivity": 39.3,
+      "sens_CI95": [
+       23.6,
+       57.6
+      ],
+      "specificity": 88.9,
+      "spec_CI95": [
+       81.6,
+       93.5
+      ],
+      "PPV": 47.8,
+      "PPV_CI95": [
+       29.2,
+       67.0
+      ],
+      "NPV": 85.0,
+      "NPV_CI95": [
+       77.2,
+       90.4
+      ]
+     },
+     "lewy_body": {
+      "n": 5,
+      "TP": 1,
+      "FP": 12,
+      "FN": 4,
+      "TN": 119,
+      "sensitivity": 20.0,
+      "sens_CI95": [
+       3.6,
+       62.4
+      ],
+      "specificity": 90.8,
+      "spec_CI95": [
+       84.7,
+       94.7
+      ],
+      "PPV": 7.7,
+      "PPV_CI95": [
+       1.4,
+       33.3
+      ],
+      "NPV": 96.7,
+      "NPV_CI95": [
+       91.9,
+       98.7
+      ]
+     },
+     "prion": {
+      "n": 53,
+      "TP": 33,
+      "FP": 8,
+      "FN": 20,
+      "TN": 75,
+      "sensitivity": 62.3,
+      "sens_CI95": [
+       48.8,
+       74.1
+      ],
+      "specificity": 90.4,
+      "spec_CI95": [
+       82.1,
+       95.0
+      ],
+      "PPV": 80.5,
+      "PPV_CI95": [
+       66.0,
+       89.8
+      ],
+      "NPV": 78.9,
+      "NPV_CI95": [
+       69.7,
+       85.9
+      ]
+     },
+     "normal_pressure_hydrocephalus": {
+      "n": 8,
+      "TP": 3,
+      "FP": 5,
+      "FN": 5,
+      "TN": 123,
+      "sensitivity": 37.5,
+      "sens_CI95": [
+       13.7,
+       69.4
+      ],
+      "specificity": 96.1,
+      "spec_CI95": [
+       91.2,
+       98.3
+      ],
+      "PPV": 37.5,
+      "PPV_CI95": [
+       13.7,
+       69.4
+      ],
+      "NPV": 96.1,
+      "NPV_CI95": [
+       91.2,
+       98.3
+      ]
+     },
+     "vascular": {
+      "n": 11,
+      "TP": 6,
+      "FP": 15,
+      "FN": 5,
+      "TN": 110,
+      "sensitivity": 54.5,
+      "sens_CI95": [
+       28.0,
+       78.7
+      ],
+      "specificity": 88.0,
+      "spec_CI95": [
+       81.1,
+       92.6
+      ],
+      "PPV": 28.6,
+      "PPV_CI95": [
+       13.8,
+       50.0
+      ],
+      "NPV": 95.7,
+      "NPV_CI95": [
+       90.2,
+       98.1
+      ]
+     }
+    },
+    "macro_sensitivity": 42.1
+   },
+   "medqa": {
+    "n": 24,
+    "no_call": 0,
+    "accuracy": 37.5,
+    "classes": {
+     "alzheimer": {
+      "n": 4,
+      "TP": 1,
+      "FP": 3,
+      "FN": 3,
+      "TN": 17,
+      "sensitivity": 25.0,
+      "sens_CI95": [
+       4.6,
+       69.9
+      ],
+      "specificity": 85.0,
+      "spec_CI95": [
+       64.0,
+       94.8
+      ],
+      "PPV": 25.0,
+      "PPV_CI95": [
+       4.6,
+       69.9
+      ],
+      "NPV": 85.0,
+      "NPV_CI95": [
+       64.0,
+       94.8
+      ]
+     },
+     "frontotemporal": {
+      "n": 3,
+      "TP": 3,
+      "FP": 1,
+      "FN": 0,
+      "TN": 20,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 95.2,
+      "spec_CI95": [
+       77.3,
+       99.2
+      ],
+      "PPV": 75.0,
+      "PPV_CI95": [
+       30.1,
+       95.4
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       83.9,
+       100.0
+      ]
+     },
+     "lewy_body": {
+      "n": 4,
+      "TP": 0,
+      "FP": 1,
+      "FN": 4,
+      "TN": 19,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       49.0
+      ],
+      "specificity": 95.0,
+      "spec_CI95": [
+       76.4,
+       99.1
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 82.6,
+      "NPV_CI95": [
+       62.9,
+       93.0
+      ]
+     },
+     "prion": {
+      "n": 6,
+      "TP": 1,
+      "FP": 3,
+      "FN": 5,
+      "TN": 15,
+      "sensitivity": 16.7,
+      "sens_CI95": [
+       3.0,
+       56.4
+      ],
+      "specificity": 83.3,
+      "spec_CI95": [
+       60.8,
+       94.2
+      ],
+      "PPV": 25.0,
+      "PPV_CI95": [
+       4.6,
+       69.9
+      ],
+      "NPV": 75.0,
+      "NPV_CI95": [
+       53.1,
+       88.8
+      ]
+     },
+     "normal_pressure_hydrocephalus": {
+      "n": 3,
+      "TP": 2,
+      "FP": 1,
+      "FN": 1,
+      "TN": 20,
+      "sensitivity": 66.7,
+      "sens_CI95": [
+       20.8,
+       93.9
+      ],
+      "specificity": 95.2,
+      "spec_CI95": [
+       77.3,
+       99.2
+      ],
+      "PPV": 66.7,
+      "PPV_CI95": [
+       20.8,
+       93.9
+      ],
+      "NPV": 95.2,
+      "NPV_CI95": [
+       77.3,
+       99.2
+      ]
+     },
+     "vascular": {
+      "n": 4,
+      "TP": 2,
+      "FP": 6,
+      "FN": 2,
+      "TN": 14,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       15.0,
+       85.0
+      ],
+      "specificity": 70.0,
+      "spec_CI95": [
+       48.1,
+       85.5
+      ],
+      "PPV": 25.0,
+      "PPV_CI95": [
+       7.1,
+       59.1
+      ],
+      "NPV": 87.5,
+      "NPV_CI95": [
+       64.0,
+       96.5
+      ]
+     }
+    },
+    "macro_sensitivity": 43.1
+   }
+  },
+  "v2_data_tuned": {
+   "pmc_heldout": {
+    "n": 136,
+    "no_call": 0,
+    "accuracy": 56.6,
+    "classes": {
+     "alzheimer": {
+      "n": 31,
+      "TP": 15,
+      "FP": 15,
+      "FN": 16,
+      "TN": 90,
+      "sensitivity": 48.4,
+      "sens_CI95": [
+       32.0,
+       65.2
+      ],
+      "specificity": 85.7,
+      "spec_CI95": [
+       77.8,
+       91.1
+      ],
+      "PPV": 50.0,
+      "PPV_CI95": [
+       33.2,
+       66.8
+      ],
+      "NPV": 84.9,
+      "NPV_CI95": [
+       76.9,
+       90.5
+      ]
+     },
+     "frontotemporal": {
+      "n": 28,
+      "TP": 13,
+      "FP": 15,
+      "FN": 15,
+      "TN": 93,
+      "sensitivity": 46.4,
+      "sens_CI95": [
+       29.5,
+       64.2
+      ],
+      "specificity": 86.1,
+      "spec_CI95": [
+       78.3,
+       91.4
+      ],
+      "PPV": 46.4,
+      "PPV_CI95": [
+       29.5,
+       64.2
+      ],
+      "NPV": 86.1,
+      "NPV_CI95": [
+       78.3,
+       91.4
+      ]
+     },
+     "lewy_body": {
+      "n": 5,
+      "TP": 0,
+      "FP": 9,
+      "FN": 5,
+      "TN": 122,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       -0.0,
+       43.4
+      ],
+      "specificity": 93.1,
+      "spec_CI95": [
+       87.5,
+       96.3
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       29.9
+      ],
+      "NPV": 96.1,
+      "NPV_CI95": [
+       91.1,
+       98.3
+      ]
+     },
+     "prion": {
+      "n": 53,
+      "TP": 39,
+      "FP": 12,
+      "FN": 14,
+      "TN": 71,
+      "sensitivity": 73.6,
+      "sens_CI95": [
+       60.4,
+       83.6
+      ],
+      "specificity": 85.5,
+      "spec_CI95": [
+       76.4,
+       91.5
+      ],
+      "PPV": 76.5,
+      "PPV_CI95": [
+       63.2,
+       86.0
+      ],
+      "NPV": 83.5,
+      "NPV_CI95": [
+       74.2,
+       89.9
+      ]
+     },
+     "normal_pressure_hydrocephalus": {
+      "n": 8,
+      "TP": 4,
+      "FP": 2,
+      "FN": 4,
+      "TN": 126,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       21.5,
+       78.5
+      ],
+      "specificity": 98.4,
+      "spec_CI95": [
+       94.5,
+       99.6
+      ],
+      "PPV": 66.7,
+      "PPV_CI95": [
+       30.0,
+       90.3
+      ],
+      "NPV": 96.9,
+      "NPV_CI95": [
+       92.4,
+       98.8
+      ]
+     },
+     "vascular": {
+      "n": 11,
+      "TP": 6,
+      "FP": 6,
+      "FN": 5,
+      "TN": 119,
+      "sensitivity": 54.5,
+      "sens_CI95": [
+       28.0,
+       78.7
+      ],
+      "specificity": 95.2,
+      "spec_CI95": [
+       89.9,
+       97.8
+      ],
+      "PPV": 50.0,
+      "PPV_CI95": [
+       25.4,
+       74.6
+      ],
+      "NPV": 96.0,
+      "NPV_CI95": [
+       90.9,
+       98.3
+      ]
+     }
+    },
+    "macro_sensitivity": 45.5
+   },
+   "medqa": {
+    "n": 24,
+    "no_call": 0,
+    "accuracy": 41.7,
+    "classes": {
+     "alzheimer": {
+      "n": 4,
+      "TP": 2,
+      "FP": 4,
+      "FN": 2,
+      "TN": 16,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       15.0,
+       85.0
+      ],
+      "specificity": 80.0,
+      "spec_CI95": [
+       58.4,
+       91.9
+      ],
+      "PPV": 33.3,
+      "PPV_CI95": [
+       9.7,
+       70.0
+      ],
+      "NPV": 88.9,
+      "NPV_CI95": [
+       67.2,
+       96.9
+      ]
+     },
+     "frontotemporal": {
+      "n": 3,
+      "TP": 3,
+      "FP": 0,
+      "FN": 0,
+      "TN": 21,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       43.8,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       84.5,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       43.8,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       84.5,
+       100.0
+      ]
+     },
+     "lewy_body": {
+      "n": 4,
+      "TP": 0,
+      "FP": 0,
+      "FN": 4,
+      "TN": 20,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       49.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       83.9,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 83.3,
+      "NPV_CI95": [
+       64.1,
+       93.3
+      ]
+     },
+     "prion": {
+      "n": 6,
+      "TP": 2,
+      "FP": 6,
+      "FN": 4,
+      "TN": 12,
+      "sensitivity": 33.3,
+      "sens_CI95": [
+       9.7,
+       70.0
+      ],
+      "specificity": 66.7,
+      "spec_CI95": [
+       43.7,
+       83.7
+      ],
+      "PPV": 25.0,
+      "PPV_CI95": [
+       7.1,
+       59.1
+      ],
+      "NPV": 75.0,
+      "NPV_CI95": [
+       50.5,
+       89.8
+      ]
+     },
+     "normal_pressure_hydrocephalus": {
+      "n": 3,
+      "TP": 2,
+      "FP": 1,
+      "FN": 1,
+      "TN": 20,
+      "sensitivity": 66.7,
+      "sens_CI95": [
+       20.8,
+       93.9
+      ],
+      "specificity": 95.2,
+      "spec_CI95": [
+       77.3,
+       99.2
+      ],
+      "PPV": 66.7,
+      "PPV_CI95": [
+       20.8,
+       93.9
+      ],
+      "NPV": 95.2,
+      "NPV_CI95": [
+       77.3,
+       99.2
+      ]
+     },
+     "vascular": {
+      "n": 4,
+      "TP": 1,
+      "FP": 3,
+      "FN": 3,
+      "TN": 17,
+      "sensitivity": 25.0,
+      "sens_CI95": [
+       4.6,
+       69.9
+      ],
+      "specificity": 85.0,
+      "spec_CI95": [
+       64.0,
+       94.8
+      ],
+      "PPV": 25.0,
+      "PPV_CI95": [
+       4.6,
+       69.9
+      ],
+      "NPV": 85.0,
+      "NPV_CI95": [
+       64.0,
+       94.8
+      ]
+     }
+    },
+    "macro_sensitivity": 45.8
+   }
+  }
+ },
+ "top_mined_markers": {
+  "alzheimer": [
+   {
+    "marker": "activities",
+    "weight": 0.46,
+    "TP": 24,
+    "FP": 26,
+    "sens": 29.3,
+    "PPV": 48.0,
+    "LR_pos": 2.74
+   },
+   {
+    "marker": "improved",
+    "weight": 0.44,
+    "TP": 13,
+    "FP": 6,
+    "sens": 15.9,
+    "PPV": 68.4,
+    "LR_pos": 6.16
+   },
+   {
+    "marker": "hours",
+    "weight": 0.4,
+    "TP": 7,
+    "FP": 4,
+    "sens": 8.5,
+    "PPV": 63.6,
+    "LR_pos": 4.94
+   },
+   {
+    "marker": "visited",
+    "weight": 0.38,
+    "TP": 16,
+    "FP": 17,
+    "sens": 19.5,
+    "PPV": 48.5,
+    "LR_pos": 2.79
+   },
+   {
+    "marker": "questions",
+    "weight": 0.37,
+    "TP": 9,
+    "FP": 4,
+    "sens": 11.0,
+    "PPV": 69.2,
+    "LR_pos": 6.26
+   },
+   {
+    "marker": "short",
+    "weight": 0.33,
+    "TP": 5,
+    "FP": 4,
+    "sens": 6.1,
+    "PPV": 55.6,
+    "LR_pos": 3.62
+   },
+   {
+    "marker": "visit",
+    "weight": 0.32,
+    "TP": 12,
+    "FP": 13,
+    "sens": 14.6,
+    "PPV": 48.0,
+    "LR_pos": 2.74
+   },
+   {
+    "marker": "RULE:getting_lost",
+    "weight": 0.32
+   },
+   {
+    "marker": "attention",
+    "weight": 0.32,
+    "TP": 16,
+    "FP": 18,
+    "sens": 19.5,
+    "PPV": 47.1,
+    "LR_pos": 2.64
+   },
+   {
+    "marker": "reading",
+    "weight": 0.3,
+    "TP": 11,
+    "FP": 9,
+    "sens": 13.4,
+    "PPV": 55.0,
+    "LR_pos": 3.59
+   },
+   {
+    "marker": "RULE:episodic_memory",
+    "weight": 0.3
+   },
+   {
+    "marker": "genotype",
+    "weight": 0.3,
+    "TP": 7,
+    "FP": 1,
+    "sens": 8.5,
+    "PPV": 87.5,
+    "LR_pos": 14.82
+   },
+   {
+    "marker": "dressing",
+    "weight": 0.29,
+    "TP": 8,
+    "FP": 3,
+    "sens": 9.8,
+    "PPV": 72.7,
+    "LR_pos": 7.2
+   },
+   {
+    "marker": "leading",
+    "weight": 0.29,
+    "TP": 6,
+    "FP": 2,
+    "sens": 7.3,
+    "PPV": 75.0,
+    "LR_pos": 7.71
+   },
+   {
+    "marker": "disorientation",
+    "weight": 0.27,
+    "TP": 10,
+    "FP": 11,
+    "sens": 12.2,
+    "PPV": 47.6,
+    "LR_pos": 2.71
+   },
+   {
+    "marker": "often",
+    "weight": 0.27,
+    "TP": 10,
+    "FP": 5,
+    "sens": 12.2,
+    "PPV": 66.7,
+    "LR_pos": 5.66
+   },
+   {
+    "marker": "elevated",
+    "weight": 0.26,
+    "TP": 5,
+    "FP": 6,
+    "sens": 6.1,
+    "PPV": 45.5,
+    "LR_pos": 2.51
+   },
+   {
+    "marker": "family dementia",
+    "weight": 0.25,
+    "TP": 8,
+    "FP": 9,
+    "sens": 9.8,
+    "PPV": 47.1,
+    "LR_pos": 2.65
+   },
+   {
+    "marker": "five",
+    "weight": 0.25,
+    "TP": 7,
+    "FP": 4,
+    "sens": 8.5,
+    "PPV": 63.6,
+    "LR_pos": 4.94
+   },
+   {
+    "marker": "speaking",
+    "weight": 0.25,
+    "TP": 5,
+    "FP": 4,
+    "sens": 6.1,
+    "PPV": 55.6,
+    "LR_pos": 3.62
+   },
+   {
+    "marker": "prescribed",
+    "weight": 0.25,
+    "TP": 7,
+    "FP": 5,
+    "sens": 8.5,
+    "PPV": 58.3,
+    "LR_pos": 4.04
+   },
+   {
+    "marker": "life",
+    "weight": 0.25,
+    "TP": 10,
+    "FP": 10,
+    "sens": 12.2,
+    "PPV": 50.0,
+    "LR_pos": 2.96
+   },
+   {
+    "marker": "medication",
+    "weight": 0.24,
+    "TP": 7,
+    "FP": 8,
+    "sens": 8.5,
+    "PPV": 46.7,
+    "LR_pos": 2.62
+   },
+   {
+    "marker": "word",
+    "weight": 0.24,
+    "TP": 12,
+    "FP": 13,
+    "sens": 14.6,
+    "PPV": 48.0,
+    "LR_pos": 2.74
+   },
+   {
+    "marker": "information",
+    "weight": 0.24,
+    "TP": 8,
+    "FP": 8,
+    "sens": 9.8,
+    "PPV": 50.0,
+    "LR_pos": 2.96
+   }
+  ],
+  "frontotemporal": [
+   {
+    "marker": "RULE:language_led",
+    "weight": 0.48
+   },
+   {
+    "marker": "RULE:behaviour_change",
+    "weight": 0.46
+   },
+   {
+    "marker": "RULE:young_onset",
+    "weight": 0.4
+   },
+   {
+    "marker": "aphasia",
+    "weight": 0.38,
+    "TP": 14,
+    "FP": 12,
+    "sens": 18.2,
+    "PPV": 53.8,
+    "LR_pos": 3.73
+   },
+   {
+    "marker": "middle",
+    "weight": 0.37,
+    "TP": 7,
+    "FP": 3,
+    "sens": 9.1,
+    "PPV": 70.0,
+    "LR_pos": 6.9
+   },
+   {
+    "marker": "behavioral",
+    "weight": 0.37,
+    "TP": 27,
+    "FP": 21,
+    "sens": 35.1,
+    "PPV": 56.2,
+    "LR_pos": 4.12
+   },
+   {
+    "marker": "personality",
+    "weight": 0.36,
+    "TP": 16,
+    "FP": 11,
+    "sens": 20.8,
+    "PPV": 59.3,
+    "LR_pos": 4.62
+   },
+   {
+    "marker": "behavior",
+    "weight": 0.35,
+    "TP": 21,
+    "FP": 23,
+    "sens": 27.3,
+    "PPV": 47.7,
+    "LR_pos": 2.94
+   },
+   {
+    "marker": "deficit",
+    "weight": 0.31,
+    "TP": 8,
+    "FP": 6,
+    "sens": 10.4,
+    "PPV": 57.1,
+    "LR_pos": 4.21
+   },
+   {
+    "marker": "social",
+    "weight": 0.31,
+    "TP": 15,
+    "FP": 14,
+    "sens": 19.5,
+    "PPV": 51.7,
+    "LR_pos": 3.44
+   },
+   {
+    "marker": "asked",
+    "weight": 0.29,
+    "TP": 5,
+    "FP": 4,
+    "sens": 6.5,
+    "PPV": 55.6,
+    "LR_pos": 3.93
+   },
+   {
+    "marker": "according",
+    "weight": 0.29,
+    "TP": 12,
+    "FP": 13,
+    "sens": 15.6,
+    "PPV": 48.0,
+    "LR_pos": 2.98
+   },
+   {
+    "marker": "preserved",
+    "weight": 0.26,
+    "TP": 9,
+    "FP": 5,
+    "sens": 11.7,
+    "PPV": 64.3,
+    "LR_pos": 5.56
+   },
+   {
+    "marker": "japanese",
+    "weight": 0.26,
+    "TP": 8,
+    "FP": 5,
+    "sens": 10.4,
+    "PPV": 61.5,
+    "LR_pos": 4.97
+   },
+   {
+    "marker": "empathy",
+    "weight": 0.26,
+    "TP": 8,
+    "FP": 0,
+    "sens": 10.4,
+    "PPV": 100.0,
+    "LR_pos": 54.71
+   },
+   {
+    "marker": "conversations",
+    "weight": 0.25,
+    "TP": 5,
+    "FP": 3,
+    "sens": 6.5,
+    "PPV": 62.5,
+    "LR_pos": 5.06
+   },
+   {
+    "marker": "extrapyramidal",
+    "weight": 0.24,
+    "TP": 6,
+    "FP": 5,
+    "sens": 7.8,
+    "PPV": 54.5,
+    "LR_pos": 3.8
+   },
+   {
+    "marker": "word-finding difficulties",
+    "weight": 0.24,
+    "TP": 8,
+    "FP": 2,
+    "sens": 10.4,
+    "PPV": 80.0,
+    "LR_pos": 10.94
+   },
+   {
+    "marker": "change",
+    "weight": 0.22,
+    "TP": 13,
+    "FP": 13,
+    "sens": 16.9,
+    "PPV": 50.0,
+    "LR_pos": 3.22
+   },
+   {
+    "marker": "eating",
+    "weight": 0.22,
+    "TP": 8,
+    "FP": 7,
+    "sens": 10.4,
+    "PPV": 53.3,
+    "LR_pos": 3.65
+   },
+   {
+    "marker": "neuropsychiatric",
+    "weight": 0.22,
+    "TP": 7,
+    "FP": 3,
+    "sens": 9.1,
+    "PPV": 70.0,
+    "LR_pos": 6.9
+   },
+   {
+    "marker": "having",
+    "weight": 0.22,
+    "TP": 9,
+    "FP": 9,
+    "sens": 11.7,
+    "PPV": 50.0,
+    "LR_pos": 3.22
+   },
+   {
+    "marker": "RULE:word_finding",
+    "weight": 0.21
+   },
+   {
+    "marker": "language",
+    "weight": 0.21,
+    "TP": 19,
+    "FP": 20,
+    "sens": 24.7,
+    "PPV": 48.7,
+    "LR_pos": 3.06
+   },
+   {
+    "marker": "heterozygous",
+    "weight": 0.21,
+    "TP": 6,
+    "FP": 2,
+    "sens": 7.8,
+    "PPV": 75.0,
+    "LR_pos": 8.37
+   }
+  ],
+  "lewy_body": [
+   {
+    "marker": "age",
+    "weight": 0.69,
+    "TP": 13,
+    "FP": 51,
+    "sens": 61.9,
+    "PPV": 20.3,
+    "LR_pos": 3.66
+   },
+   {
+    "marker": "RULE:neuroleptic_sensitivity",
+    "weight": 0.58
+   },
+   {
+    "marker": "RULE:visual_hallucinations",
+    "weight": 0.56
+   },
+   {
+    "marker": "hallucinations",
+    "weight": 0.55,
+    "TP": 13,
+    "FP": 40,
+    "sens": 61.9,
+    "PPV": 24.5,
+    "LR_pos": 4.65
+   },
+   {
+    "marker": "levodopa",
+    "weight": 0.47,
+    "TP": 5,
+    "FP": 3,
+    "sens": 23.8,
+    "PPV": 62.5,
+    "LR_pos": 21.93
+   },
+   {
+    "marker": "falls",
+    "weight": 0.47,
+    "TP": 5,
+    "FP": 12,
+    "sens": 23.8,
+    "PPV": 29.4,
+    "LR_pos": 6.14
+   },
+   {
+    "marker": "visual",
+    "weight": 0.46,
+    "TP": 13,
+    "FP": 54,
+    "sens": 61.9,
+    "PPV": 19.4,
+    "LR_pos": 3.46
+   },
+   {
+    "marker": "visual hallucinations",
+    "weight": 0.44,
+    "TP": 11,
+    "FP": 21,
+    "sens": 52.4,
+    "PPV": 34.4,
+    "LR_pos": 7.46
+   },
+   {
+    "marker": "good",
+    "weight": 0.42,
+    "TP": 5,
+    "FP": 9,
+    "sens": 23.8,
+    "PPV": 35.7,
+    "LR_pos": 8.08
+   },
+   {
+    "marker": "RULE:gait_first",
+    "weight": 0.4
+   },
+   {
+    "marker": "year-old caucasian",
+    "weight": 0.4,
+    "TP": 9,
+    "FP": 13,
+    "sens": 42.9,
+    "PPV": 40.9,
+    "LR_pos": 9.82
+   },
+   {
+    "marker": "room",
+    "weight": 0.4
+   },
+   {
+    "marker": "several",
+    "weight": 0.38
+   },
+   {
+    "marker": "caucasian",
+    "weight": 0.36,
+    "TP": 9,
+    "FP": 16,
+    "sens": 42.9,
+    "PPV": 36.0,
+    "LR_pos": 8.03
+   },
+   {
+    "marker": "recall",
+    "weight": 0.34
+   },
+   {
+    "marker": "age developed",
+    "weight": 0.32,
+    "TP": 5,
+    "FP": 3,
+    "sens": 23.8,
+    "PPV": 62.5,
+    "LR_pos": 21.93
+   },
+   {
+    "marker": "RULE:parkinsonism",
+    "weight": 0.32
+   },
+   {
+    "marker": "toward",
+    "weight": 0.29
+   },
+   {
+    "marker": "affected",
+    "weight": 0.21
+   },
+   {
+    "marker": "sleeping",
+    "weight": 0.19
+   },
+   {
+    "marker": "blood pressure",
+    "weight": 0.16
+   },
+   {
+    "marker": "excessive",
+    "weight": 0.16
+   },
+   {
+    "marker": "unsteadiness",
+    "weight": 0.15
+   },
+   {
+    "marker": "medication",
+    "weight": 0.15
+   },
+   {
+    "marker": "extremities",
+    "weight": 0.15
+   }
+  ],
+  "prion": [
+   {
+    "marker": "RULE:rapid",
+    "weight": 0.62
+   },
+   {
+    "marker": "myoclonus",
+    "weight": 0.52,
+    "TP": 26,
+    "FP": 5,
+    "sens": 24.3,
+    "PPV": 83.9,
+    "LR_pos": 9.86
+   },
+   {
+    "marker": "RULE:prion_extras",
+    "weight": 0.41
+   },
+   {
+    "marker": "RULE:myoclonus",
+    "weight": 0.37
+   },
+   {
+    "marker": "gait",
+    "weight": 0.36,
+    "TP": 42,
+    "FP": 31,
+    "sens": 39.3,
+    "PPV": 57.5,
+    "LR_pos": 2.76
+   },
+   {
+    "marker": "walk",
+    "weight": 0.35,
+    "TP": 16,
+    "FP": 7,
+    "sens": 15.0,
+    "PPV": 69.6,
+    "LR_pos": 4.5
+   },
+   {
+    "marker": "dizziness",
+    "weight": 0.32,
+    "TP": 16,
+    "FP": 5,
+    "sens": 15.0,
+    "PPV": 76.2,
+    "LR_pos": 6.14
+   },
+   {
+    "marker": "local",
+    "weight": 0.31,
+    "TP": 8,
+    "FP": 2,
+    "sens": 7.5,
+    "PPV": 80.0,
+    "LR_pos": 6.96
+   },
+   {
+    "marker": "RULE:visual_hallucinations",
+    "weight": 0.31
+   },
+   {
+    "marker": "intermittent",
+    "weight": 0.3,
+    "TP": 10,
+    "FP": 5,
+    "sens": 9.3,
+    "PPV": 66.7,
+    "LR_pos": 3.91
+   },
+   {
+    "marker": "movements",
+    "weight": 0.3,
+    "TP": 15,
+    "FP": 9,
+    "sens": 14.0,
+    "PPV": 62.5,
+    "LR_pos": 3.34
+   },
+   {
+    "marker": "considered",
+    "weight": 0.28,
+    "TP": 8,
+    "FP": 5,
+    "sens": 7.5,
+    "PPV": 61.5,
+    "LR_pos": 3.16
+   },
+   {
+    "marker": "onset symptoms",
+    "weight": 0.28,
+    "TP": 9,
+    "FP": 4,
+    "sens": 8.4,
+    "PPV": 69.2,
+    "LR_pos": 4.32
+   },
+   {
+    "marker": "rapidly",
+    "weight": 0.27,
+    "TP": 16,
+    "FP": 9,
+    "sens": 15.0,
+    "PPV": 64.0,
+    "LR_pos": 3.55
+   },
+   {
+    "marker": "RULE:parkinsonism",
+    "weight": 0.27
+   },
+   {
+    "marker": "eyes",
+    "weight": 0.27,
+    "TP": 9,
+    "FP": 2,
+    "sens": 8.4,
+    "PPV": 81.8,
+    "LR_pos": 7.78
+   },
+   {
+    "marker": "signs",
+    "weight": 0.27,
+    "TP": 26,
+    "FP": 21,
+    "sens": 24.3,
+    "PPV": 55.3,
+    "LR_pos": 2.52
+   },
+   {
+    "marker": "ataxia",
+    "weight": 0.26,
+    "TP": 20,
+    "FP": 9,
+    "sens": 18.7,
+    "PPV": 69.0,
+    "LR_pos": 4.42
+   },
+   {
+    "marker": "dysarthria",
+    "weight": 0.26,
+    "TP": 17,
+    "FP": 7,
+    "sens": 15.9,
+    "PPV": 70.8,
+    "LR_pos": 4.77
+   },
+   {
+    "marker": "caused",
+    "weight": 0.26,
+    "TP": 5,
+    "FP": 4,
+    "sens": 4.7,
+    "PPV": 55.6,
+    "LR_pos": 2.5
+   },
+   {
+    "marker": "RULE:young_onset",
+    "weight": 0.26
+   },
+   {
+    "marker": "vision",
+    "weight": 0.25,
+    "TP": 14,
+    "FP": 7,
+    "sens": 13.1,
+    "PPV": 66.7,
+    "LR_pos": 3.96
+   },
+   {
+    "marker": "deteriorated",
+    "weight": 0.24,
+    "TP": 14,
+    "FP": 8,
+    "sens": 13.1,
+    "PPV": 63.6,
+    "LR_pos": 3.49
+   },
+   {
+    "marker": "tremors",
+    "weight": 0.23,
+    "TP": 7,
+    "FP": 3,
+    "sens": 6.5,
+    "PPV": 70.0,
+    "LR_pos": 4.38
+   },
+   {
+    "marker": "oriented",
+    "weight": 0.23,
+    "TP": 7,
+    "FP": 3,
+    "sens": 6.5,
+    "PPV": 70.0,
+    "LR_pos": 4.38
+   }
+  ],
+  "normal_pressure_hydrocephalus": [
+   {
+    "marker": "gait",
+    "weight": 0.7,
+    "TP": 16,
+    "FP": 57,
+    "sens": 72.7,
+    "PPV": 21.9,
+    "LR_pos": 3.82
+   },
+   {
+    "marker": "urinary incontinence",
+    "weight": 0.64,
+    "TP": 10,
+    "FP": 5,
+    "sens": 45.5,
+    "PPV": 66.7,
+    "LR_pos": 25.4
+   },
+   {
+    "marker": "urinary",
+    "weight": 0.43,
+    "TP": 13,
+    "FP": 21,
+    "sens": 59.1,
+    "PPV": 38.2,
+    "LR_pos": 8.35
+   },
+   {
+    "marker": "RULE:gait_first",
+    "weight": 0.43
+   },
+   {
+    "marker": "found",
+    "weight": 0.42,
+    "TP": 6,
+    "FP": 27,
+    "sens": 27.3,
+    "PPV": 18.2,
+    "LR_pos": 3.14
+   },
+   {
+    "marker": "walking",
+    "weight": 0.41,
+    "TP": 8,
+    "FP": 22,
+    "sens": 36.4,
+    "PPV": 26.7,
+    "LR_pos": 5.03
+   },
+   {
+    "marker": "incontinence",
+    "weight": 0.4,
+    "TP": 10,
+    "FP": 18,
+    "sens": 45.5,
+    "PPV": 35.7,
+    "LR_pos": 7.55
+   },
+   {
+    "marker": "vital signs",
+    "weight": 0.39
+   },
+   {
+    "marker": "described",
+    "weight": 0.38,
+    "TP": 6,
+    "FP": 30,
+    "sens": 27.3,
+    "PPV": 16.7,
+    "LR_pos": 2.84
+   },
+   {
+    "marker": "balance",
+    "weight": 0.37,
+    "TP": 5,
+    "FP": 6,
+    "sens": 22.7,
+    "PPV": 45.5,
+    "LR_pos": 11.26
+   },
+   {
+    "marker": "reflexes",
+    "weight": 0.36,
+    "TP": 6,
+    "FP": 26,
+    "sens": 27.3,
+    "PPV": 18.8,
+    "LR_pos": 3.26
+   },
+   {
+    "marker": "dizziness",
+    "weight": 0.35
+   },
+   {
+    "marker": "RULE:urinary",
+    "weight": 0.35
+   },
+   {
+    "marker": "diabetes",
+    "weight": 0.35,
+    "TP": 7,
+    "FP": 26,
+    "sens": 31.8,
+    "PPV": 21.2,
+    "LR_pos": 3.77
+   },
+   {
+    "marker": "room",
+    "weight": 0.32,
+    "TP": 5,
+    "FP": 18,
+    "sens": 22.7,
+    "PPV": 21.7,
+    "LR_pos": 3.96
+   },
+   {
+    "marker": "headache",
+    "weight": 0.31,
+    "TP": 6,
+    "FP": 24,
+    "sens": 27.3,
+    "PPV": 20.0,
+    "LR_pos": 3.53
+   },
+   {
+    "marker": "indicated",
+    "weight": 0.29
+   },
+   {
+    "marker": "region",
+    "weight": 0.25
+   },
+   {
+    "marker": "increasingly",
+    "weight": 0.2
+   },
+   {
+    "marker": "reactive",
+    "weight": 0.2
+   },
+   {
+    "marker": "past",
+    "weight": 0.18,
+    "TP": 8,
+    "FP": 42,
+    "sens": 36.4,
+    "PPV": 16.0,
+    "LR_pos": 2.66
+   },
+   {
+    "marker": "made",
+    "weight": 0.18
+   },
+   {
+    "marker": "gradual",
+    "weight": 0.18
+   },
+   {
+    "marker": "according",
+    "weight": 0.18
+   },
+   {
+    "marker": "right",
+    "weight": 0.17
+   }
+  ],
+  "vascular": [
+   {
+    "marker": "RULE:stepwise",
+    "weight": 0.65
+   },
+   {
+    "marker": "episode",
+    "weight": 0.52,
+    "TP": 5,
+    "FP": 8,
+    "sens": 27.8,
+    "PPV": 38.5,
+    "LR_pos": 10.56
+   },
+   {
+    "marker": "year-old right-handed",
+    "weight": 0.44,
+    "TP": 5,
+    "FP": 24,
+    "sens": 27.8,
+    "PPV": 17.2,
+    "LR_pos": 3.66
+   },
+   {
+    "marker": "changes",
+    "weight": 0.44
+   },
+   {
+    "marker": "sudden",
+    "weight": 0.43,
+    "TP": 6,
+    "FP": 8,
+    "sens": 33.3,
+    "PPV": 42.9,
+    "LR_pos": 12.48
+   },
+   {
+    "marker": "several",
+    "weight": 0.39,
+    "TP": 6,
+    "FP": 30,
+    "sens": 33.3,
+    "PPV": 16.7,
+    "LR_pos": 3.48
+   },
+   {
+    "marker": "right",
+    "weight": 0.38,
+    "TP": 9,
+    "FP": 46,
+    "sens": 50.0,
+    "PPV": 16.4,
+    "LR_pos": 3.33
+   },
+   {
+    "marker": "episodes",
+    "weight": 0.38,
+    "TP": 5,
+    "FP": 23,
+    "sens": 27.8,
+    "PPV": 17.9,
+    "LR_pos": 3.82
+   },
+   {
+    "marker": "memory loss",
+    "weight": 0.34,
+    "TP": 5,
+    "FP": 22,
+    "sens": 27.8,
+    "PPV": 18.5,
+    "LR_pos": 3.99
+   },
+   {
+    "marker": "RULE:episodic_memory",
+    "weight": 0.34
+   },
+   {
+    "marker": "right-handed",
+    "weight": 0.33,
+    "TP": 5,
+    "FP": 32,
+    "sens": 27.8,
+    "PPV": 13.5,
+    "LR_pos": 2.76
+   },
+   {
+    "marker": "typical",
+    "weight": 0.33
+   },
+   {
+    "marker": "RULE:vascular_risk",
+    "weight": 0.33
+   },
+   {
+    "marker": "RULE:young_onset",
+    "weight": 0.31
+   },
+   {
+    "marker": "compatible",
+    "weight": 0.27
+   },
+   {
+    "marker": "age",
+    "weight": 0.27
+   },
+   {
+    "marker": "involving",
+    "weight": 0.26
+   },
+   {
+    "marker": "early",
+    "weight": 0.23
+   },
+   {
+    "marker": "noticed",
+    "weight": 0.23
+   },
+   {
+    "marker": "impairments",
+    "weight": 0.23
+   },
+   {
+    "marker": "years-old",
+    "weight": 0.23
+   },
+   {
+    "marker": "frequently",
+    "weight": 0.23
+   },
+   {
+    "marker": "blood pressure",
+    "weight": 0.22,
+    "TP": 5,
+    "FP": 21,
+    "sens": 27.8,
+    "PPV": 19.2,
+    "LR_pos": 4.17
+   },
+   {
+    "marker": "outpatient",
+    "weight": 0.22
+   },
+   {
+    "marker": "tendon reflexes",
+    "weight": 0.22
+   }
+  ]
+ }
+}

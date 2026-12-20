@@ -1,0 +1,3692 @@
+{
+ "id": "acute_weakness",
+ "title": "Acute or subacute generalised weakness: GBS, myasthenia, botulism, Lambert-Eaton, periodic paralysis or myelitis",
+ "source": "Harrison 21e Ch 446 (GBS), Ch 447 (myasthenia gravis and other NMJ disorders), Ch 449 (periodic paralysis), Ch 442 (acute myelopathy)",
+ "input": "history and examination text (presentation only)",
+ "classes": {
+  "guillain_barre": {
+   "next_tests": [
+    "Nerve conduction studies and EMG",
+    "Lumbar puncture (raised protein, normal cells)",
+    "Forced vital capacity and NIF every 4 to 6 h",
+    "Cardiac and BP monitoring for dysautonomia",
+    "Anti-ganglioside antibodies (GQ1b for Miller Fisher)",
+    "HIV test if CSF cells raised",
+    "MRI spine if a sensory level or sphincter loss"
+   ],
+   "label_pattern_used_for_testing": "guillain|miller[- ]fisher|\\baidp\\b|\\baman\\b|acute (?:inflammatory )?demyelinating poly|acute motor axonal"
+  },
+  "myasthenia_gravis": {
+   "next_tests": [
+    "Acetylcholine receptor antibodies, then MuSK and LRP4",
+    "Repetitive nerve stimulation (decrement over 10 to 15%)",
+    "Single-fibre EMG",
+    "Ice-pack test for ptosis",
+    "CT or MRI chest for thymoma",
+    "Thyroid function",
+    "Forced vital capacity"
+   ],
+   "label_pattern_used_for_testing": "myasthenia gravis|myasthenic crisis|ocular myasthenia"
+  },
+  "botulism": {
+   "next_tests": [
+    "Toxin assay in serum, stool and food (mouse bioassay or PCR)",
+    "Stool or wound culture for Clostridium botulinum",
+    "Repetitive nerve stimulation (increment at 20 to 50 Hz)",
+    "Forced vital capacity",
+    "Call public health for antitoxin; do not wait for results"
+   ],
+   "label_pattern_used_for_testing": "botulism|botulinum toxin"
+  },
+  "lambert_eaton": {
+   "next_tests": [
+    "P/Q-type voltage-gated calcium channel antibodies",
+    "Repetitive nerve stimulation: low CMAP, increment over 100% after exercise or at 20 to 50 Hz",
+    "CT chest then PET for small cell lung cancer",
+    "Repeat cancer screen every 3 to 6 months for 2 years"
+   ],
+   "label_pattern_used_for_testing": "lambert[- ]eaton|\\blems\\b"
+  },
+  "periodic_paralysis": {
+   "next_tests": [
+    "Serum potassium during the attack",
+    "ECG",
+    "Thyroid function (thyrotoxic periodic paralysis)",
+    "Urine potassium and acid-base for secondary causes",
+    "Long exercise test (EMG)",
+    "Genetic testing: CACNA1S, SCN4A, KCNJ2"
+   ],
+   "label_pattern_used_for_testing": "periodic paralysis|hypokal(?:a)?emic paralysis|hyperkal(?:a)?emic paralysis|andersen[- ]tawil"
+  },
+  "transverse_myelitis": {
+   "next_tests": [
+    "MRI spine with gadolinium urgently (exclude compression)",
+    "MRI brain",
+    "CSF cells, protein, oligoclonal bands, viral PCR",
+    "Aquaporin-4 and MOG antibodies",
+    "B12, copper, HIV, syphilis, ANA"
+   ],
+   "label_pattern_used_for_testing": "transverse myelitis|acute myelitis|(?<![a-z])myelitis"
+  }
+ },
+ "rules": [
+  {
+   "id": "ascending",
+   "pattern": "ascending|(?:began|started|starting) in (?:the |his |her |both )?(?:legs|feet|lower)|lower (?:limb|extremit)\\w* (?:weakness )?(?:then|followed by|progress\\w+ to|spread\\w* to|ascend\\w*)|progress\\w+ to (?:the )?(?:upper|arms)",
+   "harrison_weights": {
+    "guillain_barre": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": 1.4,
+    "myasthenia_gravis": 0.35,
+    "botulism": -0.84,
+    "lambert_eaton": -1.07,
+    "periodic_paralysis": 0.55,
+    "transverse_myelitis": -0.4
+   },
+   "performance": [
+    {
+     "votes_for": "guillain_barre",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 39,
+     "FP": 8,
+     "FN": 216,
+     "TN": 416,
+     "sensitivity": 15.3,
+     "specificity": 98.1,
+     "PPV": 83.0,
+     "NPV": 65.8,
+     "LR_pos": 7.71
+    },
+    {
+     "votes_for": "guillain_barre",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 15,
+     "FP": 3,
+     "FN": 81,
+     "TN": 184,
+     "sensitivity": 15.6,
+     "specificity": 98.4,
+     "PPV": 83.3,
+     "NPV": 69.4,
+     "LR_pos": 8.58
+    }
+   ]
+  },
+  {
+   "id": "areflexia",
+   "pattern": "areflexi|hyporeflexi|absent (?:deep tendon )?reflex|reflexes were (?:absent|diminished|reduced|depressed)|loss of (?:deep tendon )?reflex|diminished (?:deep tendon )?reflex",
+   "harrison_weights": {
+    "guillain_barre": 3,
+    "lambert_eaton": 1,
+    "botulism": 1,
+    "periodic_paralysis": 1
+   },
+   "fitted_weights": {
+    "guillain_barre": 1.39,
+    "myasthenia_gravis": -1.15,
+    "botulism": -0.55,
+    "lambert_eaton": 0.77,
+    "periodic_paralysis": -0.25,
+    "transverse_myelitis": -0.21
+   },
+   "performance": [
+    {
+     "votes_for": "guillain_barre",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 84,
+     "FP": 26,
+     "FN": 171,
+     "TN": 398,
+     "sensitivity": 32.9,
+     "specificity": 93.9,
+     "PPV": 76.4,
+     "NPV": 69.9,
+     "LR_pos": 5.29
+    },
+    {
+     "votes_for": "guillain_barre",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 20,
+     "FP": 15,
+     "FN": 76,
+     "TN": 172,
+     "sensitivity": 20.8,
+     "specificity": 92.0,
+     "PPV": 57.1,
+     "NPV": 69.4,
+     "LR_pos": 2.56
+    },
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 2,
+     "FP": 108,
+     "FN": 7,
+     "TN": 562,
+     "sensitivity": 22.2,
+     "specificity": 83.9,
+     "PPV": 1.8,
+     "NPV": 98.8,
+     "LR_pos": 1.55
+    },
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 1,
+     "FP": 34,
+     "FN": 5,
+     "TN": 243,
+     "sensitivity": 16.7,
+     "specificity": 87.7,
+     "PPV": 2.9,
+     "NPV": 98.0,
+     "LR_pos": 1.73
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 2,
+     "FP": 108,
+     "FN": 74,
+     "TN": 495,
+     "sensitivity": 2.6,
+     "specificity": 82.1,
+     "PPV": 1.8,
+     "NPV": 87.0,
+     "LR_pos": 0.18
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 33,
+     "FN": 31,
+     "TN": 217,
+     "sensitivity": 6.1,
+     "specificity": 86.8,
+     "PPV": 5.7,
+     "NPV": 87.5,
+     "LR_pos": 0.55
+    },
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 9,
+     "FP": 101,
+     "FN": 78,
+     "TN": 491,
+     "sensitivity": 10.3,
+     "specificity": 82.9,
+     "PPV": 8.2,
+     "NPV": 86.3,
+     "LR_pos": 0.63
+    },
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 27,
+     "FN": 31,
+     "TN": 217,
+     "sensitivity": 20.5,
+     "specificity": 88.9,
+     "PPV": 22.9,
+     "NPV": 87.5,
+     "LR_pos": 1.89
+    }
+   ]
+  },
+  {
+   "id": "antecedent_infection",
+   "pattern": "diarrh|gastroenteritis|upper respiratory|respiratory (?:tract )?infection|campylobacter|flu-like|(?:weeks?|days) (?:after|following) (?:\\w+ ){0,3}(?:infection|vaccin|illness|surgery)|vaccin|zika|covid|sars-cov",
+   "harrison_weights": {
+    "guillain_barre": 2,
+    "transverse_myelitis": 1
+   },
+   "fitted_weights": {
+    "guillain_barre": 1.51,
+    "myasthenia_gravis": -0.18,
+    "botulism": -0.85,
+    "lambert_eaton": -1.42,
+    "periodic_paralysis": 0.06,
+    "transverse_myelitis": 0.89
+   },
+   "performance": [
+    {
+     "votes_for": "guillain_barre",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 70,
+     "FP": 38,
+     "FN": 185,
+     "TN": 386,
+     "sensitivity": 27.5,
+     "specificity": 91.0,
+     "PPV": 64.8,
+     "NPV": 67.6,
+     "LR_pos": 3.04
+    },
+    {
+     "votes_for": "guillain_barre",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 33,
+     "FP": 13,
+     "FN": 63,
+     "TN": 174,
+     "sensitivity": 34.4,
+     "specificity": 93.0,
+     "PPV": 71.7,
+     "NPV": 73.4,
+     "LR_pos": 4.81
+    },
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 18,
+     "FP": 90,
+     "FN": 69,
+     "TN": 502,
+     "sensitivity": 20.7,
+     "specificity": 84.8,
+     "PPV": 16.7,
+     "NPV": 87.9,
+     "LR_pos": 1.38
+    },
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 7,
+     "FP": 39,
+     "FN": 37,
+     "TN": 200,
+     "sensitivity": 15.9,
+     "specificity": 83.7,
+     "PPV": 15.2,
+     "NPV": 84.4,
+     "LR_pos": 1.01
+    }
+   ]
+  },
+  {
+   "id": "distal_paraesthesia",
+   "pattern": "paresthesi|paraesthesi|tingling|numbness (?:in|of) (?:the |his |her |both )?(?:hands|feet|toes|fingers|extremities)|glove",
+   "harrison_weights": {
+    "guillain_barre": 2
+   },
+   "fitted_weights": {
+    "guillain_barre": 1.3,
+    "myasthenia_gravis": -1.07,
+    "botulism": -0.38,
+    "lambert_eaton": -1.24,
+    "periodic_paralysis": 0.35,
+    "transverse_myelitis": 1.04
+   },
+   "performance": [
+    {
+     "votes_for": "guillain_barre",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 59,
+     "FP": 28,
+     "FN": 196,
+     "TN": 396,
+     "sensitivity": 23.1,
+     "specificity": 93.4,
+     "PPV": 67.8,
+     "NPV": 66.9,
+     "LR_pos": 3.47
+    },
+    {
+     "votes_for": "guillain_barre",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 26,
+     "FP": 15,
+     "FN": 70,
+     "TN": 172,
+     "sensitivity": 27.1,
+     "specificity": 92.0,
+     "PPV": 63.4,
+     "NPV": 71.1,
+     "LR_pos": 3.31
+    }
+   ]
+  },
+  {
+   "id": "gbs_extras",
+   "pattern": "facial (?:diplegia|weakness|palsy)|bifacial|ophthalmoplegi|ataxi|back pain|dysautonom|symmetric",
+   "harrison_weights": {
+    "guillain_barre": 1
+   },
+   "fitted_weights": {
+    "guillain_barre": 0.94,
+    "myasthenia_gravis": -0.22,
+    "botulism": -0.88,
+    "lambert_eaton": -0.27,
+    "periodic_paralysis": -0.13,
+    "transverse_myelitis": 0.56
+   },
+   "performance": [
+    {
+     "votes_for": "guillain_barre",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 88,
+     "FP": 53,
+     "FN": 167,
+     "TN": 371,
+     "sensitivity": 34.5,
+     "specificity": 87.5,
+     "PPV": 62.4,
+     "NPV": 69.0,
+     "LR_pos": 2.75
+    },
+    {
+     "votes_for": "guillain_barre",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 32,
+     "FP": 21,
+     "FN": 64,
+     "TN": 166,
+     "sensitivity": 33.3,
+     "specificity": 88.8,
+     "PPV": 60.4,
+     "NPV": 72.2,
+     "LR_pos": 2.93
+    }
+   ]
+  },
+  {
+   "id": "fatigable",
+   "pattern": "fatig(?:u)?ab|worse (?:in|at|by|towards) (?:the )?(?:evening|end of the day|afternoon)|worsen\\w+ (?:in|at|by|towards|with|after|as the) (?:the )?(?:evening|end of the day|exertion|activity|day|repeated)|improv\\w+ (?:with|after) rest|fluctuat|diurnal",
+   "harrison_weights": {
+    "myasthenia_gravis": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.16,
+    "myasthenia_gravis": 1.51,
+    "botulism": -1.56,
+    "lambert_eaton": 1.74,
+    "periodic_paralysis": -0.56,
+    "transverse_myelitis": -0.96
+   },
+   "performance": [
+    {
+     "votes_for": "myasthenia_gravis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 35,
+     "FP": 9,
+     "FN": 130,
+     "TN": 505,
+     "sensitivity": 21.2,
+     "specificity": 98.2,
+     "PPV": 79.5,
+     "NPV": 79.5,
+     "LR_pos": 11.59
+    },
+    {
+     "votes_for": "myasthenia_gravis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 13,
+     "FP": 4,
+     "FN": 52,
+     "TN": 214,
+     "sensitivity": 20.0,
+     "specificity": 98.2,
+     "PPV": 76.5,
+     "NPV": 80.5,
+     "LR_pos": 9.95
+    }
+   ]
+  },
+  {
+   "id": "ocular",
+   "pattern": "ptosis|diplopia|double vision|drooping (?:of )?(?:the )?(?:eye|lid)",
+   "harrison_weights": {
+    "myasthenia_gravis": 2,
+    "botulism": 2
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.28,
+    "myasthenia_gravis": 1.71,
+    "botulism": 0.59,
+    "lambert_eaton": 0.63,
+    "periodic_paralysis": -1.65,
+    "transverse_myelitis": -1.01
+   },
+   "performance": [
+    {
+     "votes_for": "myasthenia_gravis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 88,
+     "FP": 60,
+     "FN": 77,
+     "TN": 454,
+     "sensitivity": 53.3,
+     "specificity": 88.3,
+     "PPV": 59.5,
+     "NPV": 85.5,
+     "LR_pos": 4.54
+    },
+    {
+     "votes_for": "myasthenia_gravis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 38,
+     "FP": 22,
+     "FN": 27,
+     "TN": 196,
+     "sensitivity": 58.5,
+     "specificity": 89.9,
+     "PPV": 63.3,
+     "NPV": 87.9,
+     "LR_pos": 5.68
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 19,
+     "FP": 129,
+     "FN": 57,
+     "TN": 474,
+     "sensitivity": 25.0,
+     "specificity": 78.6,
+     "PPV": 12.8,
+     "NPV": 89.3,
+     "LR_pos": 1.18
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 55,
+     "FN": 28,
+     "TN": 195,
+     "sensitivity": 15.2,
+     "specificity": 78.0,
+     "PPV": 8.3,
+     "NPV": 87.4,
+     "LR_pos": 0.73
+    }
+   ]
+  },
+  {
+   "id": "bulbar",
+   "pattern": "dysphagi|dysarthri|nasal (?:speech|voice|regurgitation)|chewing|dysphoni|bulbar|difficulty swallowing|slurred",
+   "harrison_weights": {
+    "myasthenia_gravis": 2,
+    "botulism": 2
+   },
+   "fitted_weights": {
+    "guillain_barre": 0.51,
+    "myasthenia_gravis": 0.6,
+    "botulism": 0.16,
+    "lambert_eaton": 1.32,
+    "periodic_paralysis": -1.35,
+    "transverse_myelitis": -1.25
+   },
+   "performance": [
+    {
+     "votes_for": "myasthenia_gravis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 60,
+     "FP": 91,
+     "FN": 105,
+     "TN": 423,
+     "sensitivity": 36.4,
+     "specificity": 82.3,
+     "PPV": 39.7,
+     "NPV": 80.1,
+     "LR_pos": 2.05
+    },
+    {
+     "votes_for": "myasthenia_gravis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 27,
+     "FP": 23,
+     "FN": 38,
+     "TN": 195,
+     "sensitivity": 41.5,
+     "specificity": 89.4,
+     "PPV": 54.0,
+     "NPV": 83.7,
+     "LR_pos": 3.88
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 16,
+     "FP": 135,
+     "FN": 60,
+     "TN": 468,
+     "sensitivity": 21.1,
+     "specificity": 77.6,
+     "PPV": 10.6,
+     "NPV": 88.6,
+     "LR_pos": 0.96
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 45,
+     "FN": 28,
+     "TN": 205,
+     "sensitivity": 15.2,
+     "specificity": 82.0,
+     "PPV": 10.0,
+     "NPV": 88.0,
+     "LR_pos": 0.89
+    }
+   ]
+  },
+  {
+   "id": "mg_extras",
+   "pattern": "neck (?:flexor|extensor|weakness)|head drop|normal (?:deep tendon )?reflex|reflexes were (?:normal|preserved|intact)|respiratory (?:failure|distress)|crisis|thyroid",
+   "harrison_weights": {
+    "myasthenia_gravis": 1
+   },
+   "fitted_weights": {
+    "guillain_barre": 0.11,
+    "myasthenia_gravis": 0.27,
+    "botulism": -0.28,
+    "lambert_eaton": -0.95,
+    "periodic_paralysis": 1.35,
+    "transverse_myelitis": -0.5
+   },
+   "performance": [
+    {
+     "votes_for": "myasthenia_gravis",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 42,
+     "FP": 100,
+     "FN": 123,
+     "TN": 414,
+     "sensitivity": 25.5,
+     "specificity": 80.5,
+     "PPV": 29.6,
+     "NPV": 77.1,
+     "LR_pos": 1.31
+    },
+    {
+     "votes_for": "myasthenia_gravis",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 21,
+     "FP": 34,
+     "FN": 44,
+     "TN": 184,
+     "sensitivity": 32.3,
+     "specificity": 84.4,
+     "PPV": 38.2,
+     "NPV": 80.7,
+     "LR_pos": 2.07
+    }
+   ]
+  },
+  {
+   "id": "descending",
+   "pattern": "descending",
+   "harrison_weights": {
+    "botulism": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.19,
+    "myasthenia_gravis": -0.06,
+    "botulism": 0.66,
+    "lambert_eaton": -0.18,
+    "periodic_paralysis": -0.11,
+    "transverse_myelitis": -0.13
+   },
+   "performance": [
+    {
+     "votes_for": "botulism",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 1,
+     "FP": 2,
+     "FN": 75,
+     "TN": 601,
+     "sensitivity": 1.3,
+     "specificity": 99.7,
+     "PPV": 33.3,
+     "NPV": 88.9,
+     "LR_pos": 4.71
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 1,
+     "FN": 33,
+     "TN": 249,
+     "sensitivity": 0.0,
+     "specificity": 99.6,
+     "PPV": 0.0,
+     "NPV": 88.3,
+     "LR_pos": 2.46
+    }
+   ]
+  },
+  {
+   "id": "pupils_anticholinergic",
+   "pattern": "dilated pupil|mydriasis|fixed pupil|sluggish pupil|pupils were (?:dilated|fixed|sluggish|non-?reactive)|dry mouth|xerostomia|constipation|blurred vision|urinary retention|ileus",
+   "harrison_weights": {
+    "botulism": 3,
+    "lambert_eaton": 1
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.29,
+    "myasthenia_gravis": -1.14,
+    "botulism": 1.04,
+    "lambert_eaton": -0.73,
+    "periodic_paralysis": 0.16,
+    "transverse_myelitis": 0.97
+   },
+   "performance": [
+    {
+     "votes_for": "botulism",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 13,
+     "FP": 52,
+     "FN": 63,
+     "TN": 551,
+     "sensitivity": 17.1,
+     "specificity": 91.4,
+     "PPV": 20.0,
+     "NPV": 89.7,
+     "LR_pos": 2.02
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 26,
+     "FN": 30,
+     "TN": 224,
+     "sensitivity": 9.1,
+     "specificity": 89.6,
+     "PPV": 10.3,
+     "NPV": 88.2,
+     "LR_pos": 0.98
+    },
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 1,
+     "FP": 64,
+     "FN": 8,
+     "TN": 606,
+     "sensitivity": 11.1,
+     "specificity": 90.4,
+     "PPV": 1.5,
+     "NPV": 98.7,
+     "LR_pos": 1.56
+    },
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 27,
+     "FN": 4,
+     "TN": 250,
+     "sensitivity": 33.3,
+     "specificity": 90.3,
+     "PPV": 6.9,
+     "NPV": 98.4,
+     "LR_pos": 3.61
+    }
+   ]
+  },
+  {
+   "id": "exposure",
+   "pattern": "canned|home[- ](?:canned|preserved|made)|preserved|honey|ferment|injection drug|heroin|black tar|skin popping|wound|ingest\\w+|ate |eating|meal|cosmetic|food",
+   "harrison_weights": {
+    "botulism": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.2,
+    "myasthenia_gravis": -0.58,
+    "botulism": -0.11,
+    "lambert_eaton": 0.81,
+    "periodic_paralysis": 0.4,
+    "transverse_myelitis": -0.32
+   },
+   "performance": [
+    {
+     "votes_for": "botulism",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 33,
+     "FP": 230,
+     "FN": 43,
+     "TN": 373,
+     "sensitivity": 43.4,
+     "specificity": 61.9,
+     "PPV": 12.5,
+     "NPV": 89.7,
+     "LR_pos": 1.14
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 11,
+     "FP": 95,
+     "FN": 22,
+     "TN": 155,
+     "sensitivity": 33.3,
+     "specificity": 62.0,
+     "PPV": 10.4,
+     "NPV": 87.6,
+     "LR_pos": 0.89
+    }
+   ]
+  },
+  {
+   "id": "infant",
+   "pattern": "month[- ]old|infant|poor feeding|weak cry|floppy|hypotoni",
+   "harrison_weights": {
+    "botulism": 2
+   },
+   "fitted_weights": {
+    "guillain_barre": 0.16,
+    "myasthenia_gravis": -0.73,
+    "botulism": 0.04,
+    "lambert_eaton": -0.87,
+    "periodic_paralysis": 1.64,
+    "transverse_myelitis": -0.24
+   },
+   "performance": [
+    {
+     "votes_for": "botulism",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 3,
+     "FP": 23,
+     "FN": 73,
+     "TN": 580,
+     "sensitivity": 3.9,
+     "specificity": 96.2,
+     "PPV": 11.5,
+     "NPV": 88.8,
+     "LR_pos": 1.17
+    },
+    {
+     "votes_for": "botulism",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 8,
+     "FN": 31,
+     "TN": 242,
+     "sensitivity": 6.1,
+     "specificity": 96.8,
+     "PPV": 20.0,
+     "NPV": 88.6,
+     "LR_pos": 2.17
+    }
+   ]
+  },
+  {
+   "id": "lems_pattern",
+   "pattern": "proximal (?:lower|leg)|difficulty (?:climbing|rising)|dry mouth|erectile|impoten|autonomic|improv\\w+ (?:after|with) (?:brief )?(?:exercise|exertion|contraction)|facilitation|post[- ]exercise",
+   "harrison_weights": {
+    "lambert_eaton": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.26,
+    "myasthenia_gravis": -0.14,
+    "botulism": -0.02,
+    "lambert_eaton": 0.6,
+    "periodic_paralysis": 0.9,
+    "transverse_myelitis": -1.09
+   },
+   "performance": [
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 2,
+     "FP": 31,
+     "FN": 7,
+     "TN": 639,
+     "sensitivity": 22.2,
+     "specificity": 95.4,
+     "PPV": 6.1,
+     "NPV": 98.9,
+     "LR_pos": 5.33
+    },
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 13,
+     "FN": 4,
+     "TN": 264,
+     "sensitivity": 33.3,
+     "specificity": 95.3,
+     "PPV": 13.3,
+     "NPV": 98.5,
+     "LR_pos": 7.35
+    }
+   ]
+  },
+  {
+   "id": "cancer_smoker",
+   "pattern": "small[- ]cell|lung (?:cancer|carcinoma|mass)|smok|pack[- ]year|weight loss|paraneoplastic|cough",
+   "harrison_weights": {
+    "lambert_eaton": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.17,
+    "myasthenia_gravis": 0.09,
+    "botulism": -1.15,
+    "lambert_eaton": 2.64,
+    "periodic_paralysis": -1.56,
+    "transverse_myelitis": 0.14
+   },
+   "performance": [
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 7,
+     "FP": 117,
+     "FN": 2,
+     "TN": 553,
+     "sensitivity": 77.8,
+     "specificity": 82.5,
+     "PPV": 5.6,
+     "NPV": 99.6,
+     "LR_pos": 4.28
+    },
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 44,
+     "FN": 1,
+     "TN": 233,
+     "sensitivity": 83.3,
+     "specificity": 84.1,
+     "PPV": 10.2,
+     "NPV": 99.6,
+     "LR_pos": 4.91
+    }
+   ]
+  },
+  {
+   "id": "lems_chronic",
+   "pattern": "(?:months|year) (?:history )?of (?:\\w+ ){0,3}weakness|gradual|progressive proximal|waddling",
+   "harrison_weights": {
+    "lambert_eaton": 1
+   },
+   "fitted_weights": {
+    "guillain_barre": 0.09,
+    "myasthenia_gravis": -1.3,
+    "botulism": 0.22,
+    "lambert_eaton": 1.62,
+    "periodic_paralysis": -0.52,
+    "transverse_myelitis": -0.11
+   },
+   "performance": [
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 4,
+     "FP": 72,
+     "FN": 5,
+     "TN": 598,
+     "sensitivity": 44.4,
+     "specificity": 89.3,
+     "PPV": 5.3,
+     "NPV": 99.2,
+     "LR_pos": 4.16
+    },
+    {
+     "votes_for": "lambert_eaton",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 1,
+     "FP": 28,
+     "FN": 5,
+     "TN": 249,
+     "sensitivity": 16.7,
+     "specificity": 89.9,
+     "PPV": 3.4,
+     "NPV": 98.0,
+     "LR_pos": 2.09
+    }
+   ]
+  },
+  {
+   "id": "episodic",
+   "pattern": "episod\\w+ (?:of )?(?:\\w+ ){0,3}(?:weakness|paralysis)|recurrent (?:\\w+ ){0,3}(?:weakness|paralysis)|previous (?:similar )?(?:episodes|attacks)|attacks of|similar episode",
+   "harrison_weights": {
+    "periodic_paralysis": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.35,
+    "myasthenia_gravis": -0.58,
+    "botulism": -0.01,
+    "lambert_eaton": -0.83,
+    "periodic_paralysis": 2.61,
+    "transverse_myelitis": -0.84
+   },
+   "performance": [
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 27,
+     "FP": 4,
+     "FN": 60,
+     "TN": 588,
+     "sensitivity": 31.0,
+     "specificity": 99.3,
+     "PPV": 87.1,
+     "NPV": 90.7,
+     "LR_pos": 41.18
+    },
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 7,
+     "FP": 1,
+     "FN": 32,
+     "TN": 243,
+     "sensitivity": 17.9,
+     "specificity": 99.6,
+     "PPV": 87.5,
+     "NPV": 88.4,
+     "LR_pos": 30.62
+    }
+   ]
+  },
+  {
+   "id": "pp_triggers",
+   "pattern": "(?:after|following) (?:a )?(?:heavy|large|carbohydrate|high-carb)\\w* ?(?:rich )?(?:meal|dinner)|carbohydrate|strenuous|(?:after|following) (?:\\w+ ){0,2}exercise|(?:on|upon) (?:waking|awakening)|woke up|in the (?:early )?morning|at night|alcohol",
+   "harrison_weights": {
+    "periodic_paralysis": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.42,
+    "myasthenia_gravis": -0.28,
+    "botulism": -0.33,
+    "lambert_eaton": -0.39,
+    "periodic_paralysis": 1.78,
+    "transverse_myelitis": -0.36
+   },
+   "performance": [
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 32,
+     "FP": 33,
+     "FN": 55,
+     "TN": 559,
+     "sensitivity": 36.8,
+     "specificity": 94.4,
+     "PPV": 49.2,
+     "NPV": 91.0,
+     "LR_pos": 6.54
+    },
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 20,
+     "FN": 31,
+     "TN": 224,
+     "sensitivity": 20.5,
+     "specificity": 91.8,
+     "PPV": 28.6,
+     "NPV": 87.8,
+     "LR_pos": 2.54
+    }
+   ]
+  },
+  {
+   "id": "thyrotoxic",
+   "pattern": "thyrotoxi|hyperthyroid|graves|weight loss|palpitation|tachycardi|tremor|goit",
+   "harrison_weights": {
+    "periodic_paralysis": 2
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.57,
+    "myasthenia_gravis": 0.16,
+    "botulism": 0.18,
+    "lambert_eaton": -0.92,
+    "periodic_paralysis": 1.8,
+    "transverse_myelitis": -0.65
+   },
+   "performance": [
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 36,
+     "FP": 41,
+     "FN": 51,
+     "TN": 551,
+     "sensitivity": 41.4,
+     "specificity": 93.1,
+     "PPV": 46.8,
+     "NPV": 91.5,
+     "LR_pos": 5.93
+    },
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 11,
+     "FP": 15,
+     "FN": 28,
+     "TN": 229,
+     "sensitivity": 28.2,
+     "specificity": 93.9,
+     "PPV": 42.3,
+     "NPV": 89.1,
+     "LR_pos": 4.54
+    }
+   ]
+  },
+  {
+   "id": "pp_extras",
+   "pattern": "sudden[- ]onset|unable to (?:move|stand|walk|get up)|young|asian|chinese|filipino|hispanic|family history|vomiting|diuretic|renal tubular|licorice|quadripar|tetrapar|flaccid",
+   "harrison_weights": {
+    "periodic_paralysis": 1
+   },
+   "fitted_weights": {
+    "guillain_barre": 0.33,
+    "myasthenia_gravis": -0.41,
+    "botulism": -0.34,
+    "lambert_eaton": -0.25,
+    "periodic_paralysis": 0.6,
+    "transverse_myelitis": 0.07
+   },
+   "performance": [
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 53,
+     "FP": 205,
+     "FN": 34,
+     "TN": 387,
+     "sensitivity": 60.9,
+     "specificity": 65.4,
+     "PPV": 20.5,
+     "NPV": 91.9,
+     "LR_pos": 1.75
+    },
+    {
+     "votes_for": "periodic_paralysis",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 25,
+     "FP": 69,
+     "FN": 14,
+     "TN": 175,
+     "sensitivity": 64.1,
+     "specificity": 71.7,
+     "PPV": 26.6,
+     "NPV": 92.6,
+     "LR_pos": 2.25
+    }
+   ]
+  },
+  {
+   "id": "sensory_level",
+   "pattern": "sensory level|below (?:the )?(?:level of )?(?:t\\d|c\\d|the umbilicus|the nipple|the waist)|level of t\\d|\\bt\\d{1,2} (?:level|dermatome)",
+   "harrison_weights": {
+    "transverse_myelitis": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.72,
+    "myasthenia_gravis": -0.31,
+    "botulism": -0.47,
+    "lambert_eaton": -0.33,
+    "periodic_paralysis": 0.16,
+    "transverse_myelitis": 1.65
+   },
+   "performance": [
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 15,
+     "FP": 3,
+     "FN": 72,
+     "TN": 589,
+     "sensitivity": 17.2,
+     "specificity": 99.5,
+     "PPV": 83.3,
+     "NPV": 89.1,
+     "LR_pos": 29.84
+    },
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 10,
+     "FP": 2,
+     "FN": 34,
+     "TN": 237,
+     "sensitivity": 22.7,
+     "specificity": 99.2,
+     "PPV": 83.3,
+     "NPV": 87.5,
+     "LR_pos": 22.4
+    }
+   ]
+  },
+  {
+   "id": "sphincter",
+   "pattern": "urinary retention|bladder|bowel|incontinen|unable to (?:void|urinate|pass urine)|catheter",
+   "harrison_weights": {
+    "transverse_myelitis": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": 0.2,
+    "myasthenia_gravis": 0.25,
+    "botulism": -0.81,
+    "lambert_eaton": -1.05,
+    "periodic_paralysis": -0.72,
+    "transverse_myelitis": 2.14
+   },
+   "performance": [
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 42,
+     "FP": 31,
+     "FN": 45,
+     "TN": 561,
+     "sensitivity": 48.3,
+     "specificity": 94.8,
+     "PPV": 57.5,
+     "NPV": 92.6,
+     "LR_pos": 9.09
+    },
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 16,
+     "FP": 11,
+     "FN": 28,
+     "TN": 228,
+     "sensitivity": 36.4,
+     "specificity": 95.4,
+     "PPV": 59.3,
+     "NPV": 89.1,
+     "LR_pos": 7.65
+    }
+   ]
+  },
+  {
+   "id": "umn_signs",
+   "pattern": "babinski|extensor plantar|hyperreflexi|brisk|spastic|clonus|upgoing",
+   "harrison_weights": {
+    "transverse_myelitis": 3
+   },
+   "fitted_weights": {
+    "guillain_barre": -0.46,
+    "myasthenia_gravis": -0.46,
+    "botulism": 1.06,
+    "lambert_eaton": 0.65,
+    "periodic_paralysis": -1.52,
+    "transverse_myelitis": 0.73
+   },
+   "performance": [
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 21,
+     "FP": 33,
+     "FN": 66,
+     "TN": 559,
+     "sensitivity": 24.1,
+     "specificity": 94.4,
+     "PPV": 38.9,
+     "NPV": 89.4,
+     "LR_pos": 4.32
+    },
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 7,
+     "FN": 39,
+     "TN": 232,
+     "sensitivity": 11.4,
+     "specificity": 97.1,
+     "PPV": 41.7,
+     "NPV": 85.6,
+     "LR_pos": 3.91
+    }
+   ]
+  },
+  {
+   "id": "paraparesis",
+   "pattern": "paraparesis|paraplegi|both (?:legs|lower)|bilateral (?:leg|lower)|lower (?:limb|extremit)\\w* weakness|band[- ]like|girdle",
+   "harrison_weights": {
+    "transverse_myelitis": 2,
+    "guillain_barre": 1
+   },
+   "fitted_weights": {
+    "guillain_barre": 0.19,
+    "myasthenia_gravis": -1.09,
+    "botulism": -0.93,
+    "lambert_eaton": 0.57,
+    "periodic_paralysis": 0.47,
+    "transverse_myelitis": 0.79
+   },
+   "performance": [
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 43,
+     "FP": 113,
+     "FN": 44,
+     "TN": 479,
+     "sensitivity": 49.4,
+     "specificity": 80.9,
+     "PPV": 27.6,
+     "NPV": 91.6,
+     "LR_pos": 2.58
+    },
+    {
+     "votes_for": "transverse_myelitis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 13,
+     "FP": 43,
+     "FN": 31,
+     "TN": 196,
+     "sensitivity": 29.5,
+     "specificity": 82.0,
+     "PPV": 23.2,
+     "NPV": 86.3,
+     "LR_pos": 1.66
+    },
+    {
+     "votes_for": "guillain_barre",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 76,
+     "FP": 80,
+     "FN": 179,
+     "TN": 344,
+     "sensitivity": 29.8,
+     "specificity": 81.1,
+     "PPV": 48.7,
+     "NPV": 65.8,
+     "LR_pos": 1.58
+    },
+    {
+     "votes_for": "guillain_barre",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 31,
+     "FP": 25,
+     "FN": 65,
+     "TN": 162,
+     "sensitivity": 32.3,
+     "specificity": 86.6,
+     "PPV": 55.4,
+     "NPV": 71.4,
+     "LR_pos": 2.39
+    }
+   ]
+  }
+ ],
+ "decision": "v1: add harrison_weights of every rule whose pattern is present and not negated; highest total wins; ties go to the commoner diagnosis; zero total = no call. v2: logistic model in models_v2.json over rules plus mined markers.",
+ "test_results": {
+  "title": "Acute or subacute generalised weakness: GBS, myasthenia, botulism, Lambert-Eaton, periodic paralysis or myelitis",
+  "source": "Harrison 21e Ch 446 (GBS), Ch 447 (myasthenia gravis and other NMJ disorders), Ch 449 (periodic paralysis), Ch 442 (acute myelopathy)",
+  "n_train": 679,
+  "train_counts": {
+   "myasthenia_gravis": 165,
+   "periodic_paralysis": 87,
+   "guillain_barre": 255,
+   "botulism": 76,
+   "transverse_myelitis": 87,
+   "lambert_eaton": 9
+  },
+  "n_mined_markers": 514,
+  "v1_harrison_rules": {
+   "pmc_heldout": {
+    "n": 283,
+    "no_call": 20,
+    "accuracy": 45.6,
+    "classes": {
+     "guillain_barre": {
+      "n": 96,
+      "TP": 53,
+      "FP": 20,
+      "FN": 43,
+      "TN": 167,
+      "sensitivity": 55.2,
+      "sens_CI95": [
+       45.3,
+       64.8
+      ],
+      "specificity": 89.3,
+      "spec_CI95": [
+       84.1,
+       93.0
+      ],
+      "PPV": 72.6,
+      "PPV_CI95": [
+       61.4,
+       81.5
+      ],
+      "NPV": 79.5,
+      "NPV_CI95": [
+       73.6,
+       84.4
+      ]
+     },
+     "myasthenia_gravis": {
+      "n": 65,
+      "TP": 29,
+      "FP": 9,
+      "FN": 36,
+      "TN": 209,
+      "sensitivity": 44.6,
+      "sens_CI95": [
+       33.2,
+       56.7
+      ],
+      "specificity": 95.9,
+      "spec_CI95": [
+       92.3,
+       97.8
+      ],
+      "PPV": 76.3,
+      "PPV_CI95": [
+       60.8,
+       87.0
+      ],
+      "NPV": 85.3,
+      "NPV_CI95": [
+       80.3,
+       89.2
+      ]
+     },
+     "botulism": {
+      "n": 33,
+      "TP": 9,
+      "FP": 60,
+      "FN": 24,
+      "TN": 190,
+      "sensitivity": 27.3,
+      "sens_CI95": [
+       15.1,
+       44.2
+      ],
+      "specificity": 76.0,
+      "spec_CI95": [
+       70.3,
+       80.9
+      ],
+      "PPV": 13.0,
+      "PPV_CI95": [
+       7.0,
+       23.0
+      ],
+      "NPV": 88.8,
+      "NPV_CI95": [
+       83.9,
+       92.3
+      ]
+     },
+     "lambert_eaton": {
+      "n": 6,
+      "TP": 2,
+      "FP": 17,
+      "FN": 4,
+      "TN": 260,
+      "sensitivity": 33.3,
+      "sens_CI95": [
+       9.7,
+       70.0
+      ],
+      "specificity": 93.9,
+      "spec_CI95": [
+       90.4,
+       96.1
+      ],
+      "PPV": 10.5,
+      "PPV_CI95": [
+       2.9,
+       31.4
+      ],
+      "NPV": 98.5,
+      "NPV_CI95": [
+       96.2,
+       99.4
+      ]
+     },
+     "periodic_paralysis": {
+      "n": 39,
+      "TP": 18,
+      "FP": 16,
+      "FN": 21,
+      "TN": 228,
+      "sensitivity": 46.2,
+      "sens_CI95": [
+       31.6,
+       61.4
+      ],
+      "specificity": 93.4,
+      "spec_CI95": [
+       89.6,
+       95.9
+      ],
+      "PPV": 52.9,
+      "PPV_CI95": [
+       36.7,
+       68.5
+      ],
+      "NPV": 91.6,
+      "NPV_CI95": [
+       87.5,
+       94.4
+      ]
+     },
+     "transverse_myelitis": {
+      "n": 44,
+      "TP": 18,
+      "FP": 12,
+      "FN": 26,
+      "TN": 227,
+      "sensitivity": 40.9,
+      "sens_CI95": [
+       27.7,
+       55.6
+      ],
+      "specificity": 95.0,
+      "spec_CI95": [
+       91.4,
+       97.1
+      ],
+      "PPV": 60.0,
+      "PPV_CI95": [
+       42.3,
+       75.4
+      ],
+      "NPV": 89.7,
+      "NPV_CI95": [
+       85.4,
+       92.9
+      ]
+     }
+    },
+    "macro_sensitivity": 41.2
+   },
+   "medqa": {
+    "n": 7,
+    "no_call": 0,
+    "accuracy": 28.6,
+    "classes": {
+     "guillain_barre": {
+      "n": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 2,
+      "TN": 5,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       65.8
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       56.6,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 71.4,
+      "NPV_CI95": [
+       35.9,
+       91.8
+      ]
+     },
+     "myasthenia_gravis": {
+      "n": 4,
+      "TP": 1,
+      "FP": 0,
+      "FN": 3,
+      "TN": 3,
+      "sensitivity": 25.0,
+      "sens_CI95": [
+       4.6,
+       69.9
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       43.8,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 50.0,
+      "NPV_CI95": [
+       18.8,
+       81.2
+      ]
+     },
+     "botulism": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 85.7,
+      "spec_CI95": [
+       48.7,
+       97.4
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     },
+     "lambert_eaton": {
+      "n": 1,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       20.7,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     },
+     "periodic_paralysis": {
+      "n": 0,
+      "TP": 0,
+      "FP": 2,
+      "FN": 0,
+      "TN": 5,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 71.4,
+      "spec_CI95": [
+       35.9,
+       91.8
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       65.8
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       56.6,
+       100.0
+      ]
+     },
+     "transverse_myelitis": {
+      "n": 0,
+      "TP": 0,
+      "FP": 2,
+      "FN": 0,
+      "TN": 5,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 71.4,
+      "spec_CI95": [
+       35.9,
+       91.8
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       65.8
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       56.6,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 41.7
+   },
+   "pmc_train": {
+    "n": 679,
+    "no_call": 33,
+    "accuracy": 51.1,
+    "classes": {
+     "guillain_barre": {
+      "n": 255,
+      "TP": 132,
+      "FP": 38,
+      "FN": 123,
+      "TN": 386,
+      "sensitivity": 51.8,
+      "sens_CI95": [
+       45.7,
+       57.8
+      ],
+      "specificity": 91.0,
+      "spec_CI95": [
+       87.9,
+       93.4
+      ],
+      "PPV": 77.6,
+      "PPV_CI95": [
+       70.8,
+       83.3
+      ],
+      "NPV": 75.8,
+      "NPV_CI95": [
+       71.9,
+       79.4
+      ]
+     },
+     "myasthenia_gravis": {
+      "n": 165,
+      "TP": 81,
+      "FP": 16,
+      "FN": 84,
+      "TN": 498,
+      "sensitivity": 49.1,
+      "sens_CI95": [
+       41.6,
+       56.7
+      ],
+      "specificity": 96.9,
+      "spec_CI95": [
+       95.0,
+       98.1
+      ],
+      "PPV": 83.5,
+      "PPV_CI95": [
+       74.9,
+       89.6
+      ],
+      "NPV": 85.6,
+      "NPV_CI95": [
+       82.5,
+       88.2
+      ]
+     },
+     "botulism": {
+      "n": 76,
+      "TP": 34,
+      "FP": 137,
+      "FN": 42,
+      "TN": 466,
+      "sensitivity": 44.7,
+      "sens_CI95": [
+       34.1,
+       55.9
+      ],
+      "specificity": 77.3,
+      "spec_CI95": [
+       73.8,
+       80.4
+      ],
+      "PPV": 19.9,
+      "PPV_CI95": [
+       14.6,
+       26.5
+      ],
+      "NPV": 91.7,
+      "NPV_CI95": [
+       89.0,
+       93.8
+      ]
+     },
+     "lambert_eaton": {
+      "n": 9,
+      "TP": 3,
+      "FP": 41,
+      "FN": 6,
+      "TN": 629,
+      "sensitivity": 33.3,
+      "sens_CI95": [
+       12.1,
+       64.6
+      ],
+      "specificity": 93.9,
+      "spec_CI95": [
+       91.8,
+       95.5
+      ],
+      "PPV": 6.8,
+      "PPV_CI95": [
+       2.3,
+       18.2
+      ],
+      "NPV": 99.1,
+      "NPV_CI95": [
+       98.0,
+       99.6
+      ]
+     },
+     "periodic_paralysis": {
+      "n": 87,
+      "TP": 53,
+      "FP": 32,
+      "FN": 34,
+      "TN": 560,
+      "sensitivity": 60.9,
+      "sens_CI95": [
+       50.4,
+       70.5
+      ],
+      "specificity": 94.6,
+      "spec_CI95": [
+       92.5,
+       96.1
+      ],
+      "PPV": 62.4,
+      "PPV_CI95": [
+       51.7,
+       71.9
+      ],
+      "NPV": 94.3,
+      "NPV_CI95": [
+       92.1,
+       95.9
+      ]
+     },
+     "transverse_myelitis": {
+      "n": 87,
+      "TP": 44,
+      "FP": 35,
+      "FN": 43,
+      "TN": 557,
+      "sensitivity": 50.6,
+      "sens_CI95": [
+       40.3,
+       60.8
+      ],
+      "specificity": 94.1,
+      "spec_CI95": [
+       91.9,
+       95.7
+      ],
+      "PPV": 55.7,
+      "PPV_CI95": [
+       44.7,
+       66.1
+      ],
+      "NPV": 92.8,
+      "NPV_CI95": [
+       90.5,
+       94.6
+      ]
+     }
+    },
+    "macro_sensitivity": 48.4
+   }
+  },
+  "v1b_harrison_rules_reweighted": {
+   "pmc_heldout": {
+    "n": 283,
+    "no_call": 0,
+    "accuracy": 53.0,
+    "classes": {
+     "guillain_barre": {
+      "n": 96,
+      "TP": 55,
+      "FP": 18,
+      "FN": 41,
+      "TN": 169,
+      "sensitivity": 57.3,
+      "sens_CI95": [
+       47.3,
+       66.7
+      ],
+      "specificity": 90.4,
+      "spec_CI95": [
+       85.3,
+       93.8
+      ],
+      "PPV": 75.3,
+      "PPV_CI95": [
+       64.4,
+       83.8
+      ],
+      "NPV": 80.5,
+      "NPV_CI95": [
+       74.6,
+       85.3
+      ]
+     },
+     "myasthenia_gravis": {
+      "n": 65,
+      "TP": 33,
+      "FP": 13,
+      "FN": 32,
+      "TN": 205,
+      "sensitivity": 50.8,
+      "sens_CI95": [
+       38.9,
+       62.5
+      ],
+      "specificity": 94.0,
+      "spec_CI95": [
+       90.1,
+       96.5
+      ],
+      "PPV": 71.7,
+      "PPV_CI95": [
+       57.5,
+       82.7
+      ],
+      "NPV": 86.5,
+      "NPV_CI95": [
+       81.6,
+       90.3
+      ]
+     },
+     "botulism": {
+      "n": 33,
+      "TP": 16,
+      "FP": 37,
+      "FN": 17,
+      "TN": 213,
+      "sensitivity": 48.5,
+      "sens_CI95": [
+       32.5,
+       64.8
+      ],
+      "specificity": 85.2,
+      "spec_CI95": [
+       80.3,
+       89.1
+      ],
+      "PPV": 30.2,
+      "PPV_CI95": [
+       19.5,
+       43.5
+      ],
+      "NPV": 92.6,
+      "NPV_CI95": [
+       88.5,
+       95.3
+      ]
+     },
+     "lambert_eaton": {
+      "n": 6,
+      "TP": 3,
+      "FP": 20,
+      "FN": 3,
+      "TN": 257,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       18.8,
+       81.2
+      ],
+      "specificity": 92.8,
+      "spec_CI95": [
+       89.1,
+       95.3
+      ],
+      "PPV": 13.0,
+      "PPV_CI95": [
+       4.5,
+       32.1
+      ],
+      "NPV": 98.8,
+      "NPV_CI95": [
+       96.7,
+       99.6
+      ]
+     },
+     "periodic_paralysis": {
+      "n": 39,
+      "TP": 20,
+      "FP": 25,
+      "FN": 19,
+      "TN": 219,
+      "sensitivity": 51.3,
+      "sens_CI95": [
+       36.2,
+       66.1
+      ],
+      "specificity": 89.8,
+      "spec_CI95": [
+       85.3,
+       93.0
+      ],
+      "PPV": 44.4,
+      "PPV_CI95": [
+       30.9,
+       58.8
+      ],
+      "NPV": 92.0,
+      "NPV_CI95": [
+       87.9,
+       94.8
+      ]
+     },
+     "transverse_myelitis": {
+      "n": 44,
+      "TP": 23,
+      "FP": 20,
+      "FN": 21,
+      "TN": 219,
+      "sensitivity": 52.3,
+      "sens_CI95": [
+       37.9,
+       66.2
+      ],
+      "specificity": 91.6,
+      "spec_CI95": [
+       87.4,
+       94.5
+      ],
+      "PPV": 53.5,
+      "PPV_CI95": [
+       38.9,
+       67.5
+      ],
+      "NPV": 91.2,
+      "NPV_CI95": [
+       87.0,
+       94.2
+      ]
+     }
+    },
+    "macro_sensitivity": 51.7
+   },
+   "medqa": {
+    "n": 7,
+    "no_call": 0,
+    "accuracy": 28.6,
+    "classes": {
+     "guillain_barre": {
+      "n": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 2,
+      "TN": 5,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       65.8
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       56.6,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 71.4,
+      "NPV_CI95": [
+       35.9,
+       91.8
+      ]
+     },
+     "myasthenia_gravis": {
+      "n": 4,
+      "TP": 2,
+      "FP": 0,
+      "FN": 2,
+      "TN": 3,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       15.0,
+       85.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       43.8,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       34.2,
+       100.0
+      ],
+      "NPV": 60.0,
+      "NPV_CI95": [
+       23.1,
+       88.2
+      ]
+     },
+     "botulism": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 85.7,
+      "spec_CI95": [
+       48.7,
+       97.4
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     },
+     "lambert_eaton": {
+      "n": 1,
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 6,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       79.3
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 85.7,
+      "NPV_CI95": [
+       48.7,
+       97.4
+      ]
+     },
+     "periodic_paralysis": {
+      "n": 0,
+      "TP": 0,
+      "FP": 2,
+      "FN": 0,
+      "TN": 5,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 71.4,
+      "spec_CI95": [
+       35.9,
+       91.8
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       65.8
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       56.6,
+       100.0
+      ]
+     },
+     "transverse_myelitis": {
+      "n": 0,
+      "TP": 0,
+      "FP": 2,
+      "FN": 0,
+      "TN": 5,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 71.4,
+      "spec_CI95": [
+       35.9,
+       91.8
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       65.8
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       56.6,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 16.7
+   }
+  },
+  "v2_data_tuned": {
+   "pmc_heldout": {
+    "n": 283,
+    "no_call": 0,
+    "accuracy": 68.2,
+    "classes": {
+     "guillain_barre": {
+      "n": 96,
+      "TP": 70,
+      "FP": 18,
+      "FN": 26,
+      "TN": 169,
+      "sensitivity": 72.9,
+      "sens_CI95": [
+       63.3,
+       80.8
+      ],
+      "specificity": 90.4,
+      "spec_CI95": [
+       85.3,
+       93.8
+      ],
+      "PPV": 79.5,
+      "PPV_CI95": [
+       70.0,
+       86.7
+      ],
+      "NPV": 86.7,
+      "NPV_CI95": [
+       81.2,
+       90.7
+      ]
+     },
+     "myasthenia_gravis": {
+      "n": 65,
+      "TP": 45,
+      "FP": 30,
+      "FN": 20,
+      "TN": 188,
+      "sensitivity": 69.2,
+      "sens_CI95": [
+       57.2,
+       79.1
+      ],
+      "specificity": 86.2,
+      "spec_CI95": [
+       81.0,
+       90.2
+      ],
+      "PPV": 60.0,
+      "PPV_CI95": [
+       48.7,
+       70.3
+      ],
+      "NPV": 90.4,
+      "NPV_CI95": [
+       85.6,
+       93.7
+      ]
+     },
+     "botulism": {
+      "n": 33,
+      "TP": 20,
+      "FP": 12,
+      "FN": 13,
+      "TN": 238,
+      "sensitivity": 60.6,
+      "sens_CI95": [
+       43.7,
+       75.3
+      ],
+      "specificity": 95.2,
+      "spec_CI95": [
+       91.8,
+       97.2
+      ],
+      "PPV": 62.5,
+      "PPV_CI95": [
+       45.3,
+       77.1
+      ],
+      "NPV": 94.8,
+      "NPV_CI95": [
+       91.3,
+       96.9
+      ]
+     },
+     "lambert_eaton": {
+      "n": 6,
+      "TP": 2,
+      "FP": 1,
+      "FN": 4,
+      "TN": 276,
+      "sensitivity": 33.3,
+      "sens_CI95": [
+       9.7,
+       70.0
+      ],
+      "specificity": 99.6,
+      "spec_CI95": [
+       98.0,
+       99.9
+      ],
+      "PPV": 66.7,
+      "PPV_CI95": [
+       20.8,
+       93.9
+      ],
+      "NPV": 98.6,
+      "NPV_CI95": [
+       96.4,
+       99.4
+      ]
+     },
+     "periodic_paralysis": {
+      "n": 39,
+      "TP": 29,
+      "FP": 12,
+      "FN": 10,
+      "TN": 232,
+      "sensitivity": 74.4,
+      "sens_CI95": [
+       58.9,
+       85.4
+      ],
+      "specificity": 95.1,
+      "spec_CI95": [
+       91.6,
+       97.2
+      ],
+      "PPV": 70.7,
+      "PPV_CI95": [
+       55.5,
+       82.4
+      ],
+      "NPV": 95.9,
+      "NPV_CI95": [
+       92.6,
+       97.7
+      ]
+     },
+     "transverse_myelitis": {
+      "n": 44,
+      "TP": 27,
+      "FP": 17,
+      "FN": 17,
+      "TN": 222,
+      "sensitivity": 61.4,
+      "sens_CI95": [
+       46.6,
+       74.3
+      ],
+      "specificity": 92.9,
+      "spec_CI95": [
+       88.9,
+       95.5
+      ],
+      "PPV": 61.4,
+      "PPV_CI95": [
+       46.6,
+       74.3
+      ],
+      "NPV": 92.9,
+      "NPV_CI95": [
+       88.9,
+       95.5
+      ]
+     }
+    },
+    "macro_sensitivity": 62.0
+   },
+   "medqa": {
+    "n": 7,
+    "no_call": 0,
+    "accuracy": 42.9,
+    "classes": {
+     "guillain_barre": {
+      "n": 2,
+      "TP": 1,
+      "FP": 0,
+      "FN": 1,
+      "TN": 5,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       9.5,
+       90.5
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       56.6,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 83.3,
+      "NPV_CI95": [
+       43.6,
+       97.0
+      ]
+     },
+     "myasthenia_gravis": {
+      "n": 4,
+      "TP": 2,
+      "FP": 1,
+      "FN": 2,
+      "TN": 2,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       15.0,
+       85.0
+      ],
+      "specificity": 66.7,
+      "spec_CI95": [
+       20.8,
+       93.9
+      ],
+      "PPV": 66.7,
+      "PPV_CI95": [
+       20.8,
+       93.9
+      ],
+      "NPV": 50.0,
+      "NPV_CI95": [
+       15.0,
+       85.0
+      ]
+     },
+     "botulism": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 85.7,
+      "spec_CI95": [
+       48.7,
+       97.4
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     },
+     "lambert_eaton": {
+      "n": 1,
+      "TP": 0,
+      "FP": 0,
+      "FN": 1,
+      "TN": 6,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       79.3
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 85.7,
+      "NPV_CI95": [
+       48.7,
+       97.4
+      ]
+     },
+     "periodic_paralysis": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 85.7,
+      "spec_CI95": [
+       48.7,
+       97.4
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     },
+     "transverse_myelitis": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 6,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 85.7,
+      "spec_CI95": [
+       48.7,
+       97.4
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       61.0,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 33.3
+   }
+  }
+ },
+ "top_mined_markers": {
+  "guillain_barre": [
+   {
+    "marker": "RULE:areflexia",
+    "weight": 0.61
+   },
+   {
+    "marker": "RULE:antecedent_infection",
+    "weight": 0.6
+   },
+   {
+    "marker": "absent",
+    "weight": 0.44,
+    "TP": 70,
+    "FP": 29,
+    "sens": 27.5,
+    "PPV": 70.7,
+    "LR_pos": 3.97
+   },
+   {
+    "marker": "RULE:distal_paraesthesia",
+    "weight": 0.44
+   },
+   {
+    "marker": "ataxia",
+    "weight": 0.43,
+    "TP": 25,
+    "FP": 0,
+    "sens": 9.8,
+    "PPV": 100.0,
+    "LR_pos": 84.67
+   },
+   {
+    "marker": "infection",
+    "weight": 0.43,
+    "TP": 55,
+    "FP": 27,
+    "sens": 21.6,
+    "PPV": 67.1,
+    "LR_pos": 3.35
+   },
+   {
+    "marker": "distal",
+    "weight": 0.42,
+    "TP": 64,
+    "FP": 36,
+    "sens": 25.1,
+    "PPV": 64.0,
+    "LR_pos": 2.93
+   },
+   {
+    "marker": "difficulty walking",
+    "weight": 0.41,
+    "TP": 24,
+    "FP": 2,
+    "sens": 9.4,
+    "PPV": 92.3,
+    "LR_pos": 16.27
+   },
+   {
+    "marker": "RULE:gbs_extras",
+    "weight": 0.38
+   },
+   {
+    "marker": "walking",
+    "weight": 0.36,
+    "TP": 35,
+    "FP": 18,
+    "sens": 13.7,
+    "PPV": 66.0,
+    "LR_pos": 3.19
+   },
+   {
+    "marker": "areflexia",
+    "weight": 0.34,
+    "TP": 36,
+    "FP": 7,
+    "sens": 14.1,
+    "PPV": 83.7,
+    "LR_pos": 8.08
+   },
+   {
+    "marker": "ascending",
+    "weight": 0.33,
+    "TP": 35,
+    "FP": 4,
+    "sens": 13.7,
+    "PPV": 89.7,
+    "LR_pos": 13.1
+   },
+   {
+    "marker": "numbness",
+    "weight": 0.33,
+    "TP": 62,
+    "FP": 32,
+    "sens": 24.3,
+    "PPV": 66.0,
+    "LR_pos": 3.19
+   },
+   {
+    "marker": "RULE:ascending",
+    "weight": 0.33
+   },
+   {
+    "marker": "ncs",
+    "weight": 0.32,
+    "TP": 17,
+    "FP": 1,
+    "sens": 6.7,
+    "PPV": 94.4,
+    "LR_pos": 19.37
+   },
+   {
+    "marker": "gait",
+    "weight": 0.31,
+    "TP": 36,
+    "FP": 23,
+    "sens": 14.1,
+    "PPV": 61.0,
+    "LR_pos": 2.58
+   },
+   {
+    "marker": "dtrs",
+    "weight": 0.29,
+    "TP": 8,
+    "FP": 2,
+    "sens": 3.1,
+    "PPV": 80.0,
+    "LR_pos": 5.64
+   },
+   {
+    "marker": "involvement",
+    "weight": 0.28,
+    "TP": 32,
+    "FP": 19,
+    "sens": 12.5,
+    "PPV": 62.7,
+    "LR_pos": 2.77
+   },
+   {
+    "marker": "facial",
+    "weight": 0.27,
+    "TP": 63,
+    "FP": 38,
+    "sens": 24.7,
+    "PPV": 62.4,
+    "LR_pos": 2.74
+   },
+   {
+    "marker": "gastrointestinal",
+    "weight": 0.27,
+    "TP": 23,
+    "FP": 12,
+    "sens": 9.0,
+    "PPV": 65.7,
+    "LR_pos": 3.12
+   },
+   {
+    "marker": "RULE:bulbar",
+    "weight": 0.25
+   },
+   {
+    "marker": "pupils",
+    "weight": 0.25,
+    "TP": 14,
+    "FP": 8,
+    "sens": 5.5,
+    "PPV": 63.6,
+    "LR_pos": 2.83
+   },
+   {
+    "marker": "fever",
+    "weight": 0.24
+   },
+   {
+    "marker": "RULE:pp_extras",
+    "weight": 0.24
+   },
+   {
+    "marker": "hyperlipidemia",
+    "weight": 0.23,
+    "TP": 8,
+    "FP": 5,
+    "sens": 3.1,
+    "PPV": 61.5,
+    "LR_pos": 2.57
+   }
+  ],
+  "myasthenia_gravis": [
+   {
+    "marker": "ptosis",
+    "weight": 0.73,
+    "TP": 78,
+    "FP": 34,
+    "sens": 47.3,
+    "PPV": 69.6,
+    "LR_pos": 7.06
+   },
+   {
+    "marker": "fatigue",
+    "weight": 0.62,
+    "TP": 38,
+    "FP": 25,
+    "sens": 23.0,
+    "PPV": 60.3,
+    "LR_pos": 4.68
+   },
+   {
+    "marker": "RULE:ocular",
+    "weight": 0.52
+   },
+   {
+    "marker": "RULE:fatigable",
+    "weight": 0.47
+   },
+   {
+    "marker": "RULE:bulbar",
+    "weight": 0.42
+   },
+   {
+    "marker": "neuromuscular",
+    "weight": 0.41,
+    "TP": 14,
+    "FP": 4,
+    "sens": 8.5,
+    "PPV": 77.8,
+    "LR_pos": 10.0
+   },
+   {
+    "marker": "diplopia",
+    "weight": 0.35,
+    "TP": 48,
+    "FP": 36,
+    "sens": 29.1,
+    "PPV": 57.1,
+    "LR_pos": 4.12
+   },
+   {
+    "marker": "dyspnea",
+    "weight": 0.32,
+    "TP": 26,
+    "FP": 29,
+    "sens": 15.8,
+    "PPV": 47.3,
+    "LR_pos": 2.79
+   },
+   {
+    "marker": "dysphonia",
+    "weight": 0.3,
+    "TP": 10,
+    "FP": 9,
+    "sens": 6.1,
+    "PPV": 52.6,
+    "LR_pos": 3.43
+   },
+   {
+    "marker": "swallowing",
+    "weight": 0.29,
+    "TP": 25,
+    "FP": 30,
+    "sens": 15.2,
+    "PPV": 45.5,
+    "LR_pos": 2.59
+   },
+   {
+    "marker": "pleural",
+    "weight": 0.28,
+    "TP": 8,
+    "FP": 1,
+    "sens": 4.8,
+    "PPV": 88.9,
+    "LR_pos": 17.58
+   },
+   {
+    "marker": "weight loss",
+    "weight": 0.28
+   },
+   {
+    "marker": "drooping",
+    "weight": 0.27,
+    "TP": 9,
+    "FP": 4,
+    "sens": 5.5,
+    "PPV": 69.2,
+    "LR_pos": 6.55
+   },
+   {
+    "marker": "monitoring",
+    "weight": 0.26,
+    "TP": 8,
+    "FP": 8,
+    "sens": 4.8,
+    "PPV": 50.0,
+    "LR_pos": 3.1
+   },
+   {
+    "marker": "auscultation",
+    "weight": 0.26,
+    "TP": 7,
+    "FP": 5,
+    "sens": 4.2,
+    "PPV": 58.3,
+    "LR_pos": 4.23
+   },
+   {
+    "marker": "consisted",
+    "weight": 0.25,
+    "TP": 6,
+    "FP": 4,
+    "sens": 3.6,
+    "PPV": 60.0,
+    "LR_pos": 4.48
+   },
+   {
+    "marker": "mgfa",
+    "weight": 0.25,
+    "TP": 10,
+    "FP": 0,
+    "sens": 6.1,
+    "PPV": 100.0,
+    "LR_pos": 65.15
+   },
+   {
+    "marker": "testing",
+    "weight": 0.24,
+    "TP": 16,
+    "FP": 19,
+    "sens": 9.7,
+    "PPV": 45.7,
+    "LR_pos": 2.63
+   },
+   {
+    "marker": "bulbar symptoms",
+    "weight": 0.24,
+    "TP": 10,
+    "FP": 5,
+    "sens": 6.1,
+    "PPV": 66.7,
+    "LR_pos": 5.92
+   },
+   {
+    "marker": "mycophenolate",
+    "weight": 0.24,
+    "TP": 7,
+    "FP": 3,
+    "sens": 4.2,
+    "PPV": 70.0,
+    "LR_pos": 6.65
+   },
+   {
+    "marker": "nmol",
+    "weight": 0.23,
+    "TP": 11,
+    "FP": 5,
+    "sens": 6.7,
+    "PPV": 68.8,
+    "LR_pos": 6.49
+   },
+   {
+    "marker": "heart",
+    "weight": 0.23
+   },
+   {
+    "marker": "class",
+    "weight": 0.23,
+    "TP": 10,
+    "FP": 1,
+    "sens": 6.1,
+    "PPV": 90.9,
+    "LR_pos": 21.72
+   },
+   {
+    "marker": "difficulty swallowing",
+    "weight": 0.23,
+    "TP": 16,
+    "FP": 16,
+    "sens": 9.7,
+    "PPV": 50.0,
+    "LR_pos": 3.1
+   },
+   {
+    "marker": "fatigability",
+    "weight": 0.23,
+    "TP": 16,
+    "FP": 4,
+    "sens": 9.7,
+    "PPV": 80.0,
+    "LR_pos": 11.38
+   }
+  ],
+  "botulism": [
+   {
+    "marker": "injection",
+    "weight": 0.72,
+    "TP": 24,
+    "FP": 9,
+    "sens": 31.6,
+    "PPV": 72.7,
+    "LR_pos": 20.23
+   },
+   {
+    "marker": "hours",
+    "weight": 0.58,
+    "TP": 17,
+    "FP": 52,
+    "sens": 22.4,
+    "PPV": 24.6,
+    "LR_pos": 2.61
+   },
+   {
+    "marker": "secondary",
+    "weight": 0.57,
+    "TP": 12,
+    "FP": 14,
+    "sens": 15.8,
+    "PPV": 46.2,
+    "LR_pos": 6.76
+   },
+   {
+    "marker": "injected",
+    "weight": 0.56,
+    "TP": 14,
+    "FP": 1,
+    "sens": 18.4,
+    "PPV": 93.3,
+    "LR_pos": 75.83
+   },
+   {
+    "marker": "injections",
+    "weight": 0.49,
+    "TP": 16,
+    "FP": 2,
+    "sens": 21.1,
+    "PPV": 88.9,
+    "LR_pos": 51.77
+   },
+   {
+    "marker": "including",
+    "weight": 0.44,
+    "TP": 19,
+    "FP": 58,
+    "sens": 25.0,
+    "PPV": 24.7,
+    "LR_pos": 2.61
+   },
+   {
+    "marker": "sleep",
+    "weight": 0.44,
+    "TP": 6,
+    "FP": 6,
+    "sens": 7.9,
+    "PPV": 50.0,
+    "LR_pos": 7.84
+   },
+   {
+    "marker": "minutes",
+    "weight": 0.42,
+    "TP": 9,
+    "FP": 16,
+    "sens": 11.8,
+    "PPV": 36.0,
+    "LR_pos": 4.52
+   },
+   {
+    "marker": "extension",
+    "weight": 0.4,
+    "TP": 8,
+    "FP": 18,
+    "sens": 10.5,
+    "PPV": 30.8,
+    "LR_pos": 3.6
+   },
+   {
+    "marker": "food",
+    "weight": 0.4,
+    "TP": 6,
+    "FP": 11,
+    "sens": 7.9,
+    "PPV": 35.3,
+    "LR_pos": 4.43
+   },
+   {
+    "marker": "RULE:pupils_anticholinergic",
+    "weight": 0.39
+   },
+   {
+    "marker": "posterior",
+    "weight": 0.39,
+    "TP": 6,
+    "FP": 11,
+    "sens": 7.9,
+    "PPV": 35.3,
+    "LR_pos": 4.43
+   },
+   {
+    "marker": "additional",
+    "weight": 0.37,
+    "TP": 7,
+    "FP": 7,
+    "sens": 9.2,
+    "PPV": 50.0,
+    "LR_pos": 7.84
+   },
+   {
+    "marker": "needle",
+    "weight": 0.35,
+    "TP": 6,
+    "FP": 4,
+    "sens": 7.9,
+    "PPV": 60.0,
+    "LR_pos": 11.33
+   },
+   {
+    "marker": "hand",
+    "weight": 0.33,
+    "TP": 12,
+    "FP": 24,
+    "sens": 15.8,
+    "PPV": 33.3,
+    "LR_pos": 4.0
+   },
+   {
+    "marker": "took",
+    "weight": 0.33
+   },
+   {
+    "marker": "total",
+    "weight": 0.32,
+    "TP": 12,
+    "FP": 32,
+    "sens": 15.8,
+    "PPV": 27.3,
+    "LR_pos": 3.02
+   },
+   {
+    "marker": "excluded",
+    "weight": 0.32,
+    "TP": 5,
+    "FP": 4,
+    "sens": 6.6,
+    "PPV": 55.6,
+    "LR_pos": 9.59
+   },
+   {
+    "marker": "fingers",
+    "weight": 0.31,
+    "TP": 8,
+    "FP": 13,
+    "sens": 10.5,
+    "PPV": 38.1,
+    "LR_pos": 4.94
+   },
+   {
+    "marker": "movement",
+    "weight": 0.31,
+    "TP": 11,
+    "FP": 29,
+    "sens": 14.5,
+    "PPV": 27.5,
+    "LR_pos": 3.06
+   },
+   {
+    "marker": "gland",
+    "weight": 0.31,
+    "TP": 5,
+    "FP": 9,
+    "sens": 6.6,
+    "PPV": 35.7,
+    "LR_pos": 4.54
+   },
+   {
+    "marker": "muscles",
+    "weight": 0.3
+   },
+   {
+    "marker": "right hand",
+    "weight": 0.3,
+    "TP": 6,
+    "FP": 2,
+    "sens": 7.9,
+    "PPV": 75.0,
+    "LR_pos": 20.39
+   },
+   {
+    "marker": "seen",
+    "weight": 0.29,
+    "TP": 9,
+    "FP": 24,
+    "sens": 11.8,
+    "PPV": 27.3,
+    "LR_pos": 3.04
+   },
+   {
+    "marker": "improve",
+    "weight": 0.29,
+    "TP": 6,
+    "FP": 11,
+    "sens": 7.9,
+    "PPV": 35.3,
+    "LR_pos": 4.43
+   }
+  ],
+  "lambert_eaton": [
+   {
+    "marker": "RULE:cancer_smoker",
+    "weight": 0.93
+   },
+   {
+    "marker": "proximal",
+    "weight": 0.73,
+    "TP": 6,
+    "FP": 98,
+    "sens": 66.7,
+    "PPV": 5.8,
+    "LR_pos": 4.43
+   },
+   {
+    "marker": "muscle weakness",
+    "weight": 0.72,
+    "TP": 5,
+    "FP": 72,
+    "sens": 55.6,
+    "PPV": 6.5,
+    "LR_pos": 5.09
+   },
+   {
+    "marker": "maximum",
+    "weight": 0.66
+   },
+   {
+    "marker": "complained",
+    "weight": 0.56,
+    "TP": 5,
+    "FP": 57,
+    "sens": 55.6,
+    "PPV": 8.1,
+    "LR_pos": 6.42
+   },
+   {
+    "marker": "lymphadenopathy",
+    "weight": 0.55
+   },
+   {
+    "marker": "tendon",
+    "weight": 0.52,
+    "TP": 6,
+    "FP": 119,
+    "sens": 66.7,
+    "PPV": 4.8,
+    "LR_pos": 3.65
+   },
+   {
+    "marker": "family",
+    "weight": 0.5,
+    "TP": 5,
+    "FP": 100,
+    "sens": 55.6,
+    "PPV": 4.8,
+    "LR_pos": 3.67
+   },
+   {
+    "marker": "primary",
+    "weight": 0.49
+   },
+   {
+    "marker": "proximal muscle",
+    "weight": 0.46
+   },
+   {
+    "marker": "RULE:lems_chronic",
+    "weight": 0.45
+   },
+   {
+    "marker": "dizziness",
+    "weight": 0.37
+   },
+   {
+    "marker": "bilateral ptosis",
+    "weight": 0.36
+   },
+   {
+    "marker": "muscular",
+    "weight": 0.36
+   },
+   {
+    "marker": "classification",
+    "weight": 0.35
+   },
+   {
+    "marker": "stairs",
+    "weight": 0.35
+   },
+   {
+    "marker": "past",
+    "weight": 0.34
+   },
+   {
+    "marker": "metastases",
+    "weight": 0.33
+   },
+   {
+    "marker": "partial",
+    "weight": 0.31
+   },
+   {
+    "marker": "RULE:exposure",
+    "weight": 0.31
+   },
+   {
+    "marker": "muscles",
+    "weight": 0.29,
+    "TP": 5,
+    "FP": 101,
+    "sens": 55.6,
+    "PPV": 4.7,
+    "LR_pos": 3.64
+   },
+   {
+    "marker": "unsteady",
+    "weight": 0.29
+   },
+   {
+    "marker": "painless",
+    "weight": 0.28
+   },
+   {
+    "marker": "remission",
+    "weight": 0.27
+   },
+   {
+    "marker": "upper limb",
+    "weight": 0.23
+   }
+  ],
+  "periodic_paralysis": [
+   {
+    "marker": "RULE:thyrotoxic",
+    "weight": 0.62
+   },
+   {
+    "marker": "RULE:episodic",
+    "weight": 0.58
+   },
+   {
+    "marker": "episode",
+    "weight": 0.51,
+    "TP": 22,
+    "FP": 21,
+    "sens": 25.3,
+    "PPV": 51.2,
+    "LR_pos": 7.05
+   },
+   {
+    "marker": "diarrhea",
+    "weight": 0.44,
+    "TP": 23,
+    "FP": 33,
+    "sens": 26.4,
+    "PPV": 41.1,
+    "LR_pos": 4.73
+   },
+   {
+    "marker": "quadriparesis",
+    "weight": 0.41,
+    "TP": 11,
+    "FP": 15,
+    "sens": 12.6,
+    "PPV": 42.3,
+    "LR_pos": 5.0
+   },
+   {
+    "marker": "paralysis",
+    "weight": 0.39,
+    "TP": 30,
+    "FP": 42,
+    "sens": 34.5,
+    "PPV": 41.7,
+    "LR_pos": 4.84
+   },
+   {
+    "marker": "thyroid",
+    "weight": 0.39,
+    "TP": 25,
+    "FP": 21,
+    "sens": 28.7,
+    "PPV": 54.3,
+    "LR_pos": 7.99
+   },
+   {
+    "marker": "episodes",
+    "weight": 0.39,
+    "TP": 32,
+    "FP": 23,
+    "sens": 36.8,
+    "PPV": 58.2,
+    "LR_pos": 9.32
+   },
+   {
+    "marker": "flaccid",
+    "weight": 0.37,
+    "TP": 20,
+    "FP": 45,
+    "sens": 23.0,
+    "PPV": 30.8,
+    "LR_pos": 3.04
+   },
+   {
+    "marker": "RULE:pp_triggers",
+    "weight": 0.36
+   },
+   {
+    "marker": "RULE:mg_extras",
+    "weight": 0.35
+   },
+   {
+    "marker": "past",
+    "weight": 0.34,
+    "TP": 45,
+    "FP": 122,
+    "sens": 51.7,
+    "PPV": 26.9,
+    "LR_pos": 2.5
+   },
+   {
+    "marker": "sweating",
+    "weight": 0.34,
+    "TP": 9,
+    "FP": 7,
+    "sens": 10.3,
+    "PPV": 56.2,
+    "LR_pos": 8.54
+   },
+   {
+    "marker": "denied",
+    "weight": 0.33,
+    "TP": 32,
+    "FP": 67,
+    "sens": 36.8,
+    "PPV": 32.3,
+    "LR_pos": 3.24
+   },
+   {
+    "marker": "sodium",
+    "weight": 0.33,
+    "TP": 6,
+    "FP": 9,
+    "sens": 6.9,
+    "PPV": 40.0,
+    "LR_pos": 4.61
+   },
+   {
+    "marker": "age",
+    "weight": 0.33,
+    "TP": 15,
+    "FP": 31,
+    "sens": 17.2,
+    "PPV": 32.6,
+    "LR_pos": 3.32
+   },
+   {
+    "marker": "paralytic",
+    "weight": 0.33,
+    "TP": 7,
+    "FP": 2,
+    "sens": 8.0,
+    "PPV": 77.8,
+    "LR_pos": 20.22
+   },
+   {
+    "marker": "involvement",
+    "weight": 0.32
+   },
+   {
+    "marker": "pregnancy",
+    "weight": 0.32,
+    "TP": 5,
+    "FP": 5,
+    "sens": 5.7,
+    "PPV": 50.0,
+    "LR_pos": 6.74
+   },
+   {
+    "marker": "level",
+    "weight": 0.31
+   },
+   {
+    "marker": "morning",
+    "weight": 0.31,
+    "TP": 20,
+    "FP": 16,
+    "sens": 23.0,
+    "PPV": 55.6,
+    "LR_pos": 8.37
+   },
+   {
+    "marker": "exercise",
+    "weight": 0.31,
+    "TP": 13,
+    "FP": 10,
+    "sens": 14.9,
+    "PPV": 56.5,
+    "LR_pos": 8.66
+   },
+   {
+    "marker": "born",
+    "weight": 0.31,
+    "TP": 5,
+    "FP": 4,
+    "sens": 5.7,
+    "PPV": 55.6,
+    "LR_pos": 8.24
+   },
+   {
+    "marker": "attack",
+    "weight": 0.3,
+    "TP": 10,
+    "FP": 5,
+    "sens": 11.5,
+    "PPV": 66.7,
+    "LR_pos": 12.86
+   },
+   {
+    "marker": "hyperthyroidism",
+    "weight": 0.3,
+    "TP": 11,
+    "FP": 1,
+    "sens": 12.6,
+    "PPV": 91.7,
+    "LR_pos": 51.66
+   }
+  ],
+  "transverse_myelitis": [
+   {
+    "marker": "RULE:sphincter",
+    "weight": 0.78
+   },
+   {
+    "marker": "fever",
+    "weight": 0.67,
+    "TP": 41,
+    "FP": 110,
+    "sens": 47.1,
+    "PPV": 27.2,
+    "LR_pos": 2.53
+   },
+   {
+    "marker": "below",
+    "weight": 0.52,
+    "TP": 23,
+    "FP": 11,
+    "sens": 26.4,
+    "PPV": 67.6,
+    "LR_pos": 13.77
+   },
+   {
+    "marker": "RULE:sensory_level",
+    "weight": 0.46
+   },
+   {
+    "marker": "headache",
+    "weight": 0.46,
+    "TP": 20,
+    "FP": 42,
+    "sens": 23.0,
+    "PPV": 32.3,
+    "LR_pos": 3.25
+   },
+   {
+    "marker": "sensation",
+    "weight": 0.46,
+    "TP": 28,
+    "FP": 64,
+    "sens": 32.2,
+    "PPV": 30.4,
+    "LR_pos": 2.98
+   },
+   {
+    "marker": "retention",
+    "weight": 0.45,
+    "TP": 29,
+    "FP": 10,
+    "sens": 33.3,
+    "PPV": 74.4,
+    "LR_pos": 18.93
+   },
+   {
+    "marker": "RULE:paraparesis",
+    "weight": 0.44
+   },
+   {
+    "marker": "urinary",
+    "weight": 0.41,
+    "TP": 35,
+    "FP": 35,
+    "sens": 40.2,
+    "PPV": 50.0,
+    "LR_pos": 6.74
+   },
+   {
+    "marker": "RULE:distal_paraesthesia",
+    "weight": 0.39
+   },
+   {
+    "marker": "back",
+    "weight": 0.38,
+    "TP": 21,
+    "FP": 35,
+    "sens": 24.1,
+    "PPV": 37.5,
+    "LR_pos": 4.08
+   },
+   {
+    "marker": "viral",
+    "weight": 0.36,
+    "TP": 5,
+    "FP": 12,
+    "sens": 5.7,
+    "PPV": 29.4,
+    "LR_pos": 2.96
+   },
+   {
+    "marker": "spinal cord",
+    "weight": 0.35,
+    "TP": 7,
+    "FP": 4,
+    "sens": 8.0,
+    "PPV": 63.6,
+    "LR_pos": 11.23
+   },
+   {
+    "marker": "dysfunction",
+    "weight": 0.35,
+    "TP": 9,
+    "FP": 22,
+    "sens": 10.3,
+    "PPV": 29.0,
+    "LR_pos": 2.85
+   },
+   {
+    "marker": "previously healthy",
+    "weight": 0.35,
+    "TP": 14,
+    "FP": 16,
+    "sens": 16.1,
+    "PPV": 46.7,
+    "LR_pos": 5.92
+   },
+   {
+    "marker": "chronic",
+    "weight": 0.33
+   },
+   {
+    "marker": "cord",
+    "weight": 0.33,
+    "TP": 10,
+    "FP": 9,
+    "sens": 11.5,
+    "PPV": 52.6,
+    "LR_pos": 7.45
+   },
+   {
+    "marker": "cranial nerves",
+    "weight": 0.33,
+    "TP": 15,
+    "FP": 39,
+    "sens": 17.2,
+    "PPV": 27.8,
+    "LR_pos": 2.64
+   },
+   {
+    "marker": "previously",
+    "weight": 0.32,
+    "TP": 18,
+    "FP": 42,
+    "sens": 20.7,
+    "PPV": 30.0,
+    "LR_pos": 2.93
+   },
+   {
+    "marker": "spinal",
+    "weight": 0.31,
+    "TP": 11,
+    "FP": 16,
+    "sens": 12.6,
+    "PPV": 40.7,
+    "LR_pos": 4.7
+   },
+   {
+    "marker": "left lower",
+    "weight": 0.3,
+    "TP": 6,
+    "FP": 10,
+    "sens": 6.9,
+    "PPV": 37.5,
+    "LR_pos": 4.17
+   },
+   {
+    "marker": "affected",
+    "weight": 0.3,
+    "TP": 6,
+    "FP": 15,
+    "sens": 6.9,
+    "PPV": 28.6,
+    "LR_pos": 2.83
+   },
+   {
+    "marker": "disturbance",
+    "weight": 0.3,
+    "TP": 8,
+    "FP": 11,
+    "sens": 9.2,
+    "PPV": 42.1,
+    "LR_pos": 4.98
+   },
+   {
+    "marker": "level",
+    "weight": 0.3,
+    "TP": 30,
+    "FP": 55,
+    "sens": 34.5,
+    "PPV": 35.3,
+    "LR_pos": 3.7
+   },
+   {
+    "marker": "fully",
+    "weight": 0.3,
+    "TP": 8,
+    "FP": 16,
+    "sens": 9.2,
+    "PPV": 33.3,
+    "LR_pos": 3.47
+   }
+  ]
+ }
+}

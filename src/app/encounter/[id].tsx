@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { View, Text, Pressable, ActivityIndicator, Platform, ScrollView } from "react-native";
+import { View, Text, Pressable, ActivityIndicator, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import BottomSheet, { BottomSheetScrollView, BottomSheetBackdrop } from "@gorhom/bottom-sheet";
 import * as ImagePicker from "expo-image-picker";
 import * as DocumentPicker from "expo-document-picker";
-import { uploadAsync, FileSystemUploadType } from "expo-file-system/legacy";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
-import { apiFetch, getToken, BASE } from "@/lib/api";
+import { apiFetch, type ApiBody } from "@/lib/api";
+import { uploadForm } from "@/lib/upload";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Button, Card, Chip, Field, Loading, IconButton, EmptyState, Badge } from "@/components/ui";
 import { SchemaForm } from "@/features/history/Questionnaire";
@@ -48,7 +48,10 @@ export default function EncounterScreen() {
   const favIds: string[] = favs?.complaint_ids || [];
   const toggleFav = async (complaintId: string) => {
     try {
-      await apiFetch("/complaints/favourites", { method: "POST", body: { complaint_id: complaintId } });
+      await apiFetch("/complaints/favourites", {
+        method: "POST",
+        body: { complaint_id: complaintId } satisfies ApiBody<"FavouriteBody">,
+      });
       qc.invalidateQueries({ queryKey: ["complaint-favs"] });
     } catch {
       toast.show("Couldn't update favourites.", "error");
@@ -191,37 +194,17 @@ export default function EncounterScreen() {
   };
 
   // ---- Medication upload + OCR ----
-  const uploadAndExtract = async (uri: string, name: string, mime: string) => {
+  const uploadAndExtract = async (uri: string, name: string) => {
     setOcrBusy(true);
     medsRef.current?.expand();
     try {
-      const token = getToken();
-      let attachment: any;
-      if (Platform.OS === "web") {
-        const blob = await (await fetch(uri)).blob();
-        const form = new FormData();
-        form.append("file", blob, name);
-        const res = await fetch(`${BASE}/upload?patient_id=${patient.id}&encounter_id=${id}`, {
-          method: "POST",
-          headers: { Authorization: `Bearer ${token}` },
-          body: form,
-        });
-        if (!res.ok) throw new Error("upload failed");
-        attachment = await res.json();
-      } else {
-        const res = await uploadAsync(`${BASE}/upload?patient_id=${patient.id}&encounter_id=${id}`, uri, {
-          httpMethod: "POST",
-          uploadType: FileSystemUploadType.MULTIPART,
-          fieldName: "file",
-          mimeType: mime,
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (res.status !== 200) throw new Error("upload failed");
-        attachment = JSON.parse(res.body);
-      }
+      const attachment = await uploadForm<{ id: string }>(`/upload?patient_id=${patient.id}&encounter_id=${id}`, {
+        uri,
+        name,
+      });
       const out = await apiFetch<{ medications: any[] }>("/medications/extract", {
         method: "POST",
-        body: { attachment_id: attachment.id },
+        body: { attachment_id: attachment.id } satisfies ApiBody<"ExtractBody">,
       });
       setExtractedMeds(out.medications.map((m) => ({ ...m, _include: true })));
       if (!out.medications.length) toast.show("No medications detected. Add manually.", "info");
@@ -242,14 +225,14 @@ export default function EncounterScreen() {
     const res = await ImagePicker.launchCameraAsync({ quality: 0.6 });
     if (!res.canceled && res.assets[0]) {
       const a = res.assets[0];
-      uploadAndExtract(a.uri, a.fileName || "photo.jpg", a.mimeType || "image/jpeg");
+      uploadAndExtract(a.uri, a.fileName || "photo.jpg");
     }
   };
   const pickImage = async () => {
     const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.6 });
     if (!res.canceled && res.assets[0]) {
       const a = res.assets[0];
-      uploadAndExtract(a.uri, a.fileName || "image.jpg", a.mimeType || "image/jpeg");
+      uploadAndExtract(a.uri, a.fileName || "image.jpg");
     }
   };
   const pickPdf = async () => {
@@ -257,7 +240,7 @@ export default function EncounterScreen() {
     if (!res.canceled && res.assets[0]) {
       const a = res.assets[0];
       // PDFs are stored but OCR only reads images; inform user.
-      uploadAndExtract(a.uri, a.name || "doc.pdf", a.mimeType || "application/pdf");
+      uploadAndExtract(a.uri, a.name || "doc.pdf");
     }
   };
 
@@ -266,7 +249,7 @@ export default function EncounterScreen() {
     try {
       await apiFetch("/medications/confirm", {
         method: "POST",
-        body: { patient_id: patient.id, encounter_id: id, medications: meds },
+        body: { patient_id: patient.id, encounter_id: id, medications: meds } satisfies ApiBody<"ConfirmMedsBody">,
       });
       qc.invalidateQueries({ queryKey: ["patient", patient.id] });
       toast.show(`${meds.length} medication(s) added`, "success");
@@ -298,7 +281,10 @@ export default function EncounterScreen() {
     setGenerating(doc_type);
     try {
       await apiFetch(`/encounters/${id}`, { method: "PATCH", body: latest.current });
-      const doc = await apiFetch<any>("/documents/generate", { method: "POST", body: { encounter_id: id, doc_type } });
+      const doc = await apiFetch<any>("/documents/generate", {
+        method: "POST",
+        body: { encounter_id: id, doc_type } satisfies ApiBody<"GenerateBody">,
+      });
       qc.invalidateQueries({ queryKey: ["documents"] });
       qc.invalidateQueries({ queryKey: ["dashboard"] });
       router.push(`/document/${doc.id}`);

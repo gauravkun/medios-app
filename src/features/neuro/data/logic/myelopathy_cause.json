@@ -1,0 +1,4845 @@
+{
+ "id": "myelopathy_cause",
+ "title": "Acute or subacute myelopathy: which cause",
+ "source": "Harrison 21e Ch 442 (diseases of the spinal cord: compressive and non-compressive myelopathies, evaluation algorithm)",
+ "input": "history and examination text (presentation only)",
+ "classes": {
+  "epidural_abscess": {
+   "next_tests": [
+    "MRI whole spine with gadolinium urgently",
+    "Blood cultures before antibiotics",
+    "ESR, CRP, white cell count",
+    "Avoid lumbar puncture through the abscess",
+    "Urgent surgical opinion",
+    "Echocardiogram for endocarditis"
+   ],
+   "label_pattern_used_for_testing": "(?:spinal )?epidural abscess|spondylodis[ck]itis|vertebral osteomyelitis|pott.?s? (?:disease|spine|paraplegia)"
+  },
+  "epidural_haematoma": {
+   "next_tests": [
+    "MRI spine urgently",
+    "PT/INR, aPTT, platelets; reverse anticoagulation",
+    "Urgent surgical decompression opinion",
+    "Spinal angiography later if vascular malformation suspected"
+   ],
+   "label_pattern_used_for_testing": "spin\\w+ .{0,40}(?:epidural|subdural) h(?:a)?ematoma|(?:epidural|subdural) h(?:a)?ematoma.{0,60}(?:spin|cervical|thoracic|lumbar)|h(?:a)?ematomyelia"
+  },
+  "neoplastic_compression": {
+   "next_tests": [
+    "MRI whole spine with gadolinium the same day",
+    "Dexamethasone while imaging is arranged",
+    "CT chest, abdomen, pelvis and tumour markers for the primary",
+    "Biopsy if no known cancer",
+    "Radiotherapy and surgical opinion"
+   ],
+   "label_pattern_used_for_testing": "(?:metastatic|malignant|neoplastic) (?:epidural )?(?:spinal )?cord compression|(?:epidural|spinal|vertebral) metasta|intramedullary (?:\\w+ ){0,2}(?:tumou?r|ependymoma|astrocytoma|metasta|h(?:a)?emangioblastoma)|spinal (?:cord )?(?:tumou?r|meningioma|schwannoma|ependymoma|lymphoma)|cord compression"
+  },
+  "cord_infarction": {
+   "next_tests": [
+    "MRI spine with diffusion-weighted imaging (may be normal in first hours; repeat)",
+    "CT angiography of the aorta",
+    "Echocardiogram and ECG",
+    "Vasculitis and thrombophilia screen",
+    "CSF to exclude inflammation"
+   ],
+   "label_pattern_used_for_testing": "spinal cord (?:infarct|isch(?:a)?emia)|anterior spinal artery|cord infarct|posterior spinal artery|fibrocartilaginous embol"
+  },
+  "inflammatory_myelitis": {
+   "next_tests": [
+    "MRI spine with gadolinium (exclude compression first)",
+    "MRI brain",
+    "CSF cells, protein, oligoclonal bands, viral PCR",
+    "Aquaporin-4 and MOG antibodies",
+    "ANA, SSA, ACE, HIV, syphilis"
+   ],
+   "label_pattern_used_for_testing": "transverse myelitis|(?<![a-z])myelitis|neuromyelitis"
+  },
+  "metabolic_myelopathy": {
+   "next_tests": [
+    "Serum B12, methylmalonic acid, homocysteine",
+    "Serum copper, caeruloplasmin and zinc",
+    "Full blood count and film (macrocytosis)",
+    "Intrinsic factor and parietal cell antibodies",
+    "MRI cervical spine (dorsal column, inverted V sign)"
+   ],
+   "label_pattern_used_for_testing": "subacute combined degeneration|copper deficiency|nitrous oxide|b12 deficiency|cobalamin deficiency|vitamin b12"
+  },
+  "spondylotic_myelopathy": {
+   "next_tests": [
+    "MRI cervical spine",
+    "Flexion and extension radiographs if instability suspected",
+    "Somatosensory or motor evoked potentials if doubt",
+    "Surgical opinion if progressive"
+   ],
+   "label_pattern_used_for_testing": "cervical (?:spondylotic )?myelopathy|spondylotic myelopathy|ossification of the posterior longitudinal|degenerative (?:cervical )?myelopathy|cervical (?:spinal )?stenosis|atlantoaxial"
+  },
+  "vascular_malformation": {
+   "next_tests": [
+    "MRI spine with contrast (cord oedema, flow voids)",
+    "Contrast MR angiography",
+    "Catheter spinal angiography (definitive)",
+    "Avoid steroids, which may worsen it"
+   ],
+   "label_pattern_used_for_testing": "(?:spinal )?dural arteriovenous fistula|spinal (?:cord )?(?:arteriovenous|avm|cavernous|vascular malformation)|foix[- ]alajouanine|\\bsdavf\\b"
+  }
+ },
+ "rules": [
+  {
+   "id": "fever",
+   "pattern": "fever|febrile|chills|rigors|pyrexia|sepsis|bacter(?:a)?emia",
+   "harrison_weights": {
+    "epidural_abscess": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": 2.3,
+    "epidural_haematoma": -0.11,
+    "neoplastic_compression": -0.67,
+    "cord_infarction": -0.33,
+    "inflammatory_myelitis": 1.11,
+    "metabolic_myelopathy": -0.25,
+    "spondylotic_myelopathy": -0.8,
+    "vascular_malformation": -1.25
+   },
+   "performance": [
+    {
+     "votes_for": "epidural_abscess",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 101,
+     "FP": 93,
+     "FN": 86,
+     "TN": 773,
+     "sensitivity": 54.0,
+     "specificity": 89.3,
+     "PPV": 52.1,
+     "NPV": 90.0,
+     "LR_pos": 5.01
+    },
+    {
+     "votes_for": "epidural_abscess",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 39,
+     "FP": 27,
+     "FN": 39,
+     "TN": 347,
+     "sensitivity": 50.0,
+     "specificity": 92.8,
+     "PPV": 59.1,
+     "NPV": 89.9,
+     "LR_pos": 6.82
+    }
+   ]
+  },
+  {
+   "id": "infection_risk",
+   "pattern": "diabet|intravenous drug|injection drug|ivdu|heroin|h(?:a)?emodialysis|immunosuppress|alcohol|recent (?:spinal )?(?:surgery|injection|procedure)|epidural (?:injection|catheter)|skin infection|furuncle|staphylococc|tubercul|endocarditis|urinary tract infection",
+   "harrison_weights": {
+    "epidural_abscess": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": 1.49,
+    "epidural_haematoma": 0.23,
+    "neoplastic_compression": -0.31,
+    "cord_infarction": 0.75,
+    "inflammatory_myelitis": 0.03,
+    "metabolic_myelopathy": 0.08,
+    "spondylotic_myelopathy": -1.75,
+    "vascular_malformation": -0.53
+   },
+   "performance": [
+    {
+     "votes_for": "epidural_abscess",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 63,
+     "FP": 63,
+     "FN": 124,
+     "TN": 803,
+     "sensitivity": 33.7,
+     "specificity": 92.7,
+     "PPV": 50.0,
+     "NPV": 86.6,
+     "LR_pos": 4.61
+    },
+    {
+     "votes_for": "epidural_abscess",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 25,
+     "FP": 47,
+     "FN": 53,
+     "TN": 327,
+     "sensitivity": 32.1,
+     "specificity": 87.4,
+     "PPV": 34.7,
+     "NPV": 86.1,
+     "LR_pos": 2.55
+    }
+   ]
+  },
+  {
+   "id": "spine_pain_tender",
+   "pattern": "(?:back|neck|spinal) pain|tender\\w* (?:over|on|to)|percussion tenderness|midline tenderness",
+   "harrison_weights": {
+    "epidural_abscess": 2,
+    "neoplastic_compression": 2,
+    "epidural_haematoma": 1
+   },
+   "fitted_weights": {
+    "epidural_abscess": 1.59,
+    "epidural_haematoma": 1.02,
+    "neoplastic_compression": 0.65,
+    "cord_infarction": -0.08,
+    "inflammatory_myelitis": -0.66,
+    "metabolic_myelopathy": -1.81,
+    "spondylotic_myelopathy": 0.06,
+    "vascular_malformation": -0.78
+   },
+   "performance": [
+    {
+     "votes_for": "epidural_abscess",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 111,
+     "FP": 211,
+     "FN": 76,
+     "TN": 655,
+     "sensitivity": 59.4,
+     "specificity": 75.6,
+     "PPV": 34.5,
+     "NPV": 89.6,
+     "LR_pos": 2.43
+    },
+    {
+     "votes_for": "epidural_abscess",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 49,
+     "FP": 95,
+     "FN": 29,
+     "TN": 279,
+     "sensitivity": 62.8,
+     "specificity": 74.6,
+     "PPV": 34.0,
+     "NPV": 90.6,
+     "LR_pos": 2.46
+    },
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 68,
+     "FP": 254,
+     "FN": 129,
+     "TN": 602,
+     "sensitivity": 34.5,
+     "specificity": 70.3,
+     "PPV": 21.1,
+     "NPV": 82.4,
+     "LR_pos": 1.16
+    },
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 31,
+     "FP": 113,
+     "FN": 68,
+     "TN": 240,
+     "sensitivity": 31.3,
+     "specificity": 68.0,
+     "PPV": 21.5,
+     "NPV": 77.9,
+     "LR_pos": 0.98
+    },
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 53,
+     "FP": 269,
+     "FN": 59,
+     "TN": 672,
+     "sensitivity": 47.3,
+     "specificity": 71.4,
+     "PPV": 16.5,
+     "NPV": 91.9,
+     "LR_pos": 1.65
+    },
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 22,
+     "FP": 122,
+     "FN": 25,
+     "TN": 283,
+     "sensitivity": 46.8,
+     "specificity": 69.9,
+     "PPV": 15.3,
+     "NPV": 91.9,
+     "LR_pos": 1.55
+    }
+   ]
+  },
+  {
+   "id": "inflammatory_markers",
+   "pattern": "leukocytosis|elevated (?:c-reactive|crp|esr|erythrocyte)|raised (?:crp|esr)|white (?:blood )?cell count (?:of|was) (?:1[2-9]|[2-9]\\d)",
+   "harrison_weights": {
+    "epidural_abscess": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": 1.72,
+    "epidural_haematoma": 0.57,
+    "neoplastic_compression": -0.47,
+    "cord_infarction": -0.45,
+    "inflammatory_myelitis": -0.07,
+    "metabolic_myelopathy": -0.38,
+    "spondylotic_myelopathy": -0.43,
+    "vascular_malformation": -0.49
+   },
+   "performance": [
+    {
+     "votes_for": "epidural_abscess",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 20,
+     "FP": 3,
+     "FN": 167,
+     "TN": 863,
+     "sensitivity": 10.7,
+     "specificity": 99.7,
+     "PPV": 87.0,
+     "NPV": 83.8,
+     "LR_pos": 27.01
+    },
+    {
+     "votes_for": "epidural_abscess",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 7,
+     "FP": 2,
+     "FN": 71,
+     "TN": 372,
+     "sensitivity": 9.0,
+     "specificity": 99.5,
+     "PPV": 77.8,
+     "NPV": 84.0,
+     "LR_pos": 14.24
+    }
+   ]
+  },
+  {
+   "id": "anticoagulated",
+   "pattern": "warfarin|anticoagul|rivaroxaban|apixaban|dabigatran|heparin|enoxaparin|antiplatelet|clopidogrel|aspirin|thrombocytop|h(?:a)?emophil|coagulopath|thromboly",
+   "harrison_weights": {
+    "epidural_haematoma": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.31,
+    "epidural_haematoma": 1.69,
+    "neoplastic_compression": -0.61,
+    "cord_infarction": -0.19,
+    "inflammatory_myelitis": -0.64,
+    "metabolic_myelopathy": 0.74,
+    "spondylotic_myelopathy": -1.16,
+    "vascular_malformation": 0.47
+   },
+   "performance": [
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 24,
+     "FP": 34,
+     "FN": 88,
+     "TN": 907,
+     "sensitivity": 21.4,
+     "specificity": 96.4,
+     "PPV": 41.4,
+     "NPV": 91.2,
+     "LR_pos": 5.92
+    },
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 13,
+     "FP": 10,
+     "FN": 34,
+     "TN": 395,
+     "sensitivity": 27.7,
+     "specificity": 97.5,
+     "PPV": 56.5,
+     "NPV": 92.1,
+     "LR_pos": 10.88
+    }
+   ]
+  },
+  {
+   "id": "sudden_severe_pain",
+   "pattern": "sudden(?:[- ]onset)?,? (?:\\w+ ){0,3}(?:back|neck|interscapular|chest) pain|acute(?:[- ]onset)? (?:\\w+ ){0,2}(?:back|neck|interscapular) pain|stabbing|tearing",
+   "harrison_weights": {
+    "epidural_haematoma": 3,
+    "cord_infarction": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.29,
+    "epidural_haematoma": 0.14,
+    "neoplastic_compression": -0.84,
+    "cord_infarction": 0.63,
+    "inflammatory_myelitis": -0.33,
+    "metabolic_myelopathy": 0.58,
+    "spondylotic_myelopathy": -0.58,
+    "vascular_malformation": 0.11
+   },
+   "performance": [
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 10,
+     "FP": 14,
+     "FN": 102,
+     "TN": 927,
+     "sensitivity": 8.9,
+     "specificity": 98.5,
+     "PPV": 41.7,
+     "NPV": 90.1,
+     "LR_pos": 6.04
+    },
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 10,
+     "FP": 4,
+     "FN": 37,
+     "TN": 401,
+     "sensitivity": 21.3,
+     "specificity": 99.0,
+     "PPV": 71.4,
+     "NPV": 91.6,
+     "LR_pos": 19.74
+    },
+    {
+     "votes_for": "cord_infarction",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 4,
+     "FP": 20,
+     "FN": 49,
+     "TN": 980,
+     "sensitivity": 7.5,
+     "specificity": 98.0,
+     "PPV": 16.7,
+     "NPV": 95.2,
+     "LR_pos": 4.07
+    },
+    {
+     "votes_for": "cord_infarction",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 14,
+     "FN": 19,
+     "TN": 419,
+     "sensitivity": 0.0,
+     "specificity": 96.8,
+     "PPV": 0.0,
+     "NPV": 95.7,
+     "LR_pos": 0.75
+    }
+   ]
+  },
+  {
+   "id": "after_procedure",
+   "pattern": "(?:after|following) (?:\\w+ ){0,3}(?:epidural|spinal an(?:a)?esthesia|lumbar puncture|chiropractic|manipulation|trauma|fall|sneez|strain|lifting)",
+   "harrison_weights": {
+    "epidural_haematoma": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.84,
+    "epidural_haematoma": 1.11,
+    "neoplastic_compression": 0.03,
+    "cord_infarction": -0.19,
+    "inflammatory_myelitis": -0.88,
+    "metabolic_myelopathy": -0.84,
+    "spondylotic_myelopathy": 0.65,
+    "vascular_malformation": -0.73
+   },
+   "performance": [
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 9,
+     "FP": 26,
+     "FN": 103,
+     "TN": 915,
+     "sensitivity": 8.0,
+     "specificity": 97.2,
+     "PPV": 25.7,
+     "NPV": 89.9,
+     "LR_pos": 2.99
+    },
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 12,
+     "FN": 45,
+     "TN": 393,
+     "sensitivity": 4.3,
+     "specificity": 97.0,
+     "PPV": 14.3,
+     "NPV": 89.7,
+     "LR_pos": 1.69
+    }
+   ]
+  },
+  {
+   "id": "known_cancer",
+   "pattern": "cancer|carcinoma|malignan|lymphoma|myeloma|metasta|oncolog|chemotherap|mastectomy|prostatectomy|sarcoma|melanoma",
+   "harrison_weights": {
+    "neoplastic_compression": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.3,
+    "epidural_haematoma": -0.93,
+    "neoplastic_compression": 1.24,
+    "cord_infarction": 0.49,
+    "inflammatory_myelitis": -0.3,
+    "metabolic_myelopathy": 0.33,
+    "spondylotic_myelopathy": -0.15,
+    "vascular_malformation": -0.98
+   },
+   "performance": [
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 44,
+     "FP": 42,
+     "FN": 153,
+     "TN": 814,
+     "sensitivity": 22.3,
+     "specificity": 95.1,
+     "PPV": 51.2,
+     "NPV": 84.2,
+     "LR_pos": 4.53
+    },
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 22,
+     "FP": 16,
+     "FN": 77,
+     "TN": 337,
+     "sensitivity": 22.2,
+     "specificity": 95.5,
+     "PPV": 57.9,
+     "NPV": 81.4,
+     "LR_pos": 4.83
+    }
+   ]
+  },
+  {
+   "id": "nocturnal_progressive_pain",
+   "pattern": "night pain|nocturnal pain|pain (?:\\w+ ){0,3}(?:worse|worsen\\w+) (?:at night|when lying|on lying|with recumbency)|weight loss|progressive (?:\\w+ ){0,3}(?:back|neck) pain|(?:weeks|months) (?:history )?of (?:\\w+ ){0,3}(?:back|neck) pain",
+   "harrison_weights": {
+    "neoplastic_compression": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.19,
+    "epidural_haematoma": -1.24,
+    "neoplastic_compression": 0.58,
+    "cord_infarction": -0.24,
+    "inflammatory_myelitis": 0.18,
+    "metabolic_myelopathy": 1.45,
+    "spondylotic_myelopathy": 0.04,
+    "vascular_malformation": -0.97
+   },
+   "performance": [
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 12,
+     "FP": 35,
+     "FN": 185,
+     "TN": 821,
+     "sensitivity": 6.1,
+     "specificity": 95.9,
+     "PPV": 25.5,
+     "NPV": 81.6,
+     "LR_pos": 1.52
+    },
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 3,
+     "FP": 21,
+     "FN": 96,
+     "TN": 332,
+     "sensitivity": 3.0,
+     "specificity": 94.1,
+     "PPV": 12.5,
+     "NPV": 77.6,
+     "LR_pos": 0.58
+    }
+   ]
+  },
+  {
+   "id": "progress_weeks_months",
+   "pattern": "progressive (?:\\w+ ){0,3}(?:weakness|paraparesis|numbness|gait)|over (?:the (?:past|last) )?(?:\\w+ )?(?:weeks|months)|gradual",
+   "harrison_weights": {
+    "neoplastic_compression": 1,
+    "spondylotic_myelopathy": 1,
+    "vascular_malformation": 1,
+    "metabolic_myelopathy": 1
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.05,
+    "epidural_haematoma": -0.05,
+    "neoplastic_compression": 0.35,
+    "cord_infarction": -0.51,
+    "inflammatory_myelitis": 0.23,
+    "metabolic_myelopathy": -0.6,
+    "spondylotic_myelopathy": 0.19,
+    "vascular_malformation": 0.44
+   },
+   "performance": [
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 44,
+     "FP": 137,
+     "FN": 153,
+     "TN": 719,
+     "sensitivity": 22.3,
+     "specificity": 84.0,
+     "PPV": 24.3,
+     "NPV": 82.5,
+     "LR_pos": 1.4
+    },
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 20,
+     "FP": 45,
+     "FN": 79,
+     "TN": 308,
+     "sensitivity": 20.2,
+     "specificity": 87.3,
+     "PPV": 30.8,
+     "NPV": 79.6,
+     "LR_pos": 1.59
+    },
+    {
+     "votes_for": "spondylotic_myelopathy",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 23,
+     "FP": 158,
+     "FN": 96,
+     "TN": 776,
+     "sensitivity": 19.3,
+     "specificity": 83.1,
+     "PPV": 12.7,
+     "NPV": 89.0,
+     "LR_pos": 1.16
+    },
+    {
+     "votes_for": "spondylotic_myelopathy",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 10,
+     "FP": 55,
+     "FN": 46,
+     "TN": 341,
+     "sensitivity": 17.9,
+     "specificity": 86.1,
+     "PPV": 15.4,
+     "NPV": 88.1,
+     "LR_pos": 1.32
+    },
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 24,
+     "FP": 157,
+     "FN": 97,
+     "TN": 775,
+     "sensitivity": 19.8,
+     "specificity": 83.2,
+     "PPV": 13.3,
+     "NPV": 88.9,
+     "LR_pos": 1.19
+    },
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 57,
+     "FN": 35,
+     "TN": 352,
+     "sensitivity": 18.6,
+     "specificity": 86.1,
+     "PPV": 12.3,
+     "NPV": 91.0,
+     "LR_pos": 1.38
+    },
+    {
+     "votes_for": "metabolic_myelopathy",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 11,
+     "FP": 170,
+     "FN": 79,
+     "TN": 793,
+     "sensitivity": 12.2,
+     "specificity": 82.3,
+     "PPV": 6.1,
+     "NPV": 90.9,
+     "LR_pos": 0.71
+    },
+    {
+     "votes_for": "metabolic_myelopathy",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 63,
+     "FN": 36,
+     "TN": 351,
+     "sensitivity": 5.3,
+     "specificity": 84.8,
+     "PPV": 3.1,
+     "NPV": 90.7,
+     "LR_pos": 0.42
+    }
+   ]
+  },
+  {
+   "id": "hyperacute",
+   "pattern": "sudden(?:ly)?|abrupt|within (?:minutes|an hour|\\d+ (?:min|minutes|hours))|over (?:minutes|\\d+ minutes|an hour|a few hours)|acute onset",
+   "harrison_weights": {
+    "cord_infarction": 3,
+    "epidural_haematoma": 1
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.69,
+    "epidural_haematoma": 1.03,
+    "neoplastic_compression": -0.78,
+    "cord_infarction": 1.19,
+    "inflammatory_myelitis": -0.01,
+    "metabolic_myelopathy": -0.45,
+    "spondylotic_myelopathy": -0.56,
+    "vascular_malformation": 0.27
+   },
+   "performance": [
+    {
+     "votes_for": "cord_infarction",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 19,
+     "FP": 112,
+     "FN": 34,
+     "TN": 888,
+     "sensitivity": 35.8,
+     "specificity": 88.8,
+     "PPV": 14.5,
+     "NPV": 96.3,
+     "LR_pos": 3.21
+    },
+    {
+     "votes_for": "cord_infarction",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 7,
+     "FP": 51,
+     "FN": 12,
+     "TN": 382,
+     "sensitivity": 36.8,
+     "specificity": 88.2,
+     "PPV": 12.1,
+     "NPV": 97.0,
+     "LR_pos": 3.16
+    },
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 36,
+     "FP": 95,
+     "FN": 76,
+     "TN": 846,
+     "sensitivity": 32.1,
+     "specificity": 89.9,
+     "PPV": 27.5,
+     "NPV": 91.8,
+     "LR_pos": 3.19
+    },
+    {
+     "votes_for": "epidural_haematoma",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 19,
+     "FP": 39,
+     "FN": 28,
+     "TN": 366,
+     "sensitivity": 40.4,
+     "specificity": 90.4,
+     "PPV": 32.8,
+     "NPV": 92.9,
+     "LR_pos": 4.18
+    }
+   ]
+  },
+  {
+   "id": "dissociated_loss",
+   "pattern": "(?:preserved|intact|spar\\w+|normal) (?:\\w+ ){0,5}(?:proprioception|vibration|position sense|dorsal column|posterior column|light touch)|(?:loss|impair\\w*|absent|decreas\\w*|reduc\\w*) (?:of )?(?:\\w+ ){0,3}(?:pain and temperature|pinprick and temperature|temperature and pain)|dissociat",
+   "harrison_weights": {
+    "cord_infarction": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.51,
+    "epidural_haematoma": -0.5,
+    "neoplastic_compression": 0.05,
+    "cord_infarction": 1.37,
+    "inflammatory_myelitis": 0.01,
+    "metabolic_myelopathy": -0.8,
+    "spondylotic_myelopathy": 0.8,
+    "vascular_malformation": -0.41
+   },
+   "performance": [
+    {
+     "votes_for": "cord_infarction",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 2,
+     "FP": 6,
+     "FN": 51,
+     "TN": 994,
+     "sensitivity": 3.8,
+     "specificity": 99.4,
+     "PPV": 25.0,
+     "NPV": 95.1,
+     "LR_pos": 7.13
+    },
+    {
+     "votes_for": "cord_infarction",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 0,
+     "FP": 1,
+     "FN": 19,
+     "TN": 432,
+     "sensitivity": 0.0,
+     "specificity": 99.8,
+     "PPV": 0.0,
+     "NPV": 95.8,
+     "LR_pos": 7.23
+    }
+   ]
+  },
+  {
+   "id": "aortic_vascular",
+   "pattern": "aort|aneurysm repair|dissection|hypotensi|cardiac arrest|atheroscler|hypertensi|smok|atrial fibrillation|vascular risk|angiograph|cardiac surgery|swimming|valsalva|exercise",
+   "harrison_weights": {
+    "cord_infarction": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.01,
+    "epidural_haematoma": -0.05,
+    "neoplastic_compression": -0.38,
+    "cord_infarction": 1.05,
+    "inflammatory_myelitis": -0.4,
+    "metabolic_myelopathy": 0.69,
+    "spondylotic_myelopathy": -0.52,
+    "vascular_malformation": -0.39
+   },
+   "performance": [
+    {
+     "votes_for": "cord_infarction",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 24,
+     "FP": 157,
+     "FN": 29,
+     "TN": 843,
+     "sensitivity": 45.3,
+     "specificity": 84.3,
+     "PPV": 13.3,
+     "NPV": 96.7,
+     "LR_pos": 2.88
+    },
+    {
+     "votes_for": "cord_infarction",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 88,
+     "FN": 5,
+     "TN": 345,
+     "sensitivity": 73.7,
+     "specificity": 79.7,
+     "PPV": 13.7,
+     "NPV": 98.6,
+     "LR_pos": 3.56
+    }
+   ]
+  },
+  {
+   "id": "flaccid_areflexic_acute",
+   "pattern": "flaccid|areflexi",
+   "harrison_weights": {
+    "cord_infarction": 1,
+    "inflammatory_myelitis": 1
+   },
+   "fitted_weights": {
+    "epidural_abscess": -1.23,
+    "epidural_haematoma": -0.26,
+    "neoplastic_compression": -0.25,
+    "cord_infarction": 1.54,
+    "inflammatory_myelitis": 0.2,
+    "metabolic_myelopathy": 1.23,
+    "spondylotic_myelopathy": -0.45,
+    "vascular_malformation": -0.79
+   },
+   "performance": [
+    {
+     "votes_for": "cord_infarction",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 5,
+     "FP": 17,
+     "FN": 48,
+     "TN": 983,
+     "sensitivity": 9.4,
+     "specificity": 98.3,
+     "PPV": 22.7,
+     "NPV": 95.3,
+     "LR_pos": 5.83
+    },
+    {
+     "votes_for": "cord_infarction",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 2,
+     "FP": 5,
+     "FN": 17,
+     "TN": 428,
+     "sensitivity": 10.5,
+     "specificity": 98.8,
+     "PPV": 28.6,
+     "NPV": 96.2,
+     "LR_pos": 9.86
+    },
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 9,
+     "FP": 13,
+     "FN": 165,
+     "TN": 866,
+     "sensitivity": 5.2,
+     "specificity": 98.5,
+     "PPV": 40.9,
+     "NPV": 84.0,
+     "LR_pos": 3.54
+    },
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 1,
+     "FP": 6,
+     "FN": 71,
+     "TN": 374,
+     "sensitivity": 1.4,
+     "specificity": 98.4,
+     "PPV": 14.3,
+     "NPV": 84.0,
+     "LR_pos": 1.2
+    }
+   ]
+  },
+  {
+   "id": "subacute_hours_days",
+   "pattern": "over (?:the (?:past|last|next|following|course of) )?(?:\\w+ )?(?:hours|days)|(?:\\d+|two|three|four|five|few|several)[- ]days? (?:history )?of|progress\\w+ (?:over|within) (?:\\w+ )?(?:hours|days)|subacute",
+   "harrison_weights": {
+    "inflammatory_myelitis": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.08,
+    "epidural_haematoma": 0.36,
+    "neoplastic_compression": -0.1,
+    "cord_infarction": 0.06,
+    "inflammatory_myelitis": 0.36,
+    "metabolic_myelopathy": 0.12,
+    "spondylotic_myelopathy": -0.61,
+    "vascular_malformation": -0.11
+   },
+   "performance": [
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 24,
+     "FP": 61,
+     "FN": 150,
+     "TN": 818,
+     "sensitivity": 13.8,
+     "specificity": 93.1,
+     "PPV": 28.2,
+     "NPV": 84.5,
+     "LR_pos": 2.0
+    },
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 8,
+     "FP": 20,
+     "FN": 64,
+     "TN": 360,
+     "sensitivity": 11.1,
+     "specificity": 94.7,
+     "PPV": 28.6,
+     "NPV": 84.9,
+     "LR_pos": 2.16
+    }
+   ]
+  },
+  {
+   "id": "post_infectious",
+   "pattern": "(?:after|following|preceded by|recent|prior) (?:\\w+ ){0,4}(?:infection|vaccin|illness|flu|gastroenteritis)|upper respiratory|vaccin|viral|covid|varicella|zoster|mycoplasma",
+   "harrison_weights": {
+    "inflammatory_myelitis": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.29,
+    "epidural_haematoma": -0.01,
+    "neoplastic_compression": -0.98,
+    "cord_infarction": 0.31,
+    "inflammatory_myelitis": 1.69,
+    "metabolic_myelopathy": 0.13,
+    "spondylotic_myelopathy": -0.67,
+    "vascular_malformation": -0.77
+   },
+   "performance": [
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 27,
+     "FP": 11,
+     "FN": 147,
+     "TN": 868,
+     "sensitivity": 15.5,
+     "specificity": 98.7,
+     "PPV": 71.1,
+     "NPV": 85.5,
+     "LR_pos": 12.02
+    },
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 11,
+     "FP": 8,
+     "FN": 61,
+     "TN": 372,
+     "sensitivity": 15.3,
+     "specificity": 97.9,
+     "PPV": 57.9,
+     "NPV": 85.9,
+     "LR_pos": 7.06
+    }
+   ]
+  },
+  {
+   "id": "young",
+   "pattern": "\\b(?:\\d|1\\d|2\\d|3\\d)[- ]year[- ]old",
+   "harrison_weights": {
+    "inflammatory_myelitis": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.42,
+    "epidural_haematoma": 0.0,
+    "neoplastic_compression": 0.01,
+    "cord_infarction": -0.27,
+    "inflammatory_myelitis": 0.16,
+    "metabolic_myelopathy": 0.36,
+    "spondylotic_myelopathy": 0.7,
+    "vascular_malformation": -0.53
+   },
+   "performance": [
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 83,
+     "FP": 263,
+     "FN": 91,
+     "TN": 616,
+     "sensitivity": 47.7,
+     "specificity": 70.1,
+     "PPV": 24.0,
+     "NPV": 87.1,
+     "LR_pos": 1.59
+    },
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 37,
+     "FP": 91,
+     "FN": 35,
+     "TN": 289,
+     "sensitivity": 51.4,
+     "specificity": 76.1,
+     "PPV": 28.9,
+     "NPV": 89.2,
+     "LR_pos": 2.14
+    }
+   ]
+  },
+  {
+   "id": "autoimmune_optic",
+   "pattern": "optic neuritis|visual loss|lupus|\\bsle\\b|sj[oö]gren|sarcoid|multiple sclerosis|autoimmune|hiccup|beh[cç]et",
+   "harrison_weights": {
+    "inflammatory_myelitis": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.29,
+    "epidural_haematoma": -0.93,
+    "neoplastic_compression": 0.05,
+    "cord_infarction": -0.7,
+    "inflammatory_myelitis": 2.87,
+    "metabolic_myelopathy": 0.17,
+    "spondylotic_myelopathy": -0.87,
+    "vascular_malformation": -0.87
+   },
+   "performance": [
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 37,
+     "FP": 5,
+     "FN": 137,
+     "TN": 874,
+     "sensitivity": 21.3,
+     "specificity": 99.4,
+     "PPV": 88.1,
+     "NPV": 86.4,
+     "LR_pos": 34.29
+    },
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 15,
+     "FP": 6,
+     "FN": 57,
+     "TN": 374,
+     "sensitivity": 20.8,
+     "specificity": 98.4,
+     "PPV": 71.4,
+     "NPV": 86.8,
+     "LR_pos": 12.45
+    }
+   ]
+  },
+  {
+   "id": "sensory_level_sphincter",
+   "pattern": "sensory level|urinary retention|band[- ]like",
+   "harrison_weights": {
+    "inflammatory_myelitis": 1
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.93,
+    "epidural_haematoma": -0.29,
+    "neoplastic_compression": 0.18,
+    "cord_infarction": 0.67,
+    "inflammatory_myelitis": 0.88,
+    "metabolic_myelopathy": -0.82,
+    "spondylotic_myelopathy": -0.29,
+    "vascular_malformation": 0.6
+   },
+   "performance": [
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 40,
+     "FP": 41,
+     "FN": 134,
+     "TN": 838,
+     "sensitivity": 23.0,
+     "specificity": 95.3,
+     "PPV": 49.4,
+     "NPV": 86.2,
+     "LR_pos": 4.91
+    },
+    {
+     "votes_for": "inflammatory_myelitis",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 16,
+     "FP": 21,
+     "FN": 56,
+     "TN": 359,
+     "sensitivity": 22.2,
+     "specificity": 94.5,
+     "PPV": 43.2,
+     "NPV": 86.5,
+     "LR_pos": 4.01
+    }
+   ]
+  },
+  {
+   "id": "dorsal_column",
+   "pattern": "(?:loss|impair\\w*|absent|decreas\\w*|reduc\\w*|diminish\\w*) (?:of )?(?:\\w+ ){0,3}(?:vibration|proprioception|position sense|joint position)|romberg|sensory ataxi|dorsal column|posterior column",
+   "harrison_weights": {
+    "metabolic_myelopathy": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.27,
+    "epidural_haematoma": -0.8,
+    "neoplastic_compression": -0.25,
+    "cord_infarction": 0.15,
+    "inflammatory_myelitis": 0.33,
+    "metabolic_myelopathy": 1.95,
+    "spondylotic_myelopathy": -0.4,
+    "vascular_malformation": -0.7
+   },
+   "performance": [
+    {
+     "votes_for": "metabolic_myelopathy",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 16,
+     "FP": 16,
+     "FN": 74,
+     "TN": 947,
+     "sensitivity": 17.8,
+     "specificity": 98.3,
+     "PPV": 50.0,
+     "NPV": 92.8,
+     "LR_pos": 10.59
+    },
+    {
+     "votes_for": "metabolic_myelopathy",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 4,
+     "FP": 7,
+     "FN": 34,
+     "TN": 407,
+     "sensitivity": 10.5,
+     "specificity": 98.3,
+     "PPV": 36.4,
+     "NPV": 92.3,
+     "LR_pos": 6.38
+    }
+   ]
+  },
+  {
+   "id": "hands_feet_paraesthesia",
+   "pattern": "(?:tingling|numbness|paresthesi|paraesthesi)\\w* (?:\\w+ ){0,4}(?:hands and feet|feet and hands|all four|both (?:hands|feet)|fingers and toes|extremities)|glove|stocking",
+   "harrison_weights": {
+    "metabolic_myelopathy": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.2,
+    "epidural_haematoma": -0.39,
+    "neoplastic_compression": -0.13,
+    "cord_infarction": 0.1,
+    "inflammatory_myelitis": -0.63,
+    "metabolic_myelopathy": 1.21,
+    "spondylotic_myelopathy": 0.65,
+    "vascular_malformation": -0.6
+   },
+   "performance": [
+    {
+     "votes_for": "metabolic_myelopathy",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 10,
+     "FP": 29,
+     "FN": 80,
+     "TN": 934,
+     "sensitivity": 11.1,
+     "specificity": 97.0,
+     "PPV": 25.6,
+     "NPV": 92.1,
+     "LR_pos": 3.77
+    },
+    {
+     "votes_for": "metabolic_myelopathy",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 4,
+     "FP": 15,
+     "FN": 34,
+     "TN": 399,
+     "sensitivity": 10.5,
+     "specificity": 96.4,
+     "PPV": 21.1,
+     "NPV": 92.1,
+     "LR_pos": 3.09
+    }
+   ]
+  },
+  {
+   "id": "deficiency_risk",
+   "pattern": "vegan|vegetarian|pernicious|gastrectomy|bariatric|gastric bypass|nitrous|whippet|laughing gas|recreational|metformin|malabsorption|zinc|denture|an(?:a)?emi|macrocyt|glossitis|pallor|crohn|ileal",
+   "harrison_weights": {
+    "metabolic_myelopathy": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.55,
+    "epidural_haematoma": -0.83,
+    "neoplastic_compression": -0.31,
+    "cord_infarction": 0.27,
+    "inflammatory_myelitis": 0.03,
+    "metabolic_myelopathy": 2.96,
+    "spondylotic_myelopathy": -0.28,
+    "vascular_malformation": -1.29
+   },
+   "performance": [
+    {
+     "votes_for": "metabolic_myelopathy",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 43,
+     "FP": 22,
+     "FN": 47,
+     "TN": 941,
+     "sensitivity": 47.8,
+     "specificity": 97.7,
+     "PPV": 66.2,
+     "NPV": 95.2,
+     "LR_pos": 20.48
+    },
+    {
+     "votes_for": "metabolic_myelopathy",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 18,
+     "FP": 10,
+     "FN": 20,
+     "TN": 404,
+     "sensitivity": 47.4,
+     "specificity": 97.6,
+     "PPV": 64.3,
+     "NPV": 95.3,
+     "LR_pos": 18.75
+    }
+   ]
+  },
+  {
+   "id": "elderly_chronic",
+   "pattern": "\\b(?:[6-9]\\d)[- ]year[- ]old",
+   "harrison_weights": {
+    "spondylotic_myelopathy": 2,
+    "neoplastic_compression": 1,
+    "vascular_malformation": 1
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.03,
+    "epidural_haematoma": 0.52,
+    "neoplastic_compression": -0.18,
+    "cord_infarction": -0.03,
+    "inflammatory_myelitis": -0.23,
+    "metabolic_myelopathy": -0.75,
+    "spondylotic_myelopathy": 0.62,
+    "vascular_malformation": 0.02
+   },
+   "performance": [
+    {
+     "votes_for": "spondylotic_myelopathy",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 45,
+     "FP": 297,
+     "FN": 74,
+     "TN": 637,
+     "sensitivity": 37.8,
+     "specificity": 68.2,
+     "PPV": 13.2,
+     "NPV": 89.6,
+     "LR_pos": 1.19
+    },
+    {
+     "votes_for": "spondylotic_myelopathy",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 18,
+     "FP": 139,
+     "FN": 38,
+     "TN": 257,
+     "sensitivity": 32.1,
+     "specificity": 64.9,
+     "PPV": 11.5,
+     "NPV": 87.1,
+     "LR_pos": 0.92
+    },
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 59,
+     "FP": 283,
+     "FN": 138,
+     "TN": 573,
+     "sensitivity": 29.9,
+     "specificity": 66.9,
+     "PPV": 17.3,
+     "NPV": 80.6,
+     "LR_pos": 0.91
+    },
+    {
+     "votes_for": "neoplastic_compression",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 32,
+     "FP": 125,
+     "FN": 67,
+     "TN": 228,
+     "sensitivity": 32.3,
+     "specificity": 64.6,
+     "PPV": 20.4,
+     "NPV": 77.3,
+     "LR_pos": 0.92
+    },
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 45,
+     "FP": 297,
+     "FN": 76,
+     "TN": 635,
+     "sensitivity": 37.2,
+     "specificity": 68.1,
+     "PPV": 13.2,
+     "NPV": 89.3,
+     "LR_pos": 1.17
+    },
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 13,
+     "FP": 144,
+     "FN": 30,
+     "TN": 265,
+     "sensitivity": 30.2,
+     "specificity": 64.8,
+     "PPV": 8.3,
+     "NPV": 89.8,
+     "LR_pos": 0.87
+    }
+   ]
+  },
+  {
+   "id": "hand_clumsiness",
+   "pattern": "clumsiness|clumsy|dexterity|buttoning|handwriting|hand (?:numbness|weakness)|numbness (?:of|in) (?:the |both |his |her )?hands|grip|hoffmann|myelopathy hand",
+   "harrison_weights": {
+    "spondylotic_myelopathy": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.5,
+    "epidural_haematoma": -0.98,
+    "neoplastic_compression": -0.08,
+    "cord_infarction": 0.01,
+    "inflammatory_myelitis": 0.26,
+    "metabolic_myelopathy": 0.14,
+    "spondylotic_myelopathy": 1.42,
+    "vascular_malformation": -0.26
+   },
+   "performance": [
+    {
+     "votes_for": "spondylotic_myelopathy",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 19,
+     "FP": 15,
+     "FN": 100,
+     "TN": 919,
+     "sensitivity": 16.0,
+     "specificity": 98.4,
+     "PPV": 55.9,
+     "NPV": 90.2,
+     "LR_pos": 9.8
+    },
+    {
+     "votes_for": "spondylotic_myelopathy",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 14,
+     "FP": 15,
+     "FN": 42,
+     "TN": 381,
+     "sensitivity": 25.0,
+     "specificity": 96.2,
+     "PPV": 48.3,
+     "NPV": 90.1,
+     "LR_pos": 6.52
+    }
+   ]
+  },
+  {
+   "id": "spastic_gait_chronic",
+   "pattern": "spastic|gait (?:disturbance|difficult|instability|impairment)|unsteady|difficulty walking|hyperreflexi|(?:months|years|year)[- ](?:long )?(?:history )?of|neck (?:pain|stiffness)|radicul|arm pain|rheumatoid|down syndrome",
+   "harrison_weights": {
+    "spondylotic_myelopathy": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.71,
+    "epidural_haematoma": -0.12,
+    "neoplastic_compression": -0.31,
+    "cord_infarction": -0.12,
+    "inflammatory_myelitis": -0.01,
+    "metabolic_myelopathy": 0.33,
+    "spondylotic_myelopathy": 1.23,
+    "vascular_malformation": -0.3
+   },
+   "performance": [
+    {
+     "votes_for": "spondylotic_myelopathy",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 72,
+     "FP": 232,
+     "FN": 47,
+     "TN": 702,
+     "sensitivity": 60.5,
+     "specificity": 75.2,
+     "PPV": 23.7,
+     "NPV": 93.7,
+     "LR_pos": 2.43
+    },
+    {
+     "votes_for": "spondylotic_myelopathy",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 35,
+     "FP": 88,
+     "FN": 21,
+     "TN": 308,
+     "sensitivity": 62.5,
+     "specificity": 77.8,
+     "PPV": 28.5,
+     "NPV": 93.6,
+     "LR_pos": 2.79
+    }
+   ]
+  },
+  {
+   "id": "stepwise_exertional",
+   "pattern": "step[- ]?wise|fluctuat|(?:worse|worsen\\w+|aggravat\\w+|exacerbat\\w+) (?:\\w+ ){0,3}(?:walking|standing|exercise|exertion|bending|valsalva|singing)|claudication|intermittent|relaps",
+   "harrison_weights": {
+    "vascular_malformation": 3
+   },
+   "fitted_weights": {
+    "epidural_abscess": -0.1,
+    "epidural_haematoma": 0.4,
+    "neoplastic_compression": -0.28,
+    "cord_infarction": 0.13,
+    "inflammatory_myelitis": -0.26,
+    "metabolic_myelopathy": 0.4,
+    "spondylotic_myelopathy": -0.24,
+    "vascular_malformation": -0.06
+   },
+   "performance": [
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 3,
+     "set": "pmc_train",
+     "TP": 8,
+     "FP": 68,
+     "FN": 113,
+     "TN": 864,
+     "sensitivity": 6.6,
+     "specificity": 92.7,
+     "PPV": 10.5,
+     "NPV": 88.4,
+     "LR_pos": 0.95
+    },
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 3,
+     "set": "pmc_heldout",
+     "TP": 5,
+     "FP": 36,
+     "FN": 38,
+     "TN": 373,
+     "sensitivity": 11.6,
+     "specificity": 91.2,
+     "PPV": 12.2,
+     "NPV": 90.8,
+     "LR_pos": 1.4
+    }
+   ]
+  },
+  {
+   "id": "middle_aged_man",
+   "pattern": "\\b(?:5\\d|6\\d|7\\d)[- ]year[- ]old (?:\\w+ )?(?:man|male|gentleman)",
+   "harrison_weights": {
+    "vascular_malformation": 2
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.13,
+    "epidural_haematoma": -0.6,
+    "neoplastic_compression": 0.09,
+    "cord_infarction": 0.6,
+    "inflammatory_myelitis": -0.75,
+    "metabolic_myelopathy": 0.08,
+    "spondylotic_myelopathy": 0.11,
+    "vascular_malformation": 0.34
+   },
+   "performance": [
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 2,
+     "set": "pmc_train",
+     "TP": 41,
+     "FP": 218,
+     "FN": 80,
+     "TN": 714,
+     "sensitivity": 33.9,
+     "specificity": 76.6,
+     "PPV": 15.8,
+     "NPV": 89.9,
+     "LR_pos": 1.45
+    },
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 2,
+     "set": "pmc_heldout",
+     "TP": 15,
+     "FP": 96,
+     "FN": 28,
+     "TN": 313,
+     "sensitivity": 34.9,
+     "specificity": 76.5,
+     "PPV": 13.5,
+     "NPV": 91.8,
+     "LR_pos": 1.5
+    }
+   ]
+  },
+  {
+   "id": "conus_mixed",
+   "pattern": "lower (?:limb|extremit)\\w* (?:weakness|numbness)|both legs|leg weakness|urinary|bowel|erectile|sexual|sacral|saddle|misdiagnos|previously diagnosed|initially (?:diagnosed|treated)|steroid",
+   "harrison_weights": {
+    "vascular_malformation": 1
+   },
+   "fitted_weights": {
+    "epidural_abscess": 0.01,
+    "epidural_haematoma": 0.16,
+    "neoplastic_compression": 0.6,
+    "cord_infarction": -0.36,
+    "inflammatory_myelitis": 1.07,
+    "metabolic_myelopathy": -0.21,
+    "spondylotic_myelopathy": -0.95,
+    "vascular_malformation": -0.32
+   },
+   "performance": [
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 1,
+     "set": "pmc_train",
+     "TP": 23,
+     "FP": 291,
+     "FN": 98,
+     "TN": 641,
+     "sensitivity": 19.0,
+     "specificity": 68.8,
+     "PPV": 7.3,
+     "NPV": 86.7,
+     "LR_pos": 0.62
+    },
+    {
+     "votes_for": "vascular_malformation",
+     "weight": 1,
+     "set": "pmc_heldout",
+     "TP": 11,
+     "FP": 127,
+     "FN": 32,
+     "TN": 282,
+     "sensitivity": 25.6,
+     "specificity": 68.9,
+     "PPV": 8.0,
+     "NPV": 89.8,
+     "LR_pos": 0.84
+    }
+   ]
+  }
+ ],
+ "decision": "v1: add harrison_weights of every rule whose pattern is present and not negated; highest total wins; ties go to the commoner diagnosis; zero total = no call. v2: logistic model in models_v2.json over rules plus mined markers.",
+ "test_results": {
+  "title": "Acute or subacute myelopathy: which cause",
+  "source": "Harrison 21e Ch 442 (diseases of the spinal cord: compressive and non-compressive myelopathies, evaluation algorithm)",
+  "n_train": 1053,
+  "train_counts": {
+   "neoplastic_compression": 197,
+   "epidural_abscess": 187,
+   "vascular_malformation": 121,
+   "metabolic_myelopathy": 90,
+   "epidural_haematoma": 112,
+   "spondylotic_myelopathy": 119,
+   "inflammatory_myelitis": 174,
+   "cord_infarction": 53
+  },
+  "n_mined_markers": 713,
+  "v1_harrison_rules": {
+   "pmc_heldout": {
+    "n": 452,
+    "no_call": 15,
+    "accuracy": 38.1,
+    "classes": {
+     "epidural_abscess": {
+      "n": 78,
+      "TP": 42,
+      "FP": 34,
+      "FN": 36,
+      "TN": 340,
+      "sensitivity": 53.8,
+      "sens_CI95": [
+       42.9,
+       64.5
+      ],
+      "specificity": 90.9,
+      "spec_CI95": [
+       87.6,
+       93.4
+      ],
+      "PPV": 55.3,
+      "PPV_CI95": [
+       44.1,
+       65.9
+      ],
+      "NPV": 90.4,
+      "NPV_CI95": [
+       87.0,
+       93.0
+      ]
+     },
+     "epidural_haematoma": {
+      "n": 47,
+      "TP": 10,
+      "FP": 4,
+      "FN": 37,
+      "TN": 401,
+      "sensitivity": 21.3,
+      "sens_CI95": [
+       12.0,
+       34.9
+      ],
+      "specificity": 99.0,
+      "spec_CI95": [
+       97.5,
+       99.6
+      ],
+      "PPV": 71.4,
+      "PPV_CI95": [
+       45.4,
+       88.3
+      ],
+      "NPV": 91.6,
+      "NPV_CI95": [
+       88.6,
+       93.8
+      ]
+     },
+     "neoplastic_compression": {
+      "n": 99,
+      "TP": 34,
+      "FP": 47,
+      "FN": 65,
+      "TN": 306,
+      "sensitivity": 34.3,
+      "sens_CI95": [
+       25.7,
+       44.1
+      ],
+      "specificity": 86.7,
+      "spec_CI95": [
+       82.7,
+       89.8
+      ],
+      "PPV": 42.0,
+      "PPV_CI95": [
+       31.8,
+       52.8
+      ],
+      "NPV": 82.5,
+      "NPV_CI95": [
+       78.3,
+       86.0
+      ]
+     },
+     "cord_infarction": {
+      "n": 19,
+      "TP": 6,
+      "FP": 26,
+      "FN": 13,
+      "TN": 407,
+      "sensitivity": 31.6,
+      "sens_CI95": [
+       15.4,
+       54.0
+      ],
+      "specificity": 94.0,
+      "spec_CI95": [
+       91.3,
+       95.9
+      ],
+      "PPV": 18.8,
+      "PPV_CI95": [
+       8.9,
+       35.3
+      ],
+      "NPV": 96.9,
+      "NPV_CI95": [
+       94.8,
+       98.2
+      ]
+     },
+     "inflammatory_myelitis": {
+      "n": 72,
+      "TP": 33,
+      "FP": 46,
+      "FN": 39,
+      "TN": 334,
+      "sensitivity": 45.8,
+      "sens_CI95": [
+       34.8,
+       57.3
+      ],
+      "specificity": 87.9,
+      "spec_CI95": [
+       84.2,
+       90.8
+      ],
+      "PPV": 41.8,
+      "PPV_CI95": [
+       31.5,
+       52.8
+      ],
+      "NPV": 89.5,
+      "NPV_CI95": [
+       86.0,
+       92.3
+      ]
+     },
+     "metabolic_myelopathy": {
+      "n": 38,
+      "TP": 12,
+      "FP": 5,
+      "FN": 26,
+      "TN": 409,
+      "sensitivity": 31.6,
+      "sens_CI95": [
+       19.1,
+       47.5
+      ],
+      "specificity": 98.8,
+      "spec_CI95": [
+       97.2,
+       99.5
+      ],
+      "PPV": 70.6,
+      "PPV_CI95": [
+       46.9,
+       86.7
+      ],
+      "NPV": 94.0,
+      "NPV_CI95": [
+       91.4,
+       95.9
+      ]
+     },
+     "spondylotic_myelopathy": {
+      "n": 56,
+      "TP": 20,
+      "FP": 40,
+      "FN": 36,
+      "TN": 356,
+      "sensitivity": 35.7,
+      "sens_CI95": [
+       24.5,
+       48.8
+      ],
+      "specificity": 89.9,
+      "spec_CI95": [
+       86.5,
+       92.5
+      ],
+      "PPV": 33.3,
+      "PPV_CI95": [
+       22.7,
+       45.9
+      ],
+      "NPV": 90.8,
+      "NPV_CI95": [
+       87.5,
+       93.3
+      ]
+     },
+     "vascular_malformation": {
+      "n": 43,
+      "TP": 15,
+      "FP": 63,
+      "FN": 28,
+      "TN": 346,
+      "sensitivity": 34.9,
+      "sens_CI95": [
+       22.4,
+       49.8
+      ],
+      "specificity": 84.6,
+      "spec_CI95": [
+       80.8,
+       87.8
+      ],
+      "PPV": 19.2,
+      "PPV_CI95": [
+       12.0,
+       29.3
+      ],
+      "NPV": 92.5,
+      "NPV_CI95": [
+       89.4,
+       94.8
+      ]
+     }
+    },
+    "macro_sensitivity": 36.1
+   },
+   "medqa": {
+    "n": 13,
+    "no_call": 0,
+    "accuracy": 38.5,
+    "classes": {
+     "epidural_abscess": {
+      "n": 1,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "TN": 12,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       20.7,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       75.7,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       75.7,
+       100.0
+      ]
+     },
+     "epidural_haematoma": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 13,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       77.2,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       77.2,
+       100.0
+      ]
+     },
+     "neoplastic_compression": {
+      "n": 2,
+      "TP": 0,
+      "FP": 1,
+      "FN": 2,
+      "TN": 10,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       65.8
+      ],
+      "specificity": 90.9,
+      "spec_CI95": [
+       62.3,
+       98.4
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 83.3,
+      "NPV_CI95": [
+       55.2,
+       95.3
+      ]
+     },
+     "cord_infarction": {
+      "n": 3,
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 10,
+      "sensitivity": 33.3,
+      "sens_CI95": [
+       6.1,
+       79.2
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       72.2,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 83.3,
+      "NPV_CI95": [
+       55.2,
+       95.3
+      ]
+     },
+     "inflammatory_myelitis": {
+      "n": 0,
+      "TP": 0,
+      "FP": 4,
+      "FN": 0,
+      "TN": 9,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 69.2,
+      "spec_CI95": [
+       42.4,
+       87.3
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       49.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       70.1,
+       100.0
+      ]
+     },
+     "metabolic_myelopathy": {
+      "n": 7,
+      "TP": 3,
+      "FP": 0,
+      "FN": 4,
+      "TN": 6,
+      "sensitivity": 42.9,
+      "sens_CI95": [
+       15.8,
+       75.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       43.8,
+       100.0
+      ],
+      "NPV": 60.0,
+      "NPV_CI95": [
+       31.3,
+       83.2
+      ]
+     },
+     "spondylotic_myelopathy": {
+      "n": 0,
+      "TP": 0,
+      "FP": 2,
+      "FN": 0,
+      "TN": 11,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 84.6,
+      "spec_CI95": [
+       57.8,
+       95.7
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       65.8
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       74.1,
+       100.0
+      ]
+     },
+     "vascular_malformation": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 12,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 92.3,
+      "spec_CI95": [
+       66.7,
+       98.6
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       75.7,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 44.0
+   },
+   "pmc_train": {
+    "n": 1053,
+    "no_call": 36,
+    "accuracy": 41.3,
+    "classes": {
+     "epidural_abscess": {
+      "n": 187,
+      "TP": 111,
+      "FP": 80,
+      "FN": 76,
+      "TN": 786,
+      "sensitivity": 59.4,
+      "sens_CI95": [
+       52.2,
+       66.1
+      ],
+      "specificity": 90.8,
+      "spec_CI95": [
+       88.6,
+       92.5
+      ],
+      "PPV": 58.1,
+      "PPV_CI95": [
+       51.0,
+       64.9
+      ],
+      "NPV": 91.2,
+      "NPV_CI95": [
+       89.1,
+       92.9
+      ]
+     },
+     "epidural_haematoma": {
+      "n": 112,
+      "TP": 18,
+      "FP": 20,
+      "FN": 94,
+      "TN": 921,
+      "sensitivity": 16.1,
+      "sens_CI95": [
+       10.4,
+       24.0
+      ],
+      "specificity": 97.9,
+      "spec_CI95": [
+       96.7,
+       98.6
+      ],
+      "PPV": 47.4,
+      "PPV_CI95": [
+       32.5,
+       62.7
+      ],
+      "NPV": 90.7,
+      "NPV_CI95": [
+       88.8,
+       92.4
+      ]
+     },
+     "neoplastic_compression": {
+      "n": 197,
+      "TP": 86,
+      "FP": 105,
+      "FN": 111,
+      "TN": 751,
+      "sensitivity": 43.7,
+      "sens_CI95": [
+       36.9,
+       50.6
+      ],
+      "specificity": 87.7,
+      "spec_CI95": [
+       85.4,
+       89.8
+      ],
+      "PPV": 45.0,
+      "PPV_CI95": [
+       38.1,
+       52.1
+      ],
+      "NPV": 87.1,
+      "NPV_CI95": [
+       84.7,
+       89.2
+      ]
+     },
+     "cord_infarction": {
+      "n": 53,
+      "TP": 19,
+      "FP": 47,
+      "FN": 34,
+      "TN": 953,
+      "sensitivity": 35.8,
+      "sens_CI95": [
+       24.3,
+       49.3
+      ],
+      "specificity": 95.3,
+      "spec_CI95": [
+       93.8,
+       96.4
+      ],
+      "PPV": 28.8,
+      "PPV_CI95": [
+       19.3,
+       40.6
+      ],
+      "NPV": 96.6,
+      "NPV_CI95": [
+       95.2,
+       97.5
+      ]
+     },
+     "inflammatory_myelitis": {
+      "n": 174,
+      "TP": 82,
+      "FP": 107,
+      "FN": 92,
+      "TN": 772,
+      "sensitivity": 47.1,
+      "sens_CI95": [
+       39.9,
+       54.5
+      ],
+      "specificity": 87.8,
+      "spec_CI95": [
+       85.5,
+       89.8
+      ],
+      "PPV": 43.4,
+      "PPV_CI95": [
+       36.5,
+       50.5
+      ],
+      "NPV": 89.4,
+      "NPV_CI95": [
+       87.1,
+       91.2
+      ]
+     },
+     "metabolic_myelopathy": {
+      "n": 90,
+      "TP": 35,
+      "FP": 14,
+      "FN": 55,
+      "TN": 949,
+      "sensitivity": 38.9,
+      "sens_CI95": [
+       29.5,
+       49.2
+      ],
+      "specificity": 98.5,
+      "spec_CI95": [
+       97.6,
+       99.1
+      ],
+      "PPV": 71.4,
+      "PPV_CI95": [
+       57.6,
+       82.2
+      ],
+      "NPV": 94.5,
+      "NPV_CI95": [
+       92.9,
+       95.8
+      ]
+     },
+     "spondylotic_myelopathy": {
+      "n": 119,
+      "TP": 45,
+      "FP": 91,
+      "FN": 74,
+      "TN": 843,
+      "sensitivity": 37.8,
+      "sens_CI95": [
+       29.6,
+       46.8
+      ],
+      "specificity": 90.3,
+      "spec_CI95": [
+       88.2,
+       92.0
+      ],
+      "PPV": 33.1,
+      "PPV_CI95": [
+       25.7,
+       41.4
+      ],
+      "NPV": 91.9,
+      "NPV_CI95": [
+       90.0,
+       93.5
+      ]
+     },
+     "vascular_malformation": {
+      "n": 121,
+      "TP": 39,
+      "FP": 118,
+      "FN": 82,
+      "TN": 814,
+      "sensitivity": 32.2,
+      "sens_CI95": [
+       24.6,
+       41.0
+      ],
+      "specificity": 87.3,
+      "spec_CI95": [
+       85.0,
+       89.3
+      ],
+      "PPV": 24.8,
+      "PPV_CI95": [
+       18.7,
+       32.1
+      ],
+      "NPV": 90.8,
+      "NPV_CI95": [
+       88.8,
+       92.6
+      ]
+     }
+    },
+    "macro_sensitivity": 38.9
+   }
+  },
+  "v1b_harrison_rules_reweighted": {
+   "pmc_heldout": {
+    "n": 452,
+    "no_call": 0,
+    "accuracy": 46.5,
+    "classes": {
+     "epidural_abscess": {
+      "n": 78,
+      "TP": 48,
+      "FP": 23,
+      "FN": 30,
+      "TN": 351,
+      "sensitivity": 61.5,
+      "sens_CI95": [
+       50.4,
+       71.6
+      ],
+      "specificity": 93.9,
+      "spec_CI95": [
+       90.9,
+       95.9
+      ],
+      "PPV": 67.6,
+      "PPV_CI95": [
+       56.1,
+       77.3
+      ],
+      "NPV": 92.1,
+      "NPV_CI95": [
+       89.0,
+       94.4
+      ]
+     },
+     "epidural_haematoma": {
+      "n": 47,
+      "TP": 17,
+      "FP": 20,
+      "FN": 30,
+      "TN": 385,
+      "sensitivity": 36.2,
+      "sens_CI95": [
+       24.0,
+       50.5
+      ],
+      "specificity": 95.1,
+      "spec_CI95": [
+       92.5,
+       96.8
+      ],
+      "PPV": 45.9,
+      "PPV_CI95": [
+       31.0,
+       61.6
+      ],
+      "NPV": 92.8,
+      "NPV_CI95": [
+       89.9,
+       94.9
+      ]
+     },
+     "neoplastic_compression": {
+      "n": 99,
+      "TP": 31,
+      "FP": 27,
+      "FN": 68,
+      "TN": 326,
+      "sensitivity": 31.3,
+      "sens_CI95": [
+       23.0,
+       41.0
+      ],
+      "specificity": 92.4,
+      "spec_CI95": [
+       89.1,
+       94.7
+      ],
+      "PPV": 53.4,
+      "PPV_CI95": [
+       40.8,
+       65.7
+      ],
+      "NPV": 82.7,
+      "NPV_CI95": [
+       78.7,
+       86.2
+      ]
+     },
+     "cord_infarction": {
+      "n": 19,
+      "TP": 12,
+      "FP": 37,
+      "FN": 7,
+      "TN": 396,
+      "sensitivity": 63.2,
+      "sens_CI95": [
+       41.0,
+       80.9
+      ],
+      "specificity": 91.5,
+      "spec_CI95": [
+       88.4,
+       93.7
+      ],
+      "PPV": 24.5,
+      "PPV_CI95": [
+       14.6,
+       38.1
+      ],
+      "NPV": 98.3,
+      "NPV_CI95": [
+       96.5,
+       99.2
+      ]
+     },
+     "inflammatory_myelitis": {
+      "n": 72,
+      "TP": 34,
+      "FP": 27,
+      "FN": 38,
+      "TN": 353,
+      "sensitivity": 47.2,
+      "sens_CI95": [
+       36.1,
+       58.6
+      ],
+      "specificity": 92.9,
+      "spec_CI95": [
+       89.9,
+       95.1
+      ],
+      "PPV": 55.7,
+      "PPV_CI95": [
+       43.3,
+       67.5
+      ],
+      "NPV": 90.3,
+      "NPV_CI95": [
+       86.9,
+       92.8
+      ]
+     },
+     "metabolic_myelopathy": {
+      "n": 38,
+      "TP": 20,
+      "FP": 12,
+      "FN": 18,
+      "TN": 402,
+      "sensitivity": 52.6,
+      "sens_CI95": [
+       37.3,
+       67.5
+      ],
+      "specificity": 97.1,
+      "spec_CI95": [
+       95.0,
+       98.3
+      ],
+      "PPV": 62.5,
+      "PPV_CI95": [
+       45.3,
+       77.1
+      ],
+      "NPV": 95.7,
+      "NPV_CI95": [
+       93.3,
+       97.3
+      ]
+     },
+     "spondylotic_myelopathy": {
+      "n": 56,
+      "TP": 34,
+      "FP": 47,
+      "FN": 22,
+      "TN": 349,
+      "sensitivity": 60.7,
+      "sens_CI95": [
+       47.6,
+       72.4
+      ],
+      "specificity": 88.1,
+      "spec_CI95": [
+       84.6,
+       91.0
+      ],
+      "PPV": 42.0,
+      "PPV_CI95": [
+       31.8,
+       52.8
+      ],
+      "NPV": 94.1,
+      "NPV_CI95": [
+       91.2,
+       96.1
+      ]
+     },
+     "vascular_malformation": {
+      "n": 43,
+      "TP": 14,
+      "FP": 49,
+      "FN": 29,
+      "TN": 360,
+      "sensitivity": 32.6,
+      "sens_CI95": [
+       20.5,
+       47.5
+      ],
+      "specificity": 88.0,
+      "spec_CI95": [
+       84.5,
+       90.8
+      ],
+      "PPV": 22.2,
+      "PPV_CI95": [
+       13.7,
+       33.9
+      ],
+      "NPV": 92.5,
+      "NPV_CI95": [
+       89.5,
+       94.8
+      ]
+     }
+    },
+    "macro_sensitivity": 48.2
+   },
+   "medqa": {
+    "n": 13,
+    "no_call": 0,
+    "accuracy": 46.2,
+    "classes": {
+     "epidural_abscess": {
+      "n": 1,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "TN": 12,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       20.7,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       75.7,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       75.7,
+       100.0
+      ]
+     },
+     "epidural_haematoma": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 12,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 92.3,
+      "spec_CI95": [
+       66.7,
+       98.6
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       75.7,
+       100.0
+      ]
+     },
+     "neoplastic_compression": {
+      "n": 2,
+      "TP": 1,
+      "FP": 0,
+      "FN": 1,
+      "TN": 11,
+      "sensitivity": 50.0,
+      "sens_CI95": [
+       9.5,
+       90.5
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       74.1,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 91.7,
+      "NPV_CI95": [
+       64.6,
+       98.5
+      ]
+     },
+     "cord_infarction": {
+      "n": 3,
+      "TP": 0,
+      "FP": 1,
+      "FN": 3,
+      "TN": 9,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       56.2
+      ],
+      "specificity": 90.0,
+      "spec_CI95": [
+       59.6,
+       98.2
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 75.0,
+      "NPV_CI95": [
+       46.8,
+       91.1
+      ]
+     },
+     "inflammatory_myelitis": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 13,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       77.2,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       77.2,
+       100.0
+      ]
+     },
+     "metabolic_myelopathy": {
+      "n": 7,
+      "TP": 4,
+      "FP": 0,
+      "FN": 3,
+      "TN": 6,
+      "sensitivity": 57.1,
+      "sens_CI95": [
+       25.0,
+       84.2
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       61.0,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       51.0,
+       100.0
+      ],
+      "NPV": 66.7,
+      "NPV_CI95": [
+       35.4,
+       87.9
+      ]
+     },
+     "spondylotic_myelopathy": {
+      "n": 0,
+      "TP": 0,
+      "FP": 3,
+      "FN": 0,
+      "TN": 10,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 76.9,
+      "spec_CI95": [
+       49.7,
+       91.8
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       56.2
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       72.2,
+       100.0
+      ]
+     },
+     "vascular_malformation": {
+      "n": 0,
+      "TP": 0,
+      "FP": 2,
+      "FN": 0,
+      "TN": 11,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 84.6,
+      "spec_CI95": [
+       57.8,
+       95.7
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       65.8
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       74.1,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 51.8
+   }
+  },
+  "v2_data_tuned": {
+   "pmc_heldout": {
+    "n": 452,
+    "no_call": 0,
+    "accuracy": 61.7,
+    "classes": {
+     "epidural_abscess": {
+      "n": 78,
+      "TP": 57,
+      "FP": 29,
+      "FN": 21,
+      "TN": 345,
+      "sensitivity": 73.1,
+      "sens_CI95": [
+       62.3,
+       81.7
+      ],
+      "specificity": 92.2,
+      "spec_CI95": [
+       89.1,
+       94.5
+      ],
+      "PPV": 66.3,
+      "PPV_CI95": [
+       55.8,
+       75.4
+      ],
+      "NPV": 94.3,
+      "NPV_CI95": [
+       91.4,
+       96.2
+      ]
+     },
+     "epidural_haematoma": {
+      "n": 47,
+      "TP": 29,
+      "FP": 15,
+      "FN": 18,
+      "TN": 390,
+      "sensitivity": 61.7,
+      "sens_CI95": [
+       47.4,
+       74.2
+      ],
+      "specificity": 96.3,
+      "spec_CI95": [
+       94.0,
+       97.7
+      ],
+      "PPV": 65.9,
+      "PPV_CI95": [
+       51.1,
+       78.1
+      ],
+      "NPV": 95.6,
+      "NPV_CI95": [
+       93.1,
+       97.2
+      ]
+     },
+     "neoplastic_compression": {
+      "n": 99,
+      "TP": 56,
+      "FP": 40,
+      "FN": 43,
+      "TN": 313,
+      "sensitivity": 56.6,
+      "sens_CI95": [
+       46.7,
+       65.9
+      ],
+      "specificity": 88.7,
+      "spec_CI95": [
+       84.9,
+       91.6
+      ],
+      "PPV": 58.3,
+      "PPV_CI95": [
+       48.3,
+       67.7
+      ],
+      "NPV": 87.9,
+      "NPV_CI95": [
+       84.1,
+       90.9
+      ]
+     },
+     "cord_infarction": {
+      "n": 19,
+      "TP": 10,
+      "FP": 12,
+      "FN": 9,
+      "TN": 421,
+      "sensitivity": 52.6,
+      "sens_CI95": [
+       31.7,
+       72.7
+      ],
+      "specificity": 97.2,
+      "spec_CI95": [
+       95.2,
+       98.4
+      ],
+      "PPV": 45.5,
+      "PPV_CI95": [
+       26.9,
+       65.3
+      ],
+      "NPV": 97.9,
+      "NPV_CI95": [
+       96.1,
+       98.9
+      ]
+     },
+     "inflammatory_myelitis": {
+      "n": 72,
+      "TP": 40,
+      "FP": 16,
+      "FN": 32,
+      "TN": 364,
+      "sensitivity": 55.6,
+      "sens_CI95": [
+       44.1,
+       66.5
+      ],
+      "specificity": 95.8,
+      "spec_CI95": [
+       93.3,
+       97.4
+      ],
+      "PPV": 71.4,
+      "PPV_CI95": [
+       58.5,
+       81.6
+      ],
+      "NPV": 91.9,
+      "NPV_CI95": [
+       88.8,
+       94.2
+      ]
+     },
+     "metabolic_myelopathy": {
+      "n": 38,
+      "TP": 26,
+      "FP": 12,
+      "FN": 12,
+      "TN": 402,
+      "sensitivity": 68.4,
+      "sens_CI95": [
+       52.5,
+       80.9
+      ],
+      "specificity": 97.1,
+      "spec_CI95": [
+       95.0,
+       98.3
+      ],
+      "PPV": 68.4,
+      "PPV_CI95": [
+       52.5,
+       80.9
+      ],
+      "NPV": 97.1,
+      "NPV_CI95": [
+       95.0,
+       98.3
+      ]
+     },
+     "spondylotic_myelopathy": {
+      "n": 56,
+      "TP": 35,
+      "FP": 25,
+      "FN": 21,
+      "TN": 371,
+      "sensitivity": 62.5,
+      "sens_CI95": [
+       49.4,
+       74.0
+      ],
+      "specificity": 93.7,
+      "spec_CI95": [
+       90.8,
+       95.7
+      ],
+      "PPV": 58.3,
+      "PPV_CI95": [
+       45.7,
+       69.9
+      ],
+      "NPV": 94.6,
+      "NPV_CI95": [
+       91.9,
+       96.5
+      ]
+     },
+     "vascular_malformation": {
+      "n": 43,
+      "TP": 26,
+      "FP": 24,
+      "FN": 17,
+      "TN": 385,
+      "sensitivity": 60.5,
+      "sens_CI95": [
+       45.6,
+       73.6
+      ],
+      "specificity": 94.1,
+      "spec_CI95": [
+       91.4,
+       96.0
+      ],
+      "PPV": 52.0,
+      "PPV_CI95": [
+       38.5,
+       65.2
+      ],
+      "NPV": 95.8,
+      "NPV_CI95": [
+       93.3,
+       97.3
+      ]
+     }
+    },
+    "macro_sensitivity": 61.4
+   },
+   "medqa": {
+    "n": 13,
+    "no_call": 0,
+    "accuracy": 61.5,
+    "classes": {
+     "epidural_abscess": {
+      "n": 1,
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "TN": 12,
+      "sensitivity": 100.0,
+      "sens_CI95": [
+       20.7,
+       100.0
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       75.7,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       75.7,
+       100.0
+      ]
+     },
+     "epidural_haematoma": {
+      "n": 0,
+      "TP": 0,
+      "FP": 2,
+      "FN": 0,
+      "TN": 11,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 84.6,
+      "spec_CI95": [
+       57.8,
+       95.7
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       65.8
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       74.1,
+       100.0
+      ]
+     },
+     "neoplastic_compression": {
+      "n": 2,
+      "TP": 0,
+      "FP": 0,
+      "FN": 2,
+      "TN": 11,
+      "sensitivity": 0.0,
+      "sens_CI95": [
+       0.0,
+       65.8
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       74.1,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 84.6,
+      "NPV_CI95": [
+       57.8,
+       95.7
+      ]
+     },
+     "cord_infarction": {
+      "n": 3,
+      "TP": 1,
+      "FP": 0,
+      "FN": 2,
+      "TN": 10,
+      "sensitivity": 33.3,
+      "sens_CI95": [
+       6.1,
+       79.2
+      ],
+      "specificity": 100.0,
+      "spec_CI95": [
+       72.2,
+       100.0
+      ],
+      "PPV": 100.0,
+      "PPV_CI95": [
+       20.7,
+       100.0
+      ],
+      "NPV": 83.3,
+      "NPV_CI95": [
+       55.2,
+       95.3
+      ]
+     },
+     "inflammatory_myelitis": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 12,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 92.3,
+      "spec_CI95": [
+       66.7,
+       98.6
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       75.7,
+       100.0
+      ]
+     },
+     "metabolic_myelopathy": {
+      "n": 7,
+      "TP": 6,
+      "FP": 1,
+      "FN": 1,
+      "TN": 5,
+      "sensitivity": 85.7,
+      "sens_CI95": [
+       48.7,
+       97.4
+      ],
+      "specificity": 83.3,
+      "spec_CI95": [
+       43.6,
+       97.0
+      ],
+      "PPV": 85.7,
+      "PPV_CI95": [
+       48.7,
+       97.4
+      ],
+      "NPV": 83.3,
+      "NPV_CI95": [
+       43.6,
+       97.0
+      ]
+     },
+     "spondylotic_myelopathy": {
+      "n": 0,
+      "TP": 0,
+      "FP": 1,
+      "FN": 0,
+      "TN": 12,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 92.3,
+      "spec_CI95": [
+       66.7,
+       98.6
+      ],
+      "PPV": 0.0,
+      "PPV_CI95": [
+       0.0,
+       79.3
+      ],
+      "NPV": 100.0,
+      "NPV_CI95": [
+       75.7,
+       100.0
+      ]
+     },
+     "vascular_malformation": {
+      "n": 0,
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "TN": 13,
+      "sensitivity": null,
+      "sens_CI95": null,
+      "specificity": 100.0,
+      "spec_CI95": [
+       77.2,
+       100.0
+      ],
+      "PPV": null,
+      "PPV_CI95": null,
+      "NPV": 100.0,
+      "NPV_CI95": [
+       77.2,
+       100.0
+      ]
+     }
+    },
+    "macro_sensitivity": 54.8
+   }
+  }
+ },
+ "top_mined_markers": {
+  "epidural_abscess": [
+   {
+    "marker": "RULE:fever",
+    "weight": 1.01
+   },
+   {
+    "marker": "fever",
+    "weight": 0.89,
+    "TP": 95,
+    "FP": 103,
+    "sens": 50.8,
+    "PPV": 48.0,
+    "LR_pos": 4.26
+   },
+   {
+    "marker": "RULE:infection_risk",
+    "weight": 0.76
+   },
+   {
+    "marker": "back pain",
+    "weight": 0.65,
+    "TP": 103,
+    "FP": 132,
+    "sens": 55.1,
+    "PPV": 43.8,
+    "LR_pos": 3.6
+   },
+   {
+    "marker": "crp",
+    "weight": 0.48,
+    "TP": 34,
+    "FP": 10,
+    "sens": 18.2,
+    "PPV": 77.3,
+    "LR_pos": 15.15
+   },
+   {
+    "marker": "RULE:spine_pain_tender",
+    "weight": 0.41
+   },
+   {
+    "marker": "infection",
+    "weight": 0.39,
+    "TP": 30,
+    "FP": 31,
+    "sens": 16.0,
+    "PPV": 49.2,
+    "LR_pos": 4.47
+   },
+   {
+    "marker": "back",
+    "weight": 0.35,
+    "TP": 114,
+    "FP": 182,
+    "sens": 61.0,
+    "PPV": 38.5,
+    "LR_pos": 2.89
+   },
+   {
+    "marker": "lower back",
+    "weight": 0.34,
+    "TP": 31,
+    "FP": 25,
+    "sens": 16.6,
+    "PPV": 55.4,
+    "LR_pos": 5.7
+   },
+   {
+    "marker": "tenderness",
+    "weight": 0.34,
+    "TP": 31,
+    "FP": 31,
+    "sens": 16.6,
+    "PPV": 50.0,
+    "LR_pos": 4.61
+   },
+   {
+    "marker": "rate",
+    "weight": 0.34,
+    "TP": 47,
+    "FP": 52,
+    "sens": 25.1,
+    "PPV": 47.5,
+    "LR_pos": 4.17
+   },
+   {
+    "marker": "RULE:inflammatory_markers",
+    "weight": 0.33
+   },
+   {
+    "marker": "chills",
+    "weight": 0.32,
+    "TP": 22,
+    "FP": 14,
+    "sens": 11.8,
+    "PPV": 61.1,
+    "LR_pos": 7.16
+   },
+   {
+    "marker": "tuberculosis",
+    "weight": 0.31,
+    "TP": 15,
+    "FP": 10,
+    "sens": 8.0,
+    "PPV": 60.0,
+    "LR_pos": 6.81
+   },
+   {
+    "marker": "diarrhea",
+    "weight": 0.3,
+    "TP": 10,
+    "FP": 12,
+    "sens": 5.3,
+    "PPV": 45.5,
+    "LR_pos": 3.87
+   },
+   {
+    "marker": "pulmonary",
+    "weight": 0.29,
+    "TP": 11,
+    "FP": 18,
+    "sens": 5.9,
+    "PPV": 37.9,
+    "LR_pos": 2.87
+   },
+   {
+    "marker": "temperature",
+    "weight": 0.28,
+    "TP": 40,
+    "FP": 71,
+    "sens": 21.4,
+    "PPV": 36.0,
+    "LR_pos": 2.61
+   },
+   {
+    "marker": "c-reactive",
+    "weight": 0.28,
+    "TP": 34,
+    "FP": 7,
+    "sens": 18.2,
+    "PPV": 82.9,
+    "LR_pos": 21.21
+   },
+   {
+    "marker": "c-reactive protein",
+    "weight": 0.28,
+    "TP": 34,
+    "FP": 7,
+    "sens": 18.2,
+    "PPV": 82.9,
+    "LR_pos": 21.21
+   },
+   {
+    "marker": "complaining",
+    "weight": 0.28,
+    "TP": 17,
+    "FP": 31,
+    "sens": 9.1,
+    "PPV": 35.4,
+    "LR_pos": 2.56
+   },
+   {
+    "marker": "team",
+    "weight": 0.28,
+    "TP": 5,
+    "FP": 5,
+    "sens": 2.7,
+    "PPV": 50.0,
+    "LR_pos": 4.61
+   },
+   {
+    "marker": "breathing",
+    "weight": 0.27,
+    "TP": 6,
+    "FP": 8,
+    "sens": 3.2,
+    "PPV": 42.9,
+    "LR_pos": 3.53
+   },
+   {
+    "marker": "contact",
+    "weight": 0.27,
+    "TP": 12,
+    "FP": 6,
+    "sens": 6.4,
+    "PPV": 66.7,
+    "LR_pos": 8.87
+   },
+   {
+    "marker": "year-old past",
+    "weight": 0.26,
+    "TP": 9,
+    "FP": 14,
+    "sens": 4.8,
+    "PPV": 39.1,
+    "LR_pos": 3.02
+   },
+   {
+    "marker": "fevers",
+    "weight": 0.26,
+    "TP": 13,
+    "FP": 7,
+    "sens": 7.0,
+    "PPV": 65.0,
+    "LR_pos": 8.3
+   }
+  ],
+  "epidural_haematoma": [
+   {
+    "marker": "hours",
+    "weight": 0.79,
+    "TP": 25,
+    "FP": 44,
+    "sens": 22.3,
+    "PPV": 36.2,
+    "LR_pos": 4.78
+   },
+   {
+    "marker": "anticoagulant",
+    "weight": 0.73,
+    "TP": 15,
+    "FP": 3,
+    "sens": 13.4,
+    "PPV": 83.3,
+    "LR_pos": 36.92
+   },
+   {
+    "marker": "trauma",
+    "weight": 0.68,
+    "TP": 34,
+    "FP": 97,
+    "sens": 30.4,
+    "PPV": 26.0,
+    "LR_pos": 2.95
+   },
+   {
+    "marker": "RULE:anticoagulated",
+    "weight": 0.68
+   },
+   {
+    "marker": "bleeding",
+    "weight": 0.64,
+    "TP": 16,
+    "FP": 23,
+    "sens": 14.3,
+    "PPV": 41.0,
+    "LR_pos": 5.85
+   },
+   {
+    "marker": "suddenly",
+    "weight": 0.55,
+    "TP": 10,
+    "FP": 17,
+    "sens": 8.9,
+    "PPV": 37.0,
+    "LR_pos": 5.0
+   },
+   {
+    "marker": "alert",
+    "weight": 0.52,
+    "TP": 20,
+    "FP": 21,
+    "sens": 17.9,
+    "PPV": 48.8,
+    "LR_pos": 7.95
+   },
+   {
+    "marker": "coagulation",
+    "weight": 0.48,
+    "TP": 13,
+    "FP": 8,
+    "sens": 11.6,
+    "PPV": 61.9,
+    "LR_pos": 13.24
+   },
+   {
+    "marker": "complete",
+    "weight": 0.44,
+    "TP": 14,
+    "FP": 47,
+    "sens": 12.5,
+    "PPV": 23.0,
+    "LR_pos": 2.54
+   },
+   {
+    "marker": "RULE:hyperacute",
+    "weight": 0.44
+   },
+   {
+    "marker": "down",
+    "weight": 0.44,
+    "TP": 11,
+    "FP": 28,
+    "sens": 9.8,
+    "PPV": 28.2,
+    "LR_pos": 3.36
+   },
+   {
+    "marker": "oriented",
+    "weight": 0.42,
+    "TP": 14,
+    "FP": 25,
+    "sens": 12.5,
+    "PPV": 35.9,
+    "LR_pos": 4.74
+   },
+   {
+    "marker": "headache",
+    "weight": 0.41
+   },
+   {
+    "marker": "severe neck",
+    "weight": 0.39,
+    "TP": 6,
+    "FP": 10,
+    "sens": 5.4,
+    "PPV": 37.5,
+    "LR_pos": 5.16
+   },
+   {
+    "marker": "conservative",
+    "weight": 0.39,
+    "TP": 8,
+    "FP": 19,
+    "sens": 7.1,
+    "PPV": 29.6,
+    "LR_pos": 3.63
+   },
+   {
+    "marker": "left lower",
+    "weight": 0.38,
+    "TP": 12,
+    "FP": 37,
+    "sens": 10.7,
+    "PPV": 24.5,
+    "LR_pos": 2.78
+   },
+   {
+    "marker": "deficits",
+    "weight": 0.36,
+    "TP": 13,
+    "FP": 43,
+    "sens": 11.6,
+    "PPV": 23.2,
+    "LR_pos": 2.59
+   },
+   {
+    "marker": "radiating",
+    "weight": 0.35,
+    "TP": 14,
+    "FP": 40,
+    "sens": 12.5,
+    "PPV": 25.9,
+    "LR_pos": 2.98
+   },
+   {
+    "marker": "attempt",
+    "weight": 0.35,
+    "TP": 6,
+    "FP": 4,
+    "sens": 5.4,
+    "PPV": 60.0,
+    "LR_pos": 12.04
+   },
+   {
+    "marker": "babinski reflex",
+    "weight": 0.35,
+    "TP": 5,
+    "FP": 6,
+    "sens": 4.5,
+    "PPV": 45.5,
+    "LR_pos": 7.05
+   },
+   {
+    "marker": "morning",
+    "weight": 0.35,
+    "TP": 8,
+    "FP": 12,
+    "sens": 7.1,
+    "PPV": 40.0,
+    "LR_pos": 5.67
+   },
+   {
+    "marker": "radicular",
+    "weight": 0.35,
+    "TP": 6,
+    "FP": 8,
+    "sens": 5.4,
+    "PPV": 42.9,
+    "LR_pos": 6.37
+   },
+   {
+    "marker": "RULE:spine_pain_tender",
+    "weight": 0.34
+   },
+   {
+    "marker": "radiating pain",
+    "weight": 0.33,
+    "TP": 7,
+    "FP": 11,
+    "sens": 6.2,
+    "PPV": 38.9,
+    "LR_pos": 5.44
+   },
+   {
+    "marker": "antiplatelet",
+    "weight": 0.31,
+    "TP": 7,
+    "FP": 3,
+    "sens": 6.2,
+    "PPV": 70.0,
+    "LR_pos": 17.86
+   }
+  ],
+  "neoplastic_compression": [
+   {
+    "marker": "RULE:known_cancer",
+    "weight": 0.59
+   },
+   {
+    "marker": "back",
+    "weight": 0.45
+   },
+   {
+    "marker": "above",
+    "weight": 0.43,
+    "TP": 10,
+    "FP": 13,
+    "sens": 5.1,
+    "PPV": 43.5,
+    "LR_pos": 3.37
+   },
+   {
+    "marker": "exaggerated",
+    "weight": 0.4,
+    "TP": 14,
+    "FP": 12,
+    "sens": 7.1,
+    "PPV": 53.8,
+    "LR_pos": 5.02
+   },
+   {
+    "marker": "urinary incontinence",
+    "weight": 0.38,
+    "TP": 19,
+    "FP": 23,
+    "sens": 9.6,
+    "PPV": 45.2,
+    "LR_pos": 3.59
+   },
+   {
+    "marker": "chemotherapy",
+    "weight": 0.38,
+    "TP": 19,
+    "FP": 13,
+    "sens": 9.6,
+    "PPV": 59.4,
+    "LR_pos": 6.25
+   },
+   {
+    "marker": "tenderness",
+    "weight": 0.37
+   },
+   {
+    "marker": "significant",
+    "weight": 0.36
+   },
+   {
+    "marker": "weakness numbness",
+    "weight": 0.34,
+    "TP": 12,
+    "FP": 21,
+    "sens": 6.1,
+    "PPV": 36.4,
+    "LR_pos": 2.52
+   },
+   {
+    "marker": "gadolinium",
+    "weight": 0.32,
+    "TP": 8,
+    "FP": 6,
+    "sens": 4.1,
+    "PPV": 57.1,
+    "LR_pos": 5.66
+   },
+   {
+    "marker": "backache",
+    "weight": 0.32,
+    "TP": 8,
+    "FP": 10,
+    "sens": 4.1,
+    "PPV": 44.4,
+    "LR_pos": 3.5
+   },
+   {
+    "marker": "clonus",
+    "weight": 0.31,
+    "TP": 12,
+    "FP": 17,
+    "sens": 6.1,
+    "PPV": 41.4,
+    "LR_pos": 3.09
+   },
+   {
+    "marker": "medial",
+    "weight": 0.3,
+    "TP": 5,
+    "FP": 5,
+    "sens": 2.5,
+    "PPV": 50.0,
+    "LR_pos": 4.33
+   },
+   {
+    "marker": "thyroid",
+    "weight": 0.3
+   },
+   {
+    "marker": "anteriorly",
+    "weight": 0.3,
+    "TP": 6,
+    "FP": 5,
+    "sens": 3.0,
+    "PPV": 54.5,
+    "LR_pos": 5.12
+   },
+   {
+    "marker": "root",
+    "weight": 0.29,
+    "TP": 11,
+    "FP": 14,
+    "sens": 5.6,
+    "PPV": 44.0,
+    "LR_pos": 3.43
+   },
+   {
+    "marker": "subcutaneous",
+    "weight": 0.29,
+    "TP": 5,
+    "FP": 6,
+    "sens": 2.5,
+    "PPV": 45.5,
+    "LR_pos": 3.66
+   },
+   {
+    "marker": "neural",
+    "weight": 0.29,
+    "TP": 9,
+    "FP": 5,
+    "sens": 4.6,
+    "PPV": 64.3,
+    "LR_pos": 7.48
+   },
+   {
+    "marker": "cystic",
+    "weight": 0.28,
+    "TP": 7,
+    "FP": 5,
+    "sens": 3.6,
+    "PPV": 58.3,
+    "LR_pos": 5.9
+   },
+   {
+    "marker": "brisk",
+    "weight": 0.28,
+    "TP": 7,
+    "FP": 10,
+    "sens": 3.6,
+    "PPV": 41.2,
+    "LR_pos": 3.09
+   },
+   {
+    "marker": "pain progressive",
+    "weight": 0.28,
+    "TP": 6,
+    "FP": 4,
+    "sens": 3.0,
+    "PPV": 60.0,
+    "LR_pos": 6.25
+   },
+   {
+    "marker": "RULE:conus_mixed",
+    "weight": 0.27
+   },
+   {
+    "marker": "compressed",
+    "weight": 0.27,
+    "TP": 7,
+    "FP": 6,
+    "sens": 3.6,
+    "PPV": 53.8,
+    "LR_pos": 4.99
+   },
+   {
+    "marker": "sensation below",
+    "weight": 0.26,
+    "TP": 7,
+    "FP": 10,
+    "sens": 3.6,
+    "PPV": 41.2,
+    "LR_pos": 3.09
+   },
+   {
+    "marker": "plantar",
+    "weight": 0.26
+   }
+  ],
+  "cord_infarction": [
+   {
+    "marker": "distal",
+    "weight": 0.73,
+    "TP": 10,
+    "FP": 34,
+    "sens": 18.9,
+    "PPV": 22.7,
+    "LR_pos": 5.64
+   },
+   {
+    "marker": "acute",
+    "weight": 0.68,
+    "TP": 16,
+    "FP": 84,
+    "sens": 30.2,
+    "PPV": 16.0,
+    "LR_pos": 3.62
+   },
+   {
+    "marker": "preserved",
+    "weight": 0.6,
+    "TP": 9,
+    "FP": 29,
+    "sens": 17.0,
+    "PPV": 23.7,
+    "LR_pos": 5.97
+   },
+   {
+    "marker": "RULE:aortic_vascular",
+    "weight": 0.5
+   },
+   {
+    "marker": "absent",
+    "weight": 0.47,
+    "TP": 11,
+    "FP": 54,
+    "sens": 20.8,
+    "PPV": 16.9,
+    "LR_pos": 3.91
+   },
+   {
+    "marker": "position",
+    "weight": 0.47,
+    "TP": 13,
+    "FP": 78,
+    "sens": 24.5,
+    "PPV": 14.3,
+    "LR_pos": 3.19
+   },
+   {
+    "marker": "RULE:hyperacute",
+    "weight": 0.46
+   },
+   {
+    "marker": "changes",
+    "weight": 0.45
+   },
+   {
+    "marker": "min",
+    "weight": 0.44,
+    "TP": 9,
+    "FP": 40,
+    "sens": 17.0,
+    "PPV": 18.4,
+    "LR_pos": 4.35
+   },
+   {
+    "marker": "around",
+    "weight": 0.44,
+    "TP": 6,
+    "FP": 32,
+    "sens": 11.3,
+    "PPV": 15.8,
+    "LR_pos": 3.71
+   },
+   {
+    "marker": "RULE:middle_aged_man",
+    "weight": 0.43
+   },
+   {
+    "marker": "abdominal",
+    "weight": 0.41,
+    "TP": 10,
+    "FP": 75,
+    "sens": 18.9,
+    "PPV": 11.8,
+    "LR_pos": 2.58
+   },
+   {
+    "marker": "right-sided",
+    "weight": 0.4
+   },
+   {
+    "marker": "requiring",
+    "weight": 0.4,
+    "TP": 6,
+    "FP": 14,
+    "sens": 11.3,
+    "PPV": 30.0,
+    "LR_pos": 8.31
+   },
+   {
+    "marker": "function",
+    "weight": 0.39,
+    "TP": 10,
+    "FP": 76,
+    "sens": 18.9,
+    "PPV": 11.6,
+    "LR_pos": 2.54
+   },
+   {
+    "marker": "blood pressure",
+    "weight": 0.39,
+    "TP": 15,
+    "FP": 76,
+    "sens": 28.3,
+    "PPV": 16.5,
+    "LR_pos": 3.76
+   },
+   {
+    "marker": "dissection",
+    "weight": 0.39
+   },
+   {
+    "marker": "coronary",
+    "weight": 0.38,
+    "TP": 5,
+    "FP": 16,
+    "sens": 9.4,
+    "PPV": 23.8,
+    "LR_pos": 6.18
+   },
+   {
+    "marker": "viral",
+    "weight": 0.37
+   },
+   {
+    "marker": "conus",
+    "weight": 0.37
+   },
+   {
+    "marker": "smoker",
+    "weight": 0.36,
+    "TP": 5,
+    "FP": 8,
+    "sens": 9.4,
+    "PPV": 38.5,
+    "LR_pos": 11.99
+   },
+   {
+    "marker": "mixture",
+    "weight": 0.36
+   },
+   {
+    "marker": "sagittal",
+    "weight": 0.36
+   },
+   {
+    "marker": "infectious",
+    "weight": 0.36,
+    "TP": 5,
+    "FP": 18,
+    "sens": 9.4,
+    "PPV": 21.7,
+    "LR_pos": 5.51
+   },
+   {
+    "marker": "neck",
+    "weight": 0.35
+   }
+  ],
+  "inflammatory_myelitis": [
+   {
+    "marker": "RULE:autoimmune_optic",
+    "weight": 0.87
+   },
+   {
+    "marker": "RULE:conus_mixed",
+    "weight": 0.74
+   },
+   {
+    "marker": "RULE:fever",
+    "weight": 0.6
+   },
+   {
+    "marker": "RULE:post_infectious",
+    "weight": 0.58
+   },
+   {
+    "marker": "eye",
+    "weight": 0.55,
+    "TP": 31,
+    "FP": 16,
+    "sens": 17.8,
+    "PPV": 66.0,
+    "LR_pos": 9.6
+   },
+   {
+    "marker": "visual",
+    "weight": 0.54,
+    "TP": 36,
+    "FP": 40,
+    "sens": 20.7,
+    "PPV": 47.4,
+    "LR_pos": 4.53
+   },
+   {
+    "marker": "vision",
+    "weight": 0.48,
+    "TP": 32,
+    "FP": 23,
+    "sens": 18.4,
+    "PPV": 58.2,
+    "LR_pos": 6.95
+   },
+   {
+    "marker": "optic",
+    "weight": 0.46,
+    "TP": 21,
+    "FP": 3,
+    "sens": 12.1,
+    "PPV": 87.5,
+    "LR_pos": 30.89
+   },
+   {
+    "marker": "fever",
+    "weight": 0.45
+   },
+   {
+    "marker": "respiratory",
+    "weight": 0.43,
+    "TP": 30,
+    "FP": 55,
+    "sens": 17.2,
+    "PPV": 35.3,
+    "LR_pos": 2.76
+   },
+   {
+    "marker": "cough",
+    "weight": 0.41,
+    "TP": 24,
+    "FP": 24,
+    "sens": 13.8,
+    "PPV": 50.0,
+    "LR_pos": 5.03
+   },
+   {
+    "marker": "autoimmune",
+    "weight": 0.39,
+    "TP": 14,
+    "FP": 4,
+    "sens": 8.0,
+    "PPV": 77.8,
+    "LR_pos": 16.2
+   },
+   {
+    "marker": "nerves",
+    "weight": 0.37,
+    "TP": 26,
+    "FP": 26,
+    "sens": 14.9,
+    "PPV": 50.0,
+    "LR_pos": 5.03
+   },
+   {
+    "marker": "RULE:sensory_level_sphincter",
+    "weight": 0.37
+   },
+   {
+    "marker": "bladder rectal",
+    "weight": 0.35,
+    "TP": 6,
+    "FP": 5,
+    "sens": 3.4,
+    "PPV": 54.5,
+    "LR_pos": 5.94
+   },
+   {
+    "marker": "results",
+    "weight": 0.34,
+    "TP": 11,
+    "FP": 22,
+    "sens": 6.3,
+    "PPV": 33.3,
+    "LR_pos": 2.57
+   },
+   {
+    "marker": "protein",
+    "weight": 0.33
+   },
+   {
+    "marker": "examinations",
+    "weight": 0.33,
+    "TP": 16,
+    "FP": 20,
+    "sens": 9.2,
+    "PPV": 44.4,
+    "LR_pos": 4.05
+   },
+   {
+    "marker": "affected",
+    "weight": 0.33,
+    "TP": 8,
+    "FP": 9,
+    "sens": 4.6,
+    "PPV": 47.1,
+    "LR_pos": 4.5
+   },
+   {
+    "marker": "next",
+    "weight": 0.32,
+    "TP": 17,
+    "FP": 26,
+    "sens": 9.8,
+    "PPV": 39.5,
+    "LR_pos": 3.32
+   },
+   {
+    "marker": "weakness left",
+    "weight": 0.32,
+    "TP": 7,
+    "FP": 11,
+    "sens": 4.0,
+    "PPV": 38.9,
+    "LR_pos": 3.28
+   },
+   {
+    "marker": "vomiting",
+    "weight": 0.3,
+    "TP": 35,
+    "FP": 54,
+    "sens": 20.1,
+    "PPV": 39.3,
+    "LR_pos": 3.28
+   },
+   {
+    "marker": "physical normal",
+    "weight": 0.3,
+    "TP": 6,
+    "FP": 7,
+    "sens": 3.4,
+    "PPV": 46.2,
+    "LR_pos": 4.36
+   },
+   {
+    "marker": "previously healthy",
+    "weight": 0.3,
+    "TP": 19,
+    "FP": 18,
+    "sens": 10.9,
+    "PPV": 51.4,
+    "LR_pos": 5.3
+   },
+   {
+    "marker": "antinuclear",
+    "weight": 0.29,
+    "TP": 11,
+    "FP": 2,
+    "sens": 6.3,
+    "PPV": 84.6,
+    "LR_pos": 23.13
+   }
+  ],
+  "metabolic_myelopathy": [
+   {
+    "marker": "RULE:deficiency_risk",
+    "weight": 0.97
+   },
+   {
+    "marker": "weight",
+    "weight": 0.59,
+    "TP": 31,
+    "FP": 86,
+    "sens": 34.4,
+    "PPV": 26.5,
+    "LR_pos": 3.86
+   },
+   {
+    "marker": "alcohol",
+    "weight": 0.55,
+    "TP": 22,
+    "FP": 32,
+    "sens": 24.4,
+    "PPV": 40.7,
+    "LR_pos": 7.33
+   },
+   {
+    "marker": "gas",
+    "weight": 0.51,
+    "TP": 6,
+    "FP": 7,
+    "sens": 6.7,
+    "PPV": 46.2,
+    "LR_pos": 9.18
+   },
+   {
+    "marker": "denied",
+    "weight": 0.5,
+    "TP": 31,
+    "FP": 98,
+    "sens": 34.4,
+    "PPV": 24.0,
+    "LR_pos": 3.39
+   },
+   {
+    "marker": "acid",
+    "weight": 0.46,
+    "TP": 13,
+    "FP": 10,
+    "sens": 14.4,
+    "PPV": 56.5,
+    "LR_pos": 13.62
+   },
+   {
+    "marker": "RULE:dorsal_column",
+    "weight": 0.44
+   },
+   {
+    "marker": "hands",
+    "weight": 0.44,
+    "TP": 13,
+    "FP": 26,
+    "sens": 14.4,
+    "PPV": 33.3,
+    "LR_pos": 5.4
+   },
+   {
+    "marker": "family",
+    "weight": 0.44,
+    "TP": 22,
+    "FP": 58,
+    "sens": 24.4,
+    "PPV": 27.5,
+    "LR_pos": 4.07
+   },
+   {
+    "marker": "consumption",
+    "weight": 0.41,
+    "TP": 11,
+    "FP": 5,
+    "sens": 12.2,
+    "PPV": 68.8,
+    "LR_pos": 22.15
+   },
+   {
+    "marker": "age",
+    "weight": 0.41,
+    "TP": 11,
+    "FP": 33,
+    "sens": 12.2,
+    "PPV": 25.0,
+    "LR_pos": 3.64
+   },
+   {
+    "marker": "factor",
+    "weight": 0.4,
+    "TP": 6,
+    "FP": 11,
+    "sens": 6.7,
+    "PPV": 35.3,
+    "LR_pos": 5.99
+   },
+   {
+    "marker": "cognitive",
+    "weight": 0.38,
+    "TP": 8,
+    "FP": 8,
+    "sens": 8.9,
+    "PPV": 50.0,
+    "LR_pos": 10.59
+   },
+   {
+    "marker": "vibration",
+    "weight": 0.38,
+    "TP": 18,
+    "FP": 29,
+    "sens": 20.0,
+    "PPV": 38.3,
+    "LR_pos": 6.64
+   },
+   {
+    "marker": "birth",
+    "weight": 0.38,
+    "TP": 5,
+    "FP": 9,
+    "sens": 5.6,
+    "PPV": 35.7,
+    "LR_pos": 6.13
+   },
+   {
+    "marker": "response",
+    "weight": 0.37,
+    "TP": 9,
+    "FP": 31,
+    "sens": 10.0,
+    "PPV": 22.5,
+    "LR_pos": 3.19
+   },
+   {
+    "marker": "pallor",
+    "weight": 0.37,
+    "TP": 9,
+    "FP": 5,
+    "sens": 10.0,
+    "PPV": 64.3,
+    "LR_pos": 18.3
+   },
+   {
+    "marker": "romberg",
+    "weight": 0.37,
+    "TP": 14,
+    "FP": 6,
+    "sens": 15.6,
+    "PPV": 70.0,
+    "LR_pos": 23.63
+   },
+   {
+    "marker": "hemoglobin",
+    "weight": 0.37,
+    "TP": 16,
+    "FP": 20,
+    "sens": 17.8,
+    "PPV": 44.4,
+    "LR_pos": 8.53
+   },
+   {
+    "marker": "smear",
+    "weight": 0.36,
+    "TP": 12,
+    "FP": 4,
+    "sens": 13.3,
+    "PPV": 75.0,
+    "LR_pos": 29.43
+   },
+   {
+    "marker": "appetite",
+    "weight": 0.35,
+    "TP": 14,
+    "FP": 18,
+    "sens": 15.6,
+    "PPV": 43.8,
+    "LR_pos": 8.3
+   },
+   {
+    "marker": "child",
+    "weight": 0.35,
+    "TP": 6,
+    "FP": 22,
+    "sens": 6.7,
+    "PPV": 21.4,
+    "LR_pos": 3.06
+   },
+   {
+    "marker": "peripheral",
+    "weight": 0.34,
+    "TP": 17,
+    "FP": 28,
+    "sens": 18.9,
+    "PPV": 37.8,
+    "LR_pos": 6.5
+   },
+   {
+    "marker": "romberg sign",
+    "weight": 0.34,
+    "TP": 11,
+    "FP": 3,
+    "sens": 12.2,
+    "PPV": 78.6,
+    "LR_pos": 34.81
+   },
+   {
+    "marker": "levels",
+    "weight": 0.34,
+    "TP": 14,
+    "FP": 45,
+    "sens": 15.6,
+    "PPV": 23.7,
+    "LR_pos": 3.38
+   }
+  ],
+  "spondylotic_myelopathy": [
+   {
+    "marker": "neck",
+    "weight": 0.78,
+    "TP": 68,
+    "FP": 124,
+    "sens": 57.1,
+    "PPV": 35.4,
+    "LR_pos": 4.29
+   },
+   {
+    "marker": "lateral",
+    "weight": 0.66,
+    "TP": 23,
+    "FP": 31,
+    "sens": 19.3,
+    "PPV": 42.6,
+    "LR_pos": 5.81
+   },
+   {
+    "marker": "japanese",
+    "weight": 0.62,
+    "TP": 12,
+    "FP": 16,
+    "sens": 10.1,
+    "PPV": 42.9,
+    "LR_pos": 5.9
+   },
+   {
+    "marker": "motion",
+    "weight": 0.57,
+    "TP": 16,
+    "FP": 18,
+    "sens": 13.4,
+    "PPV": 47.1,
+    "LR_pos": 6.95
+   },
+   {
+    "marker": "stiffness",
+    "weight": 0.47,
+    "TP": 12,
+    "FP": 22,
+    "sens": 10.1,
+    "PPV": 35.3,
+    "LR_pos": 4.33
+   },
+   {
+    "marker": "RULE:spastic_gait_chronic",
+    "weight": 0.45
+   },
+   {
+    "marker": "RULE:elderly_chronic",
+    "weight": 0.44
+   },
+   {
+    "marker": "collar",
+    "weight": 0.41,
+    "TP": 9,
+    "FP": 3,
+    "sens": 7.6,
+    "PPV": 75.0,
+    "LR_pos": 21.15
+   },
+   {
+    "marker": "hoffman",
+    "weight": 0.4,
+    "TP": 12,
+    "FP": 12,
+    "sens": 10.1,
+    "PPV": 50.0,
+    "LR_pos": 7.79
+   },
+   {
+    "marker": "neck pain",
+    "weight": 0.4,
+    "TP": 40,
+    "FP": 59,
+    "sens": 33.6,
+    "PPV": 40.4,
+    "LR_pos": 5.3
+   },
+   {
+    "marker": "posterior",
+    "weight": 0.39,
+    "TP": 32,
+    "FP": 80,
+    "sens": 26.9,
+    "PPV": 28.6,
+    "LR_pos": 3.15
+   },
+   {
+    "marker": "rotation",
+    "weight": 0.39,
+    "TP": 11,
+    "FP": 3,
+    "sens": 9.2,
+    "PPV": 78.6,
+    "LR_pos": 25.6
+   },
+   {
+    "marker": "hand",
+    "weight": 0.39,
+    "TP": 14,
+    "FP": 17,
+    "sens": 11.8,
+    "PPV": 45.2,
+    "LR_pos": 6.46
+   },
+   {
+    "marker": "accident",
+    "weight": 0.38,
+    "TP": 11,
+    "FP": 8,
+    "sens": 9.2,
+    "PPV": 57.9,
+    "LR_pos": 10.54
+   },
+   {
+    "marker": "RULE:hand_clumsiness",
+    "weight": 0.37
+   },
+   {
+    "marker": "hands",
+    "weight": 0.37,
+    "TP": 17,
+    "FP": 22,
+    "sens": 14.3,
+    "PPV": 43.6,
+    "LR_pos": 6.06
+   },
+   {
+    "marker": "torticollis",
+    "weight": 0.36,
+    "TP": 10,
+    "FP": 0,
+    "sens": 8.4,
+    "PPV": 100.0,
+    "LR_pos": 163.62
+   },
+   {
+    "marker": "canal",
+    "weight": 0.36,
+    "TP": 10,
+    "FP": 26,
+    "sens": 8.4,
+    "PPV": 27.8,
+    "LR_pos": 3.09
+   },
+   {
+    "marker": "gait disturbance",
+    "weight": 0.36,
+    "TP": 14,
+    "FP": 30,
+    "sens": 11.8,
+    "PPV": 31.8,
+    "LR_pos": 3.7
+   },
+   {
+    "marker": "atlas",
+    "weight": 0.36,
+    "TP": 9,
+    "FP": 1,
+    "sens": 7.6,
+    "PPV": 90.0,
+    "LR_pos": 49.35
+   },
+   {
+    "marker": "movements",
+    "weight": 0.35,
+    "TP": 10,
+    "FP": 20,
+    "sens": 8.4,
+    "PPV": 33.3,
+    "LR_pos": 3.99
+   },
+   {
+    "marker": "reduction",
+    "weight": 0.34,
+    "TP": 9,
+    "FP": 7,
+    "sens": 7.6,
+    "PPV": 56.2,
+    "LR_pos": 9.87
+   },
+   {
+    "marker": "range motion",
+    "weight": 0.32,
+    "TP": 10,
+    "FP": 11,
+    "sens": 8.4,
+    "PPV": 47.6,
+    "LR_pos": 7.11
+   },
+   {
+    "marker": "study",
+    "weight": 0.31,
+    "TP": 5,
+    "FP": 12,
+    "sens": 4.2,
+    "PPV": 29.4,
+    "LR_pos": 3.43
+   },
+   {
+    "marker": "vas",
+    "weight": 0.3,
+    "TP": 10,
+    "FP": 14,
+    "sens": 8.4,
+    "PPV": 41.7,
+    "LR_pos": 5.64
+   }
+  ],
+  "vascular_malformation": [
+   {
+    "marker": "cortical",
+    "weight": 0.77,
+    "TP": 22,
+    "FP": 2,
+    "sens": 18.2,
+    "PPV": 91.7,
+    "LR_pos": 68.83
+   },
+   {
+    "marker": "headache",
+    "weight": 0.64,
+    "TP": 32,
+    "FP": 86,
+    "sens": 26.4,
+    "PPV": 27.1,
+    "LR_pos": 2.87
+   },
+   {
+    "marker": "through",
+    "weight": 0.56,
+    "TP": 28,
+    "FP": 25,
+    "sens": 23.1,
+    "PPV": 52.8,
+    "LR_pos": 8.55
+   },
+   {
+    "marker": "subsequent",
+    "weight": 0.49,
+    "TP": 7,
+    "FP": 16,
+    "sens": 5.8,
+    "PPV": 30.4,
+    "LR_pos": 3.48
+   },
+   {
+    "marker": "middle",
+    "weight": 0.47,
+    "TP": 15,
+    "FP": 7,
+    "sens": 12.4,
+    "PPV": 68.2,
+    "LR_pos": 15.8
+   },
+   {
+    "marker": "cerebral",
+    "weight": 0.45,
+    "TP": 13,
+    "FP": 12,
+    "sens": 10.7,
+    "PPV": 52.0,
+    "LR_pos": 8.26
+   },
+   {
+    "marker": "despite",
+    "weight": 0.44,
+    "TP": 10,
+    "FP": 27,
+    "sens": 8.3,
+    "PPV": 27.0,
+    "LR_pos": 2.92
+   },
+   {
+    "marker": "symptoms worsened",
+    "weight": 0.42,
+    "TP": 5,
+    "FP": 8,
+    "sens": 4.1,
+    "PPV": 38.5,
+    "LR_pos": 4.95
+   },
+   {
+    "marker": "flow",
+    "weight": 0.42,
+    "TP": 16,
+    "FP": 7,
+    "sens": 13.2,
+    "PPV": 69.6,
+    "LR_pos": 16.82
+   },
+   {
+    "marker": "surface",
+    "weight": 0.4,
+    "TP": 6,
+    "FP": 15,
+    "sens": 5.0,
+    "PPV": 28.6,
+    "LR_pos": 3.21
+   },
+   {
+    "marker": "feeding",
+    "weight": 0.4,
+    "TP": 8,
+    "FP": 6,
+    "sens": 6.6,
+    "PPV": 57.1,
+    "LR_pos": 10.0
+   },
+   {
+    "marker": "point",
+    "weight": 0.38,
+    "TP": 17,
+    "FP": 20,
+    "sens": 14.0,
+    "PPV": 45.9,
+    "LR_pos": 6.53
+   },
+   {
+    "marker": "injected",
+    "weight": 0.38,
+    "TP": 10,
+    "FP": 8,
+    "sens": 8.3,
+    "PPV": 55.6,
+    "LR_pos": 9.45
+   },
+   {
+    "marker": "carotid",
+    "weight": 0.38,
+    "TP": 17,
+    "FP": 7,
+    "sens": 14.0,
+    "PPV": 70.8,
+    "LR_pos": 17.84
+   },
+   {
+    "marker": "guiding",
+    "weight": 0.36,
+    "TP": 13,
+    "FP": 0,
+    "sens": 10.7,
+    "PPV": 100.0,
+    "LR_pos": 206.48
+   },
+   {
+    "marker": "chemosis",
+    "weight": 0.35,
+    "TP": 13,
+    "FP": 0,
+    "sens": 10.7,
+    "PPV": 100.0,
+    "LR_pos": 206.48
+   },
+   {
+    "marker": "tinnitus",
+    "weight": 0.35,
+    "TP": 8,
+    "FP": 5,
+    "sens": 6.6,
+    "PPV": 61.5,
+    "LR_pos": 11.82
+   },
+   {
+    "marker": "temporary",
+    "weight": 0.34,
+    "TP": 5,
+    "FP": 5,
+    "sens": 4.1,
+    "PPV": 50.0,
+    "LR_pos": 7.65
+   },
+   {
+    "marker": "opening",
+    "weight": 0.34,
+    "TP": 6,
+    "FP": 10,
+    "sens": 5.0,
+    "PPV": 37.5,
+    "LR_pos": 4.73
+   },
+   {
+    "marker": "RULE:progress_weeks_months",
+    "weight": 0.33
+   },
+   {
+    "marker": "progressive lower",
+    "weight": 0.32
+   },
+   {
+    "marker": "retention",
+    "weight": 0.32
+   },
+   {
+    "marker": "vascular",
+    "weight": 0.32,
+    "TP": 8,
+    "FP": 24,
+    "sens": 6.6,
+    "PPV": 25.0,
+    "LR_pos": 2.65
+   },
+   {
+    "marker": "spontaneously",
+    "weight": 0.31,
+    "TP": 5,
+    "FP": 13,
+    "sens": 4.1,
+    "PPV": 27.8,
+    "LR_pos": 3.12
+   },
+   {
+    "marker": "sensory level",
+    "weight": 0.31
+   }
+  ]
+ }
+}

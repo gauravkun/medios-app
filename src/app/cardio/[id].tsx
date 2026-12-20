@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { View, Text, Pressable, ActivityIndicator, Platform, ScrollView } from "react-native";
+import { View, Text, Pressable, ActivityIndicator, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as ImagePicker from "expo-image-picker";
-import { uploadAsync, FileSystemUploadType } from "expo-file-system/legacy";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
-import { apiFetch, getToken, BASE } from "@/lib/api";
+import { apiFetch, type ApiBody } from "@/lib/api";
+import { uploadForm } from "@/lib/upload";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Button, Card, Loading, Badge } from "@/components/ui";
 import { SchemaForm } from "@/features/history/Questionnaire";
@@ -108,30 +108,17 @@ export default function CardioScreen() {
     const a = res.assets[0];
     setEcgBusy(true);
     try {
-      const token = getToken();
-      let attachment: any;
-      const url = `${BASE}/upload?patient_id=${patient.id}&encounter_id=${id}`;
-      if (Platform.OS === "web") {
-        const blob = await (await fetch(a.uri)).blob();
-        const form = new FormData();
-        form.append("file", blob, a.fileName || "ecg.jpg");
-        const r = await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${token}` }, body: form });
-        if (!r.ok) throw new Error();
-        attachment = await r.json();
-      } else {
-        const r = await uploadAsync(url, a.uri, {
-          httpMethod: "POST",
-          uploadType: FileSystemUploadType.MULTIPART,
-          fieldName: "file",
-          mimeType: a.mimeType || "image/jpeg",
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (r.status !== 200) throw new Error();
-        attachment = JSON.parse(r.body);
-      }
+      const attachment = await uploadForm<{ id: string }>(`/upload?patient_id=${patient.id}&encounter_id=${id}`, {
+        uri: a.uri,
+        name: a.fileName || "ecg.jpg",
+      });
       const study = await apiFetch<any>("/ecg/analyze", {
         method: "POST",
-        body: { attachment_id: attachment.id, encounter_id: id, patient_id: patient.id },
+        body: {
+          attachment_id: attachment.id,
+          encounter_id: id,
+          patient_id: patient.id,
+        } satisfies ApiBody<"EcgAnalyzeBody">,
       });
       qc.invalidateQueries({ queryKey: ["ecg", patient.id] });
       router.push(`/ecg/${study.id}`);
@@ -152,7 +139,7 @@ export default function CardioScreen() {
       await apiFetch(`/encounters/${id}`, { method: "PATCH", body: latest.current });
       const doc = await apiFetch<any>("/documents/generate", {
         method: "POST",
-        body: { encounter_id: id, doc_type: "cardiovascular_history" },
+        body: { encounter_id: id, doc_type: "cardiovascular_history" } satisfies ApiBody<"GenerateBody">,
       });
       qc.invalidateQueries({ queryKey: ["documents"] });
       router.push(`/document/${doc.id}`);

@@ -1,0 +1,23 @@
+# Weekly update PRs. Expo SDK packages must move together (`bunx expo install --check`),
+# so they are grouped and only patch updates are proposed for them.
+version: 2
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      expo:
+        patterns:
+          ["expo", "expo-*", "@expo/*", "react-native", "react-native-*", "@react-native*/*", "react", "react-dom"]
+        update-types: ["patch"]
+      dev-tools:
+        dependency-type: development
+    ignore:
+      - dependency-name: "expo"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

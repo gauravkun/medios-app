@@ -7,7 +7,7 @@ import { useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
-import { apiFetch } from "@/lib/api";
+import { apiFetch, type ApiBody } from "@/lib/api";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Loading, EmptyState } from "@/components/ui";
 import { useToast } from "@/components/toast";
@@ -43,7 +43,10 @@ export default function PinnedComplaints() {
 
   const persist = async (next: Item[]) => {
     try {
-      await apiFetch("/complaints/favourites/order", { method: "PUT", body: { complaint_ids: next.map((i) => i.id) } });
+      await apiFetch("/complaints/favourites/order", {
+        method: "PUT",
+        body: { complaint_ids: next.map((i) => i.id) } satisfies ApiBody<"FavouriteOrderBody">,
+      });
     } catch {
       toast.show("Couldn't save order.", "error");
     }
@@ -53,7 +56,10 @@ export default function PinnedComplaints() {
     const next = items.filter((i) => i.id !== id);
     setItems(next);
     try {
-      await apiFetch("/complaints/favourites", { method: "POST", body: { complaint_id: id } });
+      await apiFetch("/complaints/favourites", {
+        method: "POST",
+        body: { complaint_id: id } satisfies ApiBody<"FavouriteBody">,
+      });
     } catch {
       toast.show("Couldn't unpin.", "error");
     }

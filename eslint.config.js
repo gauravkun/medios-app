@@ -7,6 +7,6 @@ module.exports = defineConfig([
   expoConfig,
   prettier,
   {
-    ignores: ["dist/*", ".expo/*"],
+    ignores: ["dist/*", ".expo/*", "**/*.gen.ts", "src/features/neuro/data/*"],
   },
 ]);

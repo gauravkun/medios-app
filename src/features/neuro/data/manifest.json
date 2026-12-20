@@ -1,0 +1,70 @@
+{
+  "src\\features\\neuro\\data\\engine.js": {
+    "from": "localisation-app/engine.js",
+    "sha256": "72ef2c7c9de69596aa46077f894124c1511eb2b81bbb8da0ad23e992b9406e88"
+  },
+  "src\\features\\neuro\\data\\localisation.json": {
+    "from": "localisation-app/data.json",
+    "sha256": "30f89346e4f3a4417e0d6bd6e083e5745b78026e0190e6b6ff946adf7f9ef2dd"
+  },
+  "src\\features\\neuro\\data\\models_v2.json": {
+    "from": "flowchart-logic/models_v2.json",
+    "sha256": "f60f01831f03c1f53365156cff227d0fa559265812d4b4c358ba6ede4282b802"
+  },
+  "src\\features\\neuro\\data\\kb.json": {
+    "from": "neurology-kb/medios-neurology-kb.json",
+    "sha256": "e48ffe748fa414e39c94911308f48a9234d50a025bbde96e4717ba3cb57487bf"
+  },
+  "src\\features\\neuro\\data\\localisation_metrics.json": {
+    "from": "localisation-engine-v2/v2_1/tier1_metrics_v2_vs_v2_1.json",
+    "sha256": "730848cf5918efffc72db49905e9137f49ae6a58a32a6e6940928d65900b23ff"
+  },
+  "src\\features\\neuro\\data\\logic\\acute_weakness.json": {
+    "from": "flowchart-logic/logic/acute_weakness.json",
+    "sha256": "93dc3413c3808ae6f4a108dec894154e861da785647420cfd62e59043efb9a03"
+  },
+  "src\\features\\neuro\\data\\logic\\cns_demyelination.json": {
+    "from": "flowchart-logic/logic/cns_demyelination.json",
+    "sha256": "3a929f8c18cb2444265723e6b633f6074045ad6f7766128ed0a20f0c827fa183"
+  },
+  "src\\features\\neuro\\data\\logic\\dementia_subtype.json": {
+    "from": "flowchart-logic/logic/dementia_subtype.json",
+    "sha256": "e7b5ad9879b0ccea80a1029d40bfff15957d13b6d399adceebbf1e3ed6400c86"
+  },
+  "src\\features\\neuro\\data\\logic\\headache_primary_vs_secondary.json": {
+    "from": "flowchart-logic/logic/headache_primary_vs_secondary.json",
+    "sha256": "748e0e0dda47df3407a727a04db574811784a05e7bad5fd877a43883cdef71d8"
+  },
+  "src\\features\\neuro\\data\\logic\\myelopathy_cause.json": {
+    "from": "flowchart-logic/logic/myelopathy_cause.json",
+    "sha256": "4e8973c5e9c15ef57cd5fcaa9f7bbfda4ec25096ad63c3f0fe6e70deddd2f17d"
+  },
+  "src\\features\\neuro\\data\\logic\\parkinsonism_cause.json": {
+    "from": "flowchart-logic/logic/parkinsonism_cause.json",
+    "sha256": "c0ef0ccd5e401cbc7be59096f78d2175c1affe9cafb1760090dd8f720f4b4906"
+  },
+  "src\\features\\neuro\\data\\logic\\stroke_type.json": {
+    "from": "flowchart-logic/logic/stroke_type.json",
+    "sha256": "4639ed10339df66e763f6110ddf1bf2e32f130b5d591d9fa767e919dc4286129"
+  },
+  "src\\features\\neuro\\data\\logic\\tloc_seizure_vs_syncope.json": {
+    "from": "flowchart-logic/logic/tloc_seizure_vs_syncope.json",
+    "sha256": "baea0e7da8142fd6c4957fc328f1b359460b6b738948f3185dbefb2cbd42d70f"
+  },
+  "src\\features\\neuro\\__tests__\\fixtures\\case_tests.json": {
+    "from": "localisation-proforma/case_tests.json",
+    "sha256": "b5dd1582d4b8ab94232b0281419a2018aac0c28e55d8e584f690fe2456d8d440"
+  },
+  "src\\features\\neuro\\__tests__\\fixtures\\phrase_tests.json": {
+    "from": "localisation-proforma/phrase_tests.json",
+    "sha256": "02fffd13d42441e9265745d6fd12d8ecc4b16fd9123a45cb30d327b6c366f332"
+  },
+  "src\\features\\neuro\\__tests__\\fixtures\\case_outputs.csv": {
+    "from": "flowchart-logic/case_outputs.csv",
+    "sha256": "d7ab2317e9d3d3a25a5dc838ffa38347166f674ba7f5aba7170d5a7a776a517e"
+  },
+  "src\\features\\neuro\\data\\proforma.json": {
+    "from": "localisation-proforma/localisation_proforma_v2_1.txt (split into sections, wording unchanged)",
+    "sha256": "4c1a13af7235f81fe3e56391b4efe461854dcb2bebbd09337e076cb116acdb7c"
+  }
+}

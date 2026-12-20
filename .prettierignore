@@ -4,3 +4,6 @@ node_modules
 bun.lock
 docs
 *.md
+*.gen.ts
+src/features/neuro/data
+src/features/neuro/__tests__/fixtures

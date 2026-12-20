@@ -1,9 +1,6 @@
 // Auth context — Google sign-in (ID token -> POST /api/auth/google -> session token).
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
-import { Platform } from "react-native";
-
-import { storage } from "@/lib/storage";
-import { apiFetch, setToken, AUTH_TOKEN_KEY } from "@/lib/api";
+import { apiFetch, loadToken, saveToken, setUnauthorizedHandler, type ApiBody } from "@/lib/api";
 
 export type DoctorProfile = {
   specialization?: string | null;
@@ -35,37 +32,6 @@ type AuthCtx = {
 const Ctx = createContext<AuthCtx>(null as any);
 export const useAuth = () => useContext(Ctx);
 
-async function persistToken(tok: string) {
-  setToken(tok);
-  if (Platform.OS === "web") {
-    try {
-      window.localStorage.setItem(AUTH_TOKEN_KEY, tok);
-    } catch {}
-  } else {
-    await storage.secureSet(AUTH_TOKEN_KEY, tok);
-  }
-}
-async function clearToken() {
-  setToken(null);
-  if (Platform.OS === "web") {
-    try {
-      window.localStorage.removeItem(AUTH_TOKEN_KEY);
-    } catch {}
-  } else {
-    await storage.secureRemove(AUTH_TOKEN_KEY);
-  }
-}
-async function readToken(): Promise<string | null> {
-  if (Platform.OS === "web") {
-    try {
-      return window.localStorage.getItem(AUTH_TOKEN_KEY);
-    } catch {
-      return null;
-    }
-  }
-  return storage.secureGet<string | null>(AUTH_TOKEN_KEY, null);
-}
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -74,9 +40,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const res = await apiFetch<{ session_token: string; user: User }>("/auth/google", {
       method: "POST",
       auth: false,
-      body: { id_token: idToken },
+      body: { id_token: idToken } satisfies ApiBody<"GoogleSignInBody">,
     });
-    await persistToken(res.session_token);
+    await saveToken(res.session_token);
     setUser(res.user);
   }, []);
 
@@ -84,22 +50,24 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const me = await apiFetch<User>("/auth/me");
       setUser(me);
-    } catch (e: any) {
-      if (e?.status === 401) {
-        await clearToken();
-        setUser(null);
-      }
+    } catch {
+      // A 401 has already signed the user out (setUnauthorizedHandler); other errors keep the session.
     }
+  }, []);
+
+  // Any authenticated request that gets a 401 ends the session; AuthGate then redirects to /login.
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      void saveToken(null);
+      setUser(null);
+    });
+    return () => setUnauthorizedHandler(null);
   }, []);
 
   // Bootstrap: restore a saved session
   useEffect(() => {
     (async () => {
-      const tok = await readToken();
-      if (tok) {
-        setToken(tok);
-        await refreshUser();
-      }
+      if (await loadToken()) await refreshUser();
       setLoading(false);
     })();
   }, [refreshUser]);
@@ -108,7 +76,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await apiFetch("/auth/logout", { method: "POST" });
     } catch {}
-    await clearToken();
+    await saveToken(null);
     setUser(null);
   }, []);
 

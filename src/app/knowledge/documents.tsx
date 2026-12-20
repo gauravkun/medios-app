@@ -54,7 +54,7 @@ export default function KDocuments() {
     try {
       const d = await uploadForm<any>(
         "/clinical/knowledge/documents",
-        { uri: a.uri, name: a.name, mimeType: a.mimeType || undefined },
+        { uri: a.uri, name: a.name },
         { source_key: src, title: title || a.name, presentations: pres.join(","), specialties: "general_medicine" },
       );
       toast.show("Uploaded — extracting text", "success");

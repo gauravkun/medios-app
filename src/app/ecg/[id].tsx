@@ -6,7 +6,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
-import { apiFetch, fileUrl } from "@/lib/api";
+import { apiFetch, fileLink } from "@/lib/api";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Button, Card, Loading, Badge, Chip } from "@/components/ui";
 import { EcgLeadMap } from "@/features/ecg/EcgLeadMap";
@@ -63,6 +63,14 @@ export default function EcgReview() {
   const { id } = useLocalSearchParams<{ id: string }>();
 
   const { data, isLoading } = useQuery({ queryKey: ["ecg-study", id], queryFn: () => apiFetch(`/ecg/${id}`) });
+  const attachmentId: string | undefined = data?.attachment_id;
+  // Signed links expire after ~120 s; refresh well before that so a re-render never loads a dead link.
+  const { data: imageUrl } = useQuery({
+    queryKey: ["file-link", attachmentId],
+    queryFn: () => fileLink(attachmentId!),
+    enabled: !!attachmentId,
+    staleTime: 60_000,
+  });
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [cmp, setCmp] = useState<any>(null);
@@ -270,7 +278,7 @@ export default function EcgReview() {
         keyboardShouldPersistTaps="handled"
       >
         <Image
-          source={{ uri: fileUrl(data.attachment_id) }}
+          source={imageUrl ? { uri: imageUrl } : undefined}
           style={styles.ecgImage}
           contentFit="contain"
           testID="ecg-image"

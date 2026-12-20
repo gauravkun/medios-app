@@ -5,17 +5,40 @@ on:
     branches: [main]
   pull_request:
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.x
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
+      - run: bun run format:check
       - run: bun run lint
       - run: bun run typecheck
-      - run: bun run format:check
       - run: bun run test
       - run: bun run build:web
         env:
           EXPO_PUBLIC_BACKEND_URL: https://api.example.com
+      # Report-only until the pinned `resolutions` and Expo packages are updated (TODO.md, "Dependency updates");
+      # then drop continue-on-error so new vulnerabilities and SDK mismatches fail the build.
+      - name: Dependency audit
+        run: bun audit --audit-level=high
+        continue-on-error: true
+      - name: Expo doctor
+        run: bunx expo-doctor
+        continue-on-error: true

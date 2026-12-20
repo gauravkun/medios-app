@@ -21,7 +21,7 @@ const QUICK = [
   { key: "patient", label: "New Patient", icon: "user-plus", tint: "#0284C7", route: "/patient/new" },
   { key: "patients", label: "Patients", icon: "users", tint: "#059669", route: "/(tabs)/patients" },
   { key: "documents", label: "Documents", icon: "file-text", tint: "#D97706", route: "/(tabs)/documents" },
-];
+] as const;
 
 function StatCard({ label, value, icon, tone }: any) {
   const styles = useStyles();

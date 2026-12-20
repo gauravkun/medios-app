@@ -18,7 +18,7 @@ Tick the box and note the commit when done.
 - Package manager is **bun** only. Do not add yarn/npm lockfiles.
 - Before every commit run `bun run check` (lint, typecheck, Prettier check, tests). It must pass. Also run `bun run build:web` for anything touching routes, env or config.
 - **Never add `Co-Authored-By` or any attribution trailer to commit messages.** Keep commits small and plain.
-- Do not push; the owner pushes. Do not commit `.env*` files (git-ignored on purpose, including `.env.example`).
+- Do not push; the owner pushes. Do not commit `.env*` files with real values (git-ignored); `.env.example` is committed and holds placeholders only.
 - Clinical screens: behaviour must not change in refactors. AI output is a draft needing review; never show unknown/not-assessed items as negatives.
 - TypeScript 6 does not auto-load `@types/*`; add new type packages to `types` in `tsconfig.json`.
 
@@ -35,29 +35,47 @@ Tick the box and note the commit when done.
 
 ## P1: security and production hardening
 
-- [ ] **Session token storage on web.** Token is in `localStorage` (`src/features/auth/AuthProvider.tsx`, `src/lib/storage`), readable by any injected script.
-      Preferred: HttpOnly, Secure, SameSite cookie, which needs an API change in `medios-api` (set cookie on `/auth/google`, read it in `get_current_user`,
-      CSRF consideration, CORS `allow_credentials`). At minimum: ship a strict CSP (next item) and keep the token out of URLs
-      (`fileUrl`/`pdfUrl` in `src/lib/api.ts` currently put it in a `?token=` query string; consider the API's signed-URL scheme instead).
-- [x] **Security headers** (`public/_headers`; confirm Google sign-in on the live site after deploy, the API origin is hardcoded there). Add `public/_headers` (Cloudflare) with a Content-Security-Policy (allow `accounts.google.com/gsi/`, the API origin,
+- [x] **Keep the token out of URLs** (2026-12-19, uncommitted): ECG images and PDFs use the API's short-lived signed links
+      (`fileLink`/`pdfLink` in `src/lib/api.ts`) instead of `?token=`, which the API no longer accepts (its ADR-016).
+      Confirm on the live site after deploy that ECG images load and "Export PDF" opens.
+- [x] **Sign out on 401** (2026-12-19, uncommitted): any authenticated request that gets a 401 clears the session and AuthGate redirects to `/login`.
+- [ ] **Session in an HttpOnly cookie instead of `localStorage`** (blocked on a custom domain). The token in `localStorage`
+      (`src/features/auth/AuthProvider.tsx`) is readable by any script on the page, so one XSS exposes patient data.
+      Blocker: app (`*.workers.dev`) and API (`*.onrender.com`) are different sites, so an API cookie is third-party and Safari
+      (and increasingly Chrome) drops it. Plan:
+      1. Put both under one domain, e.g. `app.<domain>` (Cloudflare) and `api.<domain>` (Render); see the custom-domain item in P3.
+      2. API work first (its TODO, "Session in an HttpOnly cookie"): `/auth/google` sets `HttpOnly; Secure; SameSite=Lax` cookie,
+         logout clears it, `get_current_user` accepts it, CORS `allow_credentials` with explicit origins, CSRF check on `Origin`.
+      3. App: send `credentials: "include"` in `apiFetch` and `uploadForm`; on web stop storing the token (`persistToken`/`readToken`
+         become no-ops) and restore the session by calling `/auth/me`; keep Bearer + SecureStore on native.
+      4. Update `connect-src` in `public/_headers` to the new API origin, then test sign-in, refresh, sign-out and 401 on Safari and Chrome.
+- [x] **Security headers** (`public/_headers`; confirm Google sign-in on the live site after deploy; the API origin is filled in at build time from `EXPO_PUBLIC_BACKEND_URL` by `scripts/set-csp-origin.ts`). Add `public/_headers` (Cloudflare) with a Content-Security-Policy (allow `accounts.google.com/gsi/`, the API origin,
       `'self'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `frame-ancestors 'none'` (Google's button
       iframe is framed by Google, not by us, so this is safe). Verify Google sign-in still works after.
 - [ ] **Error monitoring** (e.g. Sentry for Expo/web) with source maps; scrub PHI from events. There is an `error-boundary` component to hook into.
 
 ## P2: code health
 
-- [ ] **Split `src/components/ui/index.tsx`** (464 lines, 13 components, one shared `makeStyles`) into one file per component with a barrel `index.ts`.
-      No visual change.
+- [x] **Split `src/components/ui/index.tsx`** (2026-12-19, uncommitted): one file per component in `src/components/ui/`, barrel `index.ts`,
+      styles moved verbatim. Confirm no visual change in the click-through.
 - [ ] **Break up large screens** into their feature folders: `src/app/encounter/[id].tsx` (~890 lines), `src/app/ecg/[id].tsx` (~525),
       `src/app/history/[id]/checklist.tsx` (~300). Routes stay thin and compose feature components/hooks.
 - [ ] **Remove the 5 `eslint-disable` comments** on `react-hooks/set-state-in-effect` (`complaints/pinned`, `ecg/[id]`, `history/[id]/checklist`,
       `history/[id]/pulse-bp`, `history/[id]/summary`, `components/DurationInput`) and the `react-hooks/purity` one in `encounter/[id]`.
       They copy server data into editable drafts; replace with keyed forms, derived state or react-query-driven drafts.
       Highest regression risk; do after the click-through baseline and add tests first.
-- [ ] **More tests** (jest-expo is set up; see `src/lib/__tests__/api.test.ts`): auth sign-in/out/restore, `env.ts`, theme, pulse-BP helpers,
-      the hoisted components (`StatCard`, `Row`, `Stat`, `List`, `Calc`). Consider `@testing-library/react-native`.
-- [ ] **Replace `any`** in props and API responses with types (see `: any` in hoisted components and `src/lib/api.ts`). Share types with the API contract.
-- [ ] **Dependency updates:** Expo `57.0.19` to latest `57.0.x`, plus ~14 outdated packages. Run `bunx expo install --check`, then `bun run check` and `bun run build:web`.
+- [ ] **More tests.** Done 2026-12-19: API client (timeout, 401, signed links, uploads, retry rule), auth restore/sign-in/sign-out/401
+      (`src/features/auth/__tests__`, uses `@testing-library/react-native`), PDF export escaping. Still to do: `env.ts`, theme, the hoisted
+      components (`StatCard`, `Row`, `Stat`, `List`, `Calc`), and the large clinical screens before they are split.
+- [ ] **Replace `any`** in props and API responses with types. Done 2026-12-19: `src/lib` and `src/components/ui` are `any`-free (except the
+      `apiFetch<T = any>` default), icon names are typed, and request bodies are checked against the API with `satisfies ApiBody<"...">`
+      (types generated by `bun run api:types` from `../medios-api/tests/unit/snapshots/openapi.json` into `src/lib/api-types.gen.ts`;
+      re-run after API contract changes). Still to do: response types (blocked until the API declares response models, see its TODO),
+      then change the `apiFetch` default to `unknown` and type the screens.
+- [ ] **Dependency updates:** Expo `57.0.19` to latest `57.0.x`, plus ~13 outdated packages. Run `bunx expo install --check`, then `bun run check` and `bun run build:web`.
+      Also refresh the pins in `package.json` `resolutions`: `bun audit` (2026-12-19) reports 27 advisories (1 critical `shell-quote`, 11 high, mostly
+      `undici`), largely from those old pins. `expo-doctor` fails 6 checks. CI runs both as report-only; when they pass, remove
+      `continue-on-error` in `.github/workflows/ci.yml`. Dependabot (`.github/dependabot.yml`) opens weekly update PRs.
 
 ## P3: web polish
 

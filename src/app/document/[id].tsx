@@ -16,7 +16,7 @@ import * as WebBrowser from "expo-web-browser";
 import * as Clipboard from "expo-clipboard";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
-import { apiFetch, pdfUrl } from "@/lib/api";
+import { apiFetch, pdfLink, type ApiBody } from "@/lib/api";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Loading } from "@/components/ui";
 import { useToast } from "@/components/toast";
@@ -50,7 +50,7 @@ export default function DocumentEditor() {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(async () => {
       try {
-        await apiFetch(`/documents/${id}`, { method: "PATCH", body: { content: t } });
+        await apiFetch(`/documents/${id}`, { method: "PATCH", body: { content: t } satisfies ApiBody<"DocEditBody"> });
         setSave("saved");
         qc.invalidateQueries({ queryKey: ["documents"] });
       } catch {
@@ -60,9 +60,15 @@ export default function DocumentEditor() {
   };
 
   const exportPdf = async () => {
+    // On web, open the tab before awaiting the link so popup blockers still see the user's click.
+    const tab = Platform.OS === "web" ? window.open("", "_blank") : null;
+    if (tab) tab.opener = null;
     try {
-      await WebBrowser.openBrowserAsync(pdfUrl(id!));
+      const url = await pdfLink(id!);
+      if (tab) tab.location.href = url;
+      else await WebBrowser.openBrowserAsync(url);
     } catch {
+      tab?.close();
       toast.show("Couldn't open PDF.", "error");
     }
   };

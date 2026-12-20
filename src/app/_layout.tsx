@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { View, ActivityIndicator, Text, StyleSheet, LogBox } from "react-native";
+import { View, ActivityIndicator, Text, StyleSheet } from "react-native";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -12,8 +12,7 @@ import { ErrorBoundary } from "@/components/error-boundary";
 import { queryClient } from "@/lib/query-client";
 import { AuthProvider, useAuth } from "@/features/auth";
 import { ToastProvider } from "@/components/toast";
-
-LogBox.ignoreAllLogs(true);
+import { WakeBanner } from "@/components/WakeBanner";
 
 function Splash() {
   return (
@@ -79,6 +78,7 @@ export default function RootLayout() {
                 <BottomSheetModalProvider>
                   <StatusBar style="dark" />
                   {fontsLoaded ? <AuthGate /> : <Splash />}
+                  <WakeBanner />
                 </BottomSheetModalProvider>
               </ToastProvider>
             </AuthProvider>

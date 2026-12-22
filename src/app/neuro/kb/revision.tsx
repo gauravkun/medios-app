@@ -9,7 +9,7 @@ import { fs, radius, spacing } from "@/theme/tokens";
 import { AppHeader, EmptyState, Loading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { useKnowledgeBase } from "@/features/neuro/hooks";
-import { Tappable } from "@/features/neuro/ui/common";
+import { backOrHub, Disclaimer, Tappable } from "@/features/neuro/ui/common";
 
 export default function Revision() {
   const styles = useStyles();
@@ -38,7 +38,7 @@ export default function Revision() {
   if (kb.isLoading) {
     return (
       <View style={styles.container}>
-        <AppHeader title="Quick revision" subtitle={subtitle} onBack={() => router.back()} />
+        <AppHeader title="Quick revision" subtitle={subtitle} onBack={() => backOrHub(router)} />
         <Loading />
       </View>
     );
@@ -46,7 +46,7 @@ export default function Revision() {
   if (!cards.length) {
     return (
       <View style={styles.container}>
-        <AppHeader title="Quick revision" subtitle={subtitle} onBack={() => router.back()} />
+        <AppHeader title="Quick revision" subtitle={subtitle} onBack={() => backOrHub(router)} />
         <EmptyState icon="layers" title="No revision cards" />
       </View>
     );
@@ -55,8 +55,9 @@ export default function Revision() {
   const card = cards[i];
   return (
     <View style={styles.container}>
-      <AppHeader title="Quick revision" subtitle={subtitle} onBack={() => router.back()} />
+      <AppHeader title="Quick revision" subtitle={subtitle} onBack={() => backOrHub(router)} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 40 }]}>
+        <Disclaimer compact />
         <Text style={styles.counter} accessibilityLiveRegion="polite">
           Card {i + 1} of {cards.length} · Chapter {card.chapter}: {card.title}
         </Text>

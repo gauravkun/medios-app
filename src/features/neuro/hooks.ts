@@ -1,6 +1,9 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useFocusEffect } from "expo-router";
 
+import { apiFetch } from "@/lib/api";
+import { caseStore, useCase } from "./caseStore";
 import { loadEngines } from "./engine";
 import type { KnowledgeBase } from "./engine/types";
 
@@ -29,4 +32,27 @@ export function useDebounced<T>(value: T, ms: number): T {
     return () => clearTimeout(t);
   }, [value, ms]);
   return v;
+}
+
+/**
+ * The neurology case of one encounter. The screen opens it each time it gains focus, so a reload, a
+ * direct link or a return from another encounter always shows this encounter's case and no other.
+ * `ready` stays false until it is open; render no case text before then.
+ */
+export function useEncounterCase(encounterId: string | undefined) {
+  // Same query as the encounter hub, so the patient's name is usually already cached.
+  const enc = useQuery({
+    queryKey: ["clinical-encounter", encounterId],
+    queryFn: () => apiFetch<any>(`/clinical/encounters/${encounterId}`),
+    enabled: !!encounterId,
+  });
+  const p = enc.data?.patient;
+  const name = p ? `${p.first_name} ${p.last_name || ""}`.trim() : "";
+  useFocusEffect(
+    useCallback(() => {
+      if (encounterId) caseStore.open(encounterId, name);
+    }, [encounterId, name]),
+  );
+  const c = useCase();
+  return { ...c, ready: !!encounterId && c.encounterId === encounterId };
 }

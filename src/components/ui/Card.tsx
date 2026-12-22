@@ -21,6 +21,7 @@ export function Card({
     return (
       <Pressable
         testID={testID}
+        accessibilityRole="button"
         onPress={() => {
           haptic("light");
           onPress();

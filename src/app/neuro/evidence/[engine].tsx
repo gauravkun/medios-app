@@ -10,7 +10,7 @@ import { AppHeader, Loading } from "@/components/ui";
 import { useNeuroEngines } from "@/features/neuro/hooks";
 import { LOGIC_IDS, type ClassMetrics, type LogicId } from "@/features/neuro/engine";
 import { LEVEL_NAMES, LOGIC_NAMES, prettyId } from "@/features/neuro/engine/labels";
-import { Notice } from "@/features/neuro/ui/common";
+import { backOrHub, Notice } from "@/features/neuro/ui/common";
 import locMetrics from "@/features/neuro/data/localisation_metrics.json";
 
 /** Below this many held-out cases a figure is shown with a warning badge. */
@@ -119,7 +119,7 @@ export default function Evidence() {
   return (
     <View style={styles.container}>
       <Stack.Screen options={{ presentation: "modal" }} />
-      <AppHeader title="How good is this?" subtitle={title} onBack={() => router.back()} />
+      <AppHeader title="How good is this?" subtitle={title} onBack={() => backOrHub(router)} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 40 }]}>
         {body}
         <Text style={styles.foot}>

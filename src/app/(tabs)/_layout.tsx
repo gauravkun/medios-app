@@ -53,10 +53,6 @@ export default function TabsLayout() {
         options={{ title: "Documents", tabBarIcon: ({ color }) => <Icon name="file-text" size={22} color={color} /> }}
       />
       <Tabs.Screen
-        name="neuro"
-        options={{ title: "Neuro", tabBarIcon: ({ color }) => <Icon name="activity" size={22} color={color} /> }}
-      />
-      <Tabs.Screen
         name="profile"
         options={{ title: "Profile", tabBarIcon: ({ color }) => <Icon name="user" size={22} color={color} /> }}
       />

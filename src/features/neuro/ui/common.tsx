@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 
 import { makeStyles, useTheme } from "@/theme";
 import { fs, radius, spacing } from "@/theme/tokens";
-import { Icon, type IconName } from "@/components/Icon";
+import { Icon } from "@/components/Icon";
 
 // react-native-web adds `focused` to the Pressable state; native leaves it undefined.
 type PressState = PressableStateCallbackType & { focused?: boolean };
@@ -29,6 +29,23 @@ export function Tappable({
     >
       {children}
     </Pressable>
+  );
+}
+
+/** Header back for the neurology screens: after a web reload there is no history, so go to the encounter. */
+export function backOrHub(router: ReturnType<typeof useRouter>, encounterId?: string) {
+  if (router.canGoBack()) router.back();
+  else router.replace(encounterId ? `/history/${encounterId}` : "/(tabs)");
+}
+
+/** The in-memory privacy rule, shown wherever findings can be added to a case. */
+export function PrivacyNote() {
+  const styles = useStyles();
+  return (
+    <Text style={styles.privacy}>
+      Everything runs on this device. The case text is never saved or sent to a server; it is cleared when you sign out
+      or close the app.
+    </Text>
   );
 }
 
@@ -141,41 +158,6 @@ export function ResultCard({
   );
 }
 
-export function NavCard({
-  icon,
-  title,
-  subtitle,
-  onPress,
-  testID,
-}: {
-  icon: IconName;
-  title: string;
-  subtitle?: string;
-  onPress: () => void;
-  testID?: string;
-}) {
-  const styles = useStyles();
-  const { colors } = useTheme();
-  return (
-    <Tappable
-      onPress={onPress}
-      style={styles.navCard}
-      accessibilityRole="button"
-      accessibilityLabel={title}
-      testID={testID}
-    >
-      <View style={styles.navIcon}>
-        <Icon name={icon} size={20} color={colors.brandPrimary} />
-      </View>
-      <View style={{ flex: 1 }}>
-        <Text style={styles.navTitle}>{title}</Text>
-        {subtitle ? <Text style={styles.navSub}>{subtitle}</Text> : null}
-      </View>
-      <Icon name="chevron-right" size={18} color={colors.muted} />
-    </Tappable>
-  );
-}
-
 const useStyles = makeStyles((colors) => ({
   focus: { outlineWidth: 2, outlineStyle: "solid", outlineColor: colors.info, outlineOffset: 2 },
 
@@ -188,6 +170,7 @@ const useStyles = makeStyles((colors) => ({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
   },
+  privacy: { color: colors.muted, fontSize: fs.sm, lineHeight: 19 },
   disclaimerText: { flex: 1, color: colors.onBrandSecondary, fontSize: fs.sm, fontWeight: "600" },
 
   notice: {
@@ -240,26 +223,4 @@ const useStyles = makeStyles((colors) => ({
     borderRadius: radius.sm,
   },
   evidenceText: { color: colors.info, fontSize: fs.sm, fontWeight: "600" },
-
-  navCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.md,
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: colors.border,
-    padding: spacing.md,
-    minHeight: 64,
-  },
-  navIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.md,
-    backgroundColor: colors.brandSecondary,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  navTitle: { color: colors.onSurface, fontSize: fs.base, fontWeight: "700" },
-  navSub: { color: colors.muted, fontSize: fs.sm, marginTop: 2 },
 }));

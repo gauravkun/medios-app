@@ -12,7 +12,7 @@ import { Icon } from "@/components/Icon";
 import { useDebounced, useKnowledgeBase } from "@/features/neuro/hooks";
 import { searchKb, type KbHit } from "@/features/neuro/engine/kbSearch";
 import type { KbChapter } from "@/features/neuro/engine/types";
-import { Tappable } from "@/features/neuro/ui/common";
+import { backOrHub, Disclaimer, Tappable } from "@/features/neuro/ui/common";
 
 export default function KnowledgeBaseHome() {
   const styles = useStyles();
@@ -50,6 +50,7 @@ export default function KnowledgeBaseHome() {
           testID="neuro-kb-search"
         />
       </View>
+      <Disclaimer compact />
       <Tappable onPress={() => router.push("/neuro/kb/revision")} accessibilityRole="button" style={styles.revision}>
         <Icon name="layers" size={18} color={colors.brandPrimary} />
         <Text style={styles.revisionText}>Quick revision flashcards (all chapters)</Text>
@@ -67,7 +68,7 @@ export default function KnowledgeBaseHome() {
   if (kb.isLoading) {
     return (
       <View style={styles.container}>
-        <AppHeader title="Knowledge base" onBack={() => router.back()} />
+        <AppHeader title="Knowledge base" onBack={() => backOrHub(router)} />
         <Loading label="Loading the knowledge base…" />
       </View>
     );
@@ -75,7 +76,7 @@ export default function KnowledgeBaseHome() {
   if (!kb.data) {
     return (
       <View style={styles.container}>
-        <AppHeader title="Knowledge base" onBack={() => router.back()} />
+        <AppHeader title="Knowledge base" onBack={() => backOrHub(router)} />
         <EmptyState icon="alert-triangle" title="Could not load the knowledge base" />
       </View>
     );
@@ -83,7 +84,7 @@ export default function KnowledgeBaseHome() {
 
   return (
     <View style={styles.container}>
-      <AppHeader title="Knowledge base" subtitle="Harrison 21e, chapters 422 to 457" onBack={() => router.back()} />
+      <AppHeader title="Knowledge base" subtitle="Harrison 21e, chapters 422 to 457" onBack={() => backOrHub(router)} />
       {searching ? (
         <FlashList<KbHit>
           data={hits}

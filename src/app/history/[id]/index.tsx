@@ -85,11 +85,14 @@ export default function HistoryHub() {
     (a: number, c: any) => a + (c.progress.required_total - c.progress.required_answered),
     0,
   );
+  const name = p ? `${p.first_name} ${p.last_name || ""}`.trim() : "";
+  // The neurology case is kept per encounter; its screens take the encounter from the route.
+  const openNeuro = (pathname: "/neuro/case" | "/neuro/exam") => router.push({ pathname, params: { encounter: id } });
 
   return (
     <View style={styles.container}>
       <AppHeader
-        title={p ? `${p.first_name} ${p.last_name || ""}`.trim() : "Encounter"}
+        title={name || "Encounter"}
         subtitle={`${e.setting} · ${(e.encounter_at || "").slice(0, 16).replace("T", " ")}`}
         onBack={() => router.back()}
         right={<Badge label={STATUS_LABEL[e.status]} tone={statusTone(e.status)} />}
@@ -158,6 +161,29 @@ export default function HistoryHub() {
         ) : (
           <Text style={styles.muted}>Link a patient to use the cardiovascular tools.</Text>
         )}
+
+        <Text style={styles.section}>Neurology</Text>
+        <Row
+          icon="crosshair"
+          title="Neurological workup & localisation engine"
+          sub="Lesion level and sub-site, eight diagnostic logics and next tests — decision support, not a diagnosis"
+          onPress={() => openNeuro("/neuro/case")}
+          testID="hub-neuro-case"
+        />
+        <Row
+          icon="check-square"
+          title="CNS examination checklist"
+          sub="Step-by-step scheme; abnormal findings go into this encounter's neurology case"
+          onPress={() => openNeuro("/neuro/exam")}
+          testID="hub-neuro-exam"
+        />
+        <Row
+          icon="book"
+          title="Neurology knowledge base"
+          sub="Harrison 21e, chapters 422 to 457 — tables, search and quick revision"
+          onPress={() => router.push("/neuro/kb")}
+          testID="hub-neuro-kb"
+        />
 
         <Text style={styles.section}>Encounter data</Text>
         <Row

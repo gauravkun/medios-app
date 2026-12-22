@@ -1,5 +1,5 @@
 // Case workspace: one case text shared by every neurology engine, results update as you type.
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View, useWindowDimensions } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -8,8 +8,8 @@ import { makeStyles, useTheme } from "@/theme";
 import { fs, radius, spacing } from "@/theme/tokens";
 import { AppHeader, Loading, EmptyState } from "@/components/ui";
 import { Icon } from "@/components/Icon";
-import { caseStore, useCase } from "@/features/neuro/caseStore";
-import { useDebounced, useNeuroEngines } from "@/features/neuro/hooks";
+import { caseStore } from "@/features/neuro/caseStore";
+import { useDebounced, useEncounterCase, useNeuroEngines } from "@/features/neuro/hooks";
 import {
   LOGIC_IDS,
   localise,
@@ -20,7 +20,7 @@ import {
   type Proforma,
 } from "@/features/neuro/engine";
 import { LOGIC_NAMES } from "@/features/neuro/engine/labels";
-import { Disclaimer, Tappable } from "@/features/neuro/ui/common";
+import { backOrHub, Disclaimer, PrivacyNote, Tappable } from "@/features/neuro/ui/common";
 import { PhrasePicker } from "@/features/neuro/ui/PhrasePicker";
 import { LocalisationPanel, LogicPanel, NextTestsPanel } from "@/features/neuro/ui/results";
 import proformaJson from "@/features/neuro/data/proforma.json";
@@ -35,16 +35,10 @@ export default function CaseWorkspace() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const wide = width >= WIDE;
-  const params = useLocalSearchParams<{ logic?: string }>();
-  const { text, manual } = useCase();
+  const { encounter } = useLocalSearchParams<{ encounter?: string }>();
+  const { ready, label, text, manual } = useEncounterCase(encounter);
   const engines = useNeuroEngines();
   const debounced = useDebounced(text, 300);
-
-  // Opening a logic from the neurology home switches it on.
-  useEffect(() => {
-    const id = params.logic as LogicId | undefined;
-    if (id && LOGIC_IDS.includes(id) && caseStore.get().manual[id] === undefined) caseStore.setLogic(id, true);
-  }, [params.logic]);
 
   const suggested = useMemo(() => new Set(suggestLogics(debounced)), [debounced]);
   const selected = useMemo(() => LOGIC_IDS.filter((id) => manual[id] ?? suggested.has(id)), [manual, suggested]);
@@ -100,11 +94,16 @@ export default function CaseWorkspace() {
           <Icon name="x" size={16} color={colors.onSurfaceSecondary} />
           <Text style={styles.ghostText}>Clear case</Text>
         </Tappable>
-        <Tappable onPress={() => router.push("/neuro/exam")} accessibilityRole="button" style={styles.ghostBtn}>
+        <Tappable
+          onPress={() => router.push({ pathname: "/neuro/exam", params: { encounter } })}
+          accessibilityRole="button"
+          style={styles.ghostBtn}
+        >
           <Icon name="clipboard" size={16} color={colors.onSurfaceSecondary} />
           <Text style={styles.ghostText}>Examination checklist</Text>
         </Tappable>
       </View>
+      <PrivacyNote />
 
       <Text style={styles.h2} accessibilityRole="header">
         Diagnostic logics
@@ -174,8 +173,20 @@ export default function CaseWorkspace() {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-      <AppHeader title="Neurology case" subtitle="Decision support, not a diagnosis" onBack={() => router.back()} />
-      {wide ? (
+      <AppHeader
+        title="Neurology case"
+        subtitle={label || "Decision support, not a diagnosis"}
+        onBack={() => backOrHub(router, encounter)}
+      />
+      {!encounter ? (
+        <EmptyState
+          icon="user"
+          title="Open this from a patient's encounter"
+          subtitle="The neurology case belongs to one encounter. Open the patient, then the encounter, then Neurology."
+        />
+      ) : !ready ? (
+        <Loading />
+      ) : wide ? (
         <View style={styles.wide}>
           <ScrollView
             style={styles.pane}

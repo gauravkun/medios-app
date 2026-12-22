@@ -11,6 +11,7 @@ import { StatusBar } from "expo-status-bar";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { queryClient } from "@/lib/query-client";
 import { AuthProvider, useAuth } from "@/features/auth";
+import { caseStore } from "@/features/neuro/caseStore";
 import { ToastProvider } from "@/components/toast";
 import { WakeBanner } from "@/components/WakeBanner";
 
@@ -44,6 +45,11 @@ function AuthGate() {
       router.replace("/(tabs)");
     }
   }, [user, loading, segments, router]);
+
+  // Neurology case text is patient-identifiable and lives in memory; drop it when the session ends.
+  useEffect(() => {
+    if (!user) caseStore.reset();
+  }, [user]);
 
   if (loading) return <Splash />;
 

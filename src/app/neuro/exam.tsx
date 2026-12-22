@@ -2,17 +2,16 @@
 // proforma findings; tapping one appends it to the shared case text.
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { makeStyles, useTheme } from "@/theme";
 import { fs, radius, spacing } from "@/theme/tokens";
 import { AppHeader, EmptyState, Loading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
-import { useCase } from "@/features/neuro/caseStore";
-import { useKnowledgeBase } from "@/features/neuro/hooks";
+import { useEncounterCase, useKnowledgeBase } from "@/features/neuro/hooks";
 import type { KbSection, Proforma, TableBlock } from "@/features/neuro/engine/types";
-import { Disclaimer, Tappable } from "@/features/neuro/ui/common";
+import { backOrHub, Disclaimer, PrivacyNote, Tappable } from "@/features/neuro/ui/common";
 import { KbBlockView } from "@/features/neuro/ui/kb";
 import { PhrasePicker } from "@/features/neuro/ui/PhrasePicker";
 import proformaJson from "@/features/neuro/data/proforma.json";
@@ -54,14 +53,27 @@ export default function CnsExam() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const kb = useKnowledgeBase();
-  const { text } = useCase();
+  const { encounter } = useLocalSearchParams<{ encounter?: string }>();
+  const { ready, label, text } = useEncounterCase(encounter);
   const [done, setDone] = useState<Record<string, boolean>>({});
   const [open, setOpen] = useState<string | null>(null);
 
-  if (kb.isLoading) {
+  if (!encounter) {
     return (
       <View style={styles.container}>
-        <AppHeader title="CNS examination" onBack={() => router.back()} />
+        <AppHeader title="CNS examination" onBack={() => backOrHub(router)} />
+        <EmptyState
+          icon="user"
+          title="Open this from a patient's encounter"
+          subtitle="Findings are added to one encounter's neurology case. Open the patient, then the encounter, then Neurology."
+        />
+      </View>
+    );
+  }
+  if (kb.isLoading || !ready) {
+    return (
+      <View style={styles.container}>
+        <AppHeader title="CNS examination" onBack={() => backOrHub(router, encounter)} />
         <Loading label="Loading the examination scheme…" />
       </View>
     );
@@ -69,7 +81,7 @@ export default function CnsExam() {
   if (!kb.data) {
     return (
       <View style={styles.container}>
-        <AppHeader title="CNS examination" onBack={() => router.back()} />
+        <AppHeader title="CNS examination" onBack={() => backOrHub(router, encounter)} />
         <EmptyState icon="alert-triangle" title="Could not load the examination scheme" />
       </View>
     );
@@ -78,11 +90,17 @@ export default function CnsExam() {
   const exam = kb.data.exam;
   return (
     <View style={styles.container}>
-      <AppHeader title="CNS examination" subtitle={exam.provenance} onBack={() => router.back()} />
+      <AppHeader title="CNS examination" subtitle={label || undefined} onBack={() => backOrHub(router, encounter)} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 40 }]}>
         <Text style={styles.summary}>{exam.summary}</Text>
+        <Text style={styles.provenance}>Source: {exam.provenance}</Text>
         <Disclaimer />
-        <Tappable onPress={() => router.push("/neuro/case")} accessibilityRole="button" style={styles.caseBtn}>
+        <PrivacyNote />
+        <Tappable
+          onPress={() => router.push({ pathname: "/neuro/case", params: { encounter } })}
+          accessibilityRole="button"
+          style={styles.caseBtn}
+        >
           <Icon name="edit-3" size={18} color={colors.onBrandPrimary} />
           <Text style={styles.caseBtnText}>
             Open case workspace{text ? ` (${text.split(/(?<=\.)\s+/).filter(Boolean).length} findings)` : ""}
@@ -152,6 +170,7 @@ const useStyles = makeStyles((colors) => ({
   container: { flex: 1, backgroundColor: colors.surfaceSecondary },
   content: { padding: spacing.lg, gap: spacing.md, maxWidth: 960, width: "100%", alignSelf: "center" },
   summary: { color: colors.onSurface, fontSize: fs.base, lineHeight: 22 },
+  provenance: { color: colors.muted, fontSize: fs.sm, fontStyle: "italic" },
   caseBtn: {
     flexDirection: "row",
     alignItems: "center",

@@ -8,6 +8,8 @@ import { spacing, fs, radius } from "@/theme/tokens";
 import { apiFetch } from "@/lib/api";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Card, Chip, EmptyState, Loading, Badge } from "@/components/ui";
+import { formatDate } from "@/features/encounters/format";
+import { LoadError } from "@/features/encounters/LoadError";
 
 const FILTERS = [
   { label: "All", type: "All" },
@@ -39,7 +41,7 @@ export default function Documents() {
   const router = useRouter();
   const [filter, setFilter] = useState("All");
 
-  const { data, isLoading } = useQuery({
+  const { data, error, isLoading, isFetching, refetch } = useQuery({
     queryKey: ["documents", filter],
     queryFn: () => apiFetch(`/documents${filter !== "All" ? `?doc_type=${filter}` : ""}`),
   });
@@ -67,9 +69,11 @@ export default function Documents() {
 
       {isLoading ? (
         <Loading />
+      ) : !data ? (
+        <LoadError what="your documents" error={error} onRetry={refetch} retrying={isFetching} />
       ) : (
         <FlatList
-          data={data || []}
+          data={data}
           keyExtractor={(d: any) => d.id}
           contentContainerStyle={{ padding: spacing.lg, paddingTop: spacing.sm, paddingBottom: insets.bottom + 40 }}
           ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}
@@ -77,7 +81,7 @@ export default function Documents() {
             <EmptyState
               icon="file-text"
               title="No documents yet"
-              subtitle="Generate a HOPI or discharge summary from an encounter to see it here."
+              subtitle="Open an encounter and choose Documents to make a full history or discharge summary."
               testID="documents-empty"
             />
           }
@@ -90,10 +94,10 @@ export default function Documents() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.title}>{d.title}</Text>
                   <Text style={styles.meta}>
-                    {d.patient_name || "Patient"} · {(d.created_at || "").slice(0, 10)}
+                    {d.patient_name || "Patient"} · {formatDate(d.created_at)}
                   </Text>
                 </View>
-                {d.ai_generated ? <Badge label="AI" tone="info" /> : null}
+                {d.ai_generated ? <Badge label="AI draft" tone="warning" /> : null}
               </View>
             </Card>
           )}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { View, Text, ScrollView, RefreshControl, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
@@ -7,7 +8,13 @@ import { spacing, fs, radius } from "@/theme/tokens";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/features/auth";
 import { Icon } from "@/components/Icon";
-import { Card, Loading, Avatar, Badge } from "@/components/ui";
+import { Card, Loading, Avatar } from "@/components/ui";
+import { patientDetail, patientName } from "@/features/encounters/format";
+import { useRefresh } from "@/features/encounters/hooks";
+import { pendingWork, type HubEncounter } from "@/features/encounters/list";
+import { LoadError } from "@/features/encounters/LoadError";
+import { RemoveEncounterDialog } from "@/features/encounters/RemoveEncounterDialog";
+import { EarlierEncounterRow, EncounterRow } from "@/features/encounters/rows";
 
 function greeting() {
   const h = new Date().getHours();
@@ -28,7 +35,7 @@ function StatCard({ label, value, icon, tone }: any) {
   return (
     <View style={styles.statCard}>
       <Icon name={icon} size={18} color={tone} />
-      <Text style={styles.statValue}>{value ?? 0}</Text>
+      <Text style={styles.statValue}>{value ?? "–"}</Text>
       <Text style={styles.statLabel}>{label}</Text>
     </View>
   );
@@ -41,12 +48,16 @@ export default function Home() {
   const router = useRouter();
   const { user } = useAuth();
 
-  const { data, isLoading, refetch, isRefetching } = useQuery({
+  const [removing, setRemoving] = useState<HubEncounter | null>(null);
+
+  const { data, error, isLoading, isFetching, refetch } = useQuery({
     queryKey: ["dashboard"],
     queryFn: () => apiFetch("/dashboard"),
   });
+  const { refreshing, onRefresh } = useRefresh(refetch);
 
   const stats = data?.stats || {};
+  const { unfinished, earlierDrafts } = pendingWork(data ?? {});
 
   if (isLoading) return <Loading label="Loading your workspace…" />;
 
@@ -54,7 +65,7 @@ export default function Home() {
     <ScrollView
       style={styles.container}
       contentContainerStyle={{ paddingTop: insets.top + spacing.md, paddingBottom: spacing.xxxl }}
-      refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={colors.brandPrimary} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.brandPrimary} />}
       showsVerticalScrollIndicator={false}
     >
       <View style={styles.header}>
@@ -67,11 +78,20 @@ export default function Home() {
         <Avatar name={user?.name} size={46} />
       </View>
 
-      <View style={styles.statsRow}>
-        <StatCard label="Seen today" value={stats.patients_today} icon="user-check" tone={colors.info} />
-        <StatCard label="Docs done" value={stats.documents_completed} icon="check-circle" tone={colors.success} />
-        <StatCard label="Pending" value={stats.documents_pending} icon="clock" tone={colors.warning} />
-      </View>
+      {data ? (
+        <View style={styles.statsRow}>
+          <StatCard label="Seen today" value={stats.patients_today} icon="user-check" tone={colors.info} />
+          <StatCard label="Docs done" value={stats.documents_completed} icon="check-circle" tone={colors.success} />
+          <StatCard label="Pending" value={stats.documents_pending} icon="clock" tone={colors.warning} />
+        </View>
+      ) : (
+        <LoadError what="your workspace" error={error} onRetry={refetch} retrying={isFetching} />
+      )}
+      {data && error ? (
+        <Text style={styles.stale} accessibilityRole="alert" testID="home-stale">
+          Could not refresh. This list may be out of date.
+        </Text>
+      ) : null}
 
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Quick actions</Text>
@@ -92,64 +112,63 @@ export default function Home() {
         </View>
       </View>
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Pending documentation</Text>
-        {(data?.pending_documentation || []).length === 0 ? (
-          <Card>
-            <Text style={styles.muted}>All caught up. No drafts pending.</Text>
-          </Card>
-        ) : (
-          data.pending_documentation.map((e: any) => (
-            <Card
-              key={e.id}
-              onPress={() => router.push(`/encounter/${e.id}`)}
-              style={{ marginBottom: spacing.sm }}
-              testID={`pending-${e.id}`}
-            >
-              <View style={styles.rowBetween}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.itemTitle}>
-                    {e.encounter_type} · {e.department}
-                  </Text>
-                  <Text style={styles.muted}>{e.complaints?.length || 0} complaint(s) documented</Text>
-                </View>
-                <Badge label="Draft" tone="warning" />
-              </View>
+      {unfinished ? (
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Unfinished encounters</Text>
+          {unfinished.items.length === 0 ? (
+            <Card>
+              <Text style={styles.muted}>None. Encounters you start stay here until you complete them.</Text>
             </Card>
-          ))
-        )}
-      </View>
+          ) : (
+            unfinished.items.map((e) => <EncounterRow key={e.id} encounter={e} showPatient onRemove={setRemoving} />)
+          )}
+          {unfinished.total > unfinished.items.length ? (
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push("/history")}
+              style={({ pressed }) => [styles.seeAll, pressed && { opacity: 0.7 }]}
+              testID="unfinished-see-all"
+            >
+              <Text style={styles.seeAllText}>See all ({unfinished.total})</Text>
+              <Icon name="chevron-right" size={18} color={colors.brandPrimary} />
+            </Pressable>
+          ) : null}
+        </View>
+      ) : null}
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Recent patients</Text>
-        {(data?.recent_patients || []).length === 0 ? (
-          <Card>
-            <Text style={styles.muted}>No patients yet. Create your first patient to start.</Text>
-          </Card>
-        ) : (
-          data.recent_patients.map((p: any) => (
-            <Card
-              key={p.id}
-              onPress={() => router.push(`/patient/${p.id}`)}
-              style={{ marginBottom: spacing.sm }}
-              testID={`recent-patient-${p.id}`}
-            >
-              <View style={styles.patientRow}>
-                <Avatar name={`${p.first_name} ${p.last_name || ""}`} />
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.itemTitle}>
-                    {p.first_name} {p.last_name || ""}
-                  </Text>
-                  <Text style={styles.muted}>
-                    {p.age ? `${p.age}y` : ""} {p.sex || ""} · {p.mrn}
-                  </Text>
-                </View>
-                <Icon name="chevron-right" size={20} color={colors.muted} />
-              </View>
+      {earlierDrafts.length ? (
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Earlier drafts</Text>
+          {earlierDrafts.map((e) => (
+            <EarlierEncounterRow key={e.id} encounter={e} />
+          ))}
+        </View>
+      ) : null}
+
+      {data ? (
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Recent patients</Text>
+          {(data.recent_patients || []).length === 0 ? (
+            <Card>
+              <Text style={styles.muted}>No patients yet. Create your first patient to start.</Text>
             </Card>
-          ))
-        )}
-      </View>
+          ) : (
+            data.recent_patients.map((p: any) => (
+              <Card key={p.id} onPress={() => router.push(`/patient/${p.id}`)} testID={`recent-patient-${p.id}`}>
+                <View style={styles.patientRow}>
+                  <Avatar name={patientName(p)} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.itemTitle}>{patientName(p)}</Text>
+                    <Text style={styles.muted}>{patientDetail(p)}</Text>
+                  </View>
+                  <Icon name="chevron-right" size={20} color={colors.muted} />
+                </View>
+              </Card>
+            ))
+          )}
+        </View>
+      ) : null}
+      <RemoveEncounterDialog encounter={removing} onClose={() => setRemoving(null)} />
     </ScrollView>
   );
 }
@@ -178,7 +197,7 @@ const useStyles = makeStyles((colors) => ({
   statValue: { color: colors.onSurface, fontSize: fs.xxl, fontWeight: "800" },
   statLabel: { color: colors.muted, fontSize: fs.sm },
 
-  section: { paddingHorizontal: spacing.lg, marginBottom: spacing.xl, gap: spacing.md },
+  section: { paddingHorizontal: spacing.lg, marginBottom: spacing.xl, gap: spacing.sm },
   sectionTitle: { color: colors.onSurface, fontSize: fs.lg, fontWeight: "700" },
 
   grid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
@@ -195,7 +214,9 @@ const useStyles = makeStyles((colors) => ({
   quickIcon: { width: 48, height: 48, borderRadius: radius.md, alignItems: "center", justifyContent: "center" },
   quickLabel: { color: colors.onSurface, fontSize: fs.lg, fontWeight: "700" },
 
-  rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.md },
+  stale: { color: colors.error, fontSize: fs.base, paddingHorizontal: spacing.lg, marginBottom: spacing.lg },
+  seeAll: { flexDirection: "row", alignItems: "center", gap: spacing.xs, minHeight: 44 },
+  seeAllText: { color: colors.brandPrimary, fontSize: fs.base, fontWeight: "700" },
   patientRow: { flexDirection: "row", alignItems: "center", gap: spacing.md },
   itemTitle: { color: colors.onSurface, fontSize: fs.lg, fontWeight: "600" },
   muted: { color: colors.muted, fontSize: fs.base, marginTop: 1 },

@@ -8,6 +8,7 @@ import { spacing, fs, radius } from "@/theme/tokens";
 import { apiFetch } from "@/lib/api";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Avatar, EmptyState, Field, Button, Loading } from "@/components/ui";
+import { LoadError } from "@/features/encounters/LoadError";
 
 export default function Patients() {
   const styles = useStyles();
@@ -16,7 +17,7 @@ export default function Patients() {
   const router = useRouter();
   const [search, setSearch] = useState("");
 
-  const { data, isLoading } = useQuery({
+  const { data, error, isLoading, isFetching, refetch } = useQuery({
     queryKey: ["patients", search],
     queryFn: () => apiFetch(`/patients${search ? `?search=${encodeURIComponent(search)}` : ""}`),
   });
@@ -39,9 +40,11 @@ export default function Patients() {
 
       {isLoading ? (
         <Loading />
+      ) : !data ? (
+        <LoadError what="your patients" error={error} onRetry={refetch} retrying={isFetching} />
       ) : (
         <FlatList
-          data={data || []}
+          data={data}
           keyExtractor={(p: any) => p.id}
           contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: insets.bottom + 90 }}
           ItemSeparatorComponent={() => <View style={{ height: spacing.sm }} />}

@@ -3,12 +3,18 @@ import { View, Pressable, Platform } from "react-native";
 import { useTheme, makeStyles } from "@/theme";
 import { Icon } from "@/components/Icon";
 
-function CenterButton({ onPress, accessibilityState }: any) {
+function CenterButton({ onPress, "aria-selected": focused }: any) {
   const styles = useStyles();
   const { colors } = useTheme();
-  const focused = accessibilityState?.selected;
   return (
-    <Pressable onPress={onPress} style={styles.centerWrap} testID="tab-new-encounter">
+    <Pressable
+      onPress={onPress}
+      style={styles.centerWrap}
+      accessibilityRole="button"
+      accessibilityLabel="New encounter"
+      aria-selected={focused}
+      testID="tab-new-encounter"
+    >
       <View style={[styles.centerBtn, focused && { backgroundColor: colors.brand }]}>
         <Icon name="plus" size={28} color={colors.onBrandPrimary} />
       </View>

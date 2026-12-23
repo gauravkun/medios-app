@@ -9,9 +9,10 @@ import { makeStyles, useTheme } from "@/theme";
 import { fs, radius, spacing } from "@/theme/tokens";
 import { AppHeader, EmptyState, Loading } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { caseStore } from "@/features/neuro/caseStore";
 import { useEncounterCase, useKnowledgeBase } from "@/features/neuro/hooks";
 import type { KbSection, Proforma, TableBlock } from "@/features/neuro/engine/types";
-import { backOrHub, Disclaimer, PrivacyNote, Tappable } from "@/features/neuro/ui/common";
+import { backOrHub, CaseStatus, Disclaimer, LoadFailed, PrivacyNote, Tappable } from "@/features/neuro/ui/common";
 import { KbBlockView } from "@/features/neuro/ui/kb";
 import { PhrasePicker } from "@/features/neuro/ui/PhrasePicker";
 import proformaJson from "@/features/neuro/data/proforma.json";
@@ -28,15 +29,20 @@ const FINDINGS: [RegExp, string[]][] = [
   [/^Coordination and gait/, ["COORDINATION", "STANCE AND WALKING"]],
 ];
 
-/** One checklist step per table row: the first column names the step, the rest describe it. */
+/**
+ * One checklist step per table row: the first column names the step (or the second when it is empty), the rest
+ * describe it. The key is saved with the encounter, so it uses the name, which survives a reordered data file.
+ */
 function steps(s: KbSection) {
   return s.blocks
     .filter((b): b is TableBlock => b.type === "table")
-    .flatMap((t, ti) =>
-      t.rows.map((row, ri) => {
+    .flatMap((t) =>
+      t.rows.map((row) => {
         const [first, ...rest] = t.columns;
+        const name = row[first] || row[rest[0]];
         return {
-          key: `${s.id}-${ti}-${ri}`,
+          key: `${s.id}: ${name}`,
+          name,
           title: row[first] ?? "",
           detail: rest
             .map((c) => (row[c] ? `${c}: ${row[c]}` : ""))
@@ -54,8 +60,9 @@ export default function CnsExam() {
   const insets = useSafeAreaInsets();
   const kb = useKnowledgeBase();
   const { encounter } = useLocalSearchParams<{ encounter?: string }>();
-  const { ready, label, text } = useEncounterCase(encounter);
-  const [done, setDone] = useState<Record<string, boolean>>({});
+  const { ready, c, status, loadError, reload } = useEncounterCase(encounter);
+  const { label, text, locked } = c;
+  const done = new Set(c.examDone);
   const [open, setOpen] = useState<string | null>(null);
 
   if (!encounter) {
@@ -67,6 +74,14 @@ export default function CnsExam() {
           title="Open this from a patient's encounter"
           subtitle="Findings are added to one encounter's neurology case. Open the patient, then the encounter, then Neurology."
         />
+      </View>
+    );
+  }
+  if (loadError) {
+    return (
+      <View style={styles.container}>
+        <AppHeader title="CNS examination" onBack={() => backOrHub(router, encounter)} />
+        <LoadFailed message={loadError} onRetry={reload} />
       </View>
     );
   }
@@ -92,10 +107,11 @@ export default function CnsExam() {
     <View style={styles.container}>
       <AppHeader title="CNS examination" subtitle={label || undefined} onBack={() => backOrHub(router, encounter)} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 40 }]}>
+        <CaseStatus c={c} status={status} />
         <Text style={styles.summary}>{exam.summary}</Text>
         <Text style={styles.provenance}>Source: {exam.provenance}</Text>
         <Disclaimer />
-        <PrivacyNote />
+        {locked ? null : <PrivacyNote />}
         <Tappable
           onPress={() => router.push({ pathname: "/neuro/case", params: { encounter } })}
           accessibilityRole="button"
@@ -110,7 +126,7 @@ export default function CnsExam() {
         {exam.sections.map((s) => {
           const isOpen = open === s.id;
           const list = steps(s);
-          const doneCount = list.filter((x) => done[x.key]).length;
+          const doneCount = list.filter((x) => done.has(x.key)).length;
           const findingSections = FINDINGS.find(([rx]) => rx.test(s.title))?.[1];
           const other = s.blocks.filter((b) => b.type !== "table");
           return (
@@ -134,15 +150,20 @@ export default function CnsExam() {
                   {list.map((step) => (
                     <Tappable
                       key={step.key}
-                      onPress={() => setDone((d) => ({ ...d, [step.key]: !d[step.key] }))}
+                      onPress={() => caseStore.toggleStep(step.key)}
+                      disabled={locked}
                       accessibilityRole="checkbox"
-                      accessibilityState={{ checked: !!done[step.key] }}
-                      accessibilityLabel={`${step.title} examined`}
+                      accessibilityState={{ checked: done.has(step.key), disabled: locked }}
+                      accessibilityLabel={`${step.name} examined`}
                       style={styles.step}
                     >
-                      <Icon name={done[step.key] ? "check-square" : "square"} size={20} color={colors.brandPrimary} />
+                      <Icon
+                        name={done.has(step.key) ? "check-square" : "square"}
+                        size={20}
+                        color={locked ? colors.muted : colors.brandPrimary}
+                      />
                       <View style={{ flex: 1 }}>
-                        <Text style={[styles.stepTitle, done[step.key] && styles.stepDone]}>{step.title}</Text>
+                        <Text style={[styles.stepTitle, done.has(step.key) && styles.stepDone]}>{step.title}</Text>
                         {step.detail ? <Text style={styles.stepDetail}>{step.detail}</Text> : null}
                       </View>
                     </Tappable>
@@ -150,7 +171,7 @@ export default function CnsExam() {
                   {other.map((b, i) => (
                     <KbBlockView key={i} b={b} />
                   ))}
-                  {findingSections ? (
+                  {findingSections && !locked ? (
                     <View style={styles.findings}>
                       <Text style={styles.findingsTitle}>Abnormal findings: tap to add to the case</Text>
                       <PhrasePicker proforma={proforma} only={findingSections} />

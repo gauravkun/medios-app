@@ -1,10 +1,34 @@
-// The case text shared by the workspace and the examination checklist. Kept in memory only: it is
-// never saved, sent to the API or logged (patient-identifiable free text).
+// The neurology case of each encounter, shared by the workspace and the examination checklist. caseSync.ts saves
+// it with the encounter; this is the copy the screens edit. The text is patient-identifiable: never log it, and
+// forget it when the session ends (reset).
 import { useSyncExternalStore } from "react";
 
-import type { LogicId } from "./engine/types";
+import type { LocLevel, LogicId, TestGroup } from "./engine";
 
-type CaseState = {
+/** Engine output as stored with the case (medios-api docs/specs/encounter-hub.md, section 2). */
+export type EngineResults = {
+  engine_version: string;
+  localisation: {
+    levels: { level: LocLevel; prob: number }[];
+    sub: string | null;
+    low_confidence: boolean;
+    supporting: string[];
+  } | null;
+  logics: { id: LogicId; title: string; low_confidence: boolean; ranked: { dx: string; prob: number }[] }[];
+  next_tests: TestGroup[];
+};
+
+export type NeuroRecord = {
+  revision: number;
+  case_text: string;
+  manual_logics: Partial<Record<LogicId, boolean>>;
+  exam_done: string[];
+  results: EngineResults | null;
+  created_at?: string;
+  examiner_name?: string | null;
+};
+
+export type CaseState = {
   /** The encounter this case belongs to; empty when none is open. */
   encounterId: string;
   /** Who the case is about, shown in the neurology headers. */
@@ -12,24 +36,68 @@ type CaseState = {
   text: string;
   /** Logics the doctor switched on (true) or off (false) by hand; unset ones follow the suggestions. */
   manual: Partial<Record<LogicId, boolean>>;
+  /** Checklist steps marked as examined. A missing step was not marked; it is not a normal finding. */
+  examDone: string[];
+  /** The encounter is completed or closed: nothing may be changed. */
+  locked: boolean;
+  /** The lock kept the last changes out of the record. After the unlock only the doctor sends or drops them. */
+  refused: boolean;
+  /** False until the saved case has been read from the server. */
+  loaded: boolean;
+  /** Counts the doctor's changes; the case has unsaved ones while this differs from `savedEdit`. */
+  edit: number;
+  savedEdit: number;
+  /** The saved record this case is based on. */
+  record: NeuroRecord | null;
+  /** A newer record saved elsewhere while this case has unsaved changes; the doctor chooses which to keep. */
+  conflict: NeuroRecord | null;
+  /** Why the last load or save failed. */
+  error: string | null;
 };
 
-const blank = (encounterId = ""): CaseState => ({ encounterId, label: "", text: "", manual: {} });
+const blank = (encounterId = ""): CaseState => ({
+  encounterId,
+  label: "",
+  text: "",
+  manual: {},
+  examDone: [],
+  locked: false,
+  refused: false,
+  loaded: false,
+  edit: 0,
+  savedEdit: 0,
+  record: null,
+  conflict: null,
+  error: null,
+});
+
+export const isUnsaved = (c: CaseState) => c.edit !== c.savedEdit;
 
 // One case per encounter, so one patient's findings never appear under another patient's name.
 const cases = new Map<string, CaseState>();
-let state = blank();
+const NONE = blank();
+let openId = "";
 const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
 
-function set(next: Partial<CaseState>) {
-  if (!state.encounterId) return; // no encounter open: nothing may be written
-  state = { ...state, ...next };
-  cases.set(state.encounterId, state);
-  listeners.forEach((l) => l());
+/** Update one encounter's case, open or not. Does nothing once the case has been forgotten. */
+function patch(encounterId: string, next: Partial<CaseState>) {
+  const c = cases.get(encounterId);
+  if (!c) return;
+  cases.set(encounterId, { ...c, ...next });
+  notify();
+}
+
+/** A change made by the doctor to the open case. */
+function change(next: Partial<Pick<CaseState, "text" | "manual" | "examDone">>) {
+  const c = caseStore.get();
+  if (!c.locked) patch(c.encounterId, { ...next, edit: c.edit + 1 });
 }
 
 export const caseStore = {
-  get: () => state,
+  get: () => cases.get(openId) ?? NONE,
+  peek: (encounterId: string) => cases.get(encounterId),
+  patch,
   subscribe(listener: () => void) {
     listeners.add(listener);
     return () => {
@@ -37,28 +105,34 @@ export const caseStore = {
     };
   },
   /** Switch to one encounter's case (the workspace and the checklist call this on focus). */
-  open(encounterId: string, label: string) {
+  open(encounterId: string, label: string, locked = false) {
     if (!encounterId) return;
-    const saved = cases.get(encounterId);
-    if (encounterId === state.encounterId && label === state.label) return;
-    state = { ...(saved ?? blank(encounterId)), label };
-    cases.set(encounterId, state);
-    listeners.forEach((l) => l());
+    const c = cases.get(encounterId) ?? blank(encounterId);
+    if (encounterId === openId && label === c.label && locked === c.locked) return;
+    openId = encounterId;
+    const unlocked = c.locked && !locked;
+    const refused = c.refused || (unlocked && isUnsaved(c));
+    cases.set(encounterId, { ...c, label, locked, refused, error: unlocked ? null : c.error });
+    notify();
   },
-  setText: (text: string) => set({ text }),
+  setText: (text: string) => change({ text }),
   /** Append one finding as its own sentence. */
   append(phrase: string) {
-    const current = state.text.trimEnd();
-    set({ text: current ? `${current} ${phrase}` : phrase });
+    const current = caseStore.get().text.trimEnd();
+    change({ text: current ? `${current} ${phrase}` : phrase });
   },
-  setLogic: (id: LogicId, on: boolean) => set({ manual: { ...state.manual, [id]: on } }),
-  /** Empty the open case; it stays with its encounter. */
-  clear: () => set({ text: "", manual: {} }),
+  setLogic: (id: LogicId, on: boolean) => change({ manual: { ...caseStore.get().manual, [id]: on } }),
+  toggleStep(step: string) {
+    const { examDone } = caseStore.get();
+    change({ examDone: examDone.includes(step) ? examDone.filter((s) => s !== step) : [...examDone, step] });
+  },
+  /** Empty the open case; it stays with its encounter. Checklist ticks are kept: they are unticked on the checklist. */
+  clear: () => change({ text: "", manual: {} }),
   /** Forget every case. Called when the session ends, so the next user of the device sees none of it. */
   reset() {
     cases.clear();
-    state = blank();
-    listeners.forEach((l) => l());
+    openId = "";
+    notify();
   },
 };
 

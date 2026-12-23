@@ -1,10 +1,17 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Pressable, Text, View, type PressableStateCallbackType, type StyleProp, type ViewStyle } from "react-native";
 import { useRouter } from "expo-router";
 
 import { makeStyles, useTheme } from "@/theme";
 import { fs, radius, spacing } from "@/theme/tokens";
 import { Icon } from "@/components/Icon";
+import { Button, EmptyState } from "@/components/ui";
+import { useToast } from "@/components/toast";
+import { formatDateTime } from "@/features/encounters/format";
+import { SaveStatus } from "@/features/history";
+import { isLockedStatus, LockNotice } from "@/features/history/lock";
+import { isUnsaved, type CaseState } from "../caseStore";
+import { flushNeuroCase, keepMyCase, loadSavedCase } from "../caseSync";
 
 // react-native-web adds `focused` to the Pressable state; native leaves it undefined.
 type PressState = PressableStateCallbackType & { focused?: boolean };
@@ -32,20 +39,101 @@ export function Tappable({
   );
 }
 
-/** Header back for the neurology screens: after a web reload there is no history, so go to the encounter. */
-export function backOrHub(router: ReturnType<typeof useRouter>, encounterId?: string) {
-  if (router.canGoBack()) router.back();
-  else router.replace(encounterId ? `/history/${encounterId}` : "/(tabs)");
-}
+export { backOrHub } from "@/features/history/back";
 
-/** The in-memory privacy rule, shown wherever findings can be added to a case. */
+/** Shown wherever findings can be added to a case. */
 export function PrivacyNote() {
   const styles = useStyles();
   return (
     <Text style={styles.privacy}>
-      Everything runs on this device. The case text is never saved or sent to a server; it is cleared when you sign out
-      or close the app.
+      Your findings and the engine results are saved with this encounter. Do not type the patient&apos;s name, phone
+      number or other identifiers.
     </Text>
+  );
+}
+
+export function LoadFailed({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <EmptyState
+      icon="alert-triangle"
+      title="Could not load the neurology case"
+      subtitle={message}
+      cta={<Button title="Try again" onPress={onRetry} />}
+      testID="neuro-load-failed"
+    />
+  );
+}
+
+/** How the case stands with the encounter's record: saving, changed elsewhere, or locked. */
+export function CaseStatus({ c, status }: { c: CaseState; status?: string }) {
+  const styles = useStyles();
+  const { show } = useToast(); // stable, unlike the object around it
+  const unsaved = isUnsaved(c);
+  const { encounterId, error } = c;
+  useEffect(() => {
+    if (error) show(error, "error");
+  }, [error, show]);
+  const loadSaved = (
+    <Button
+      title="Load the saved version"
+      variant="secondary"
+      onPress={() => loadSavedCase(encounterId)}
+      testID="neuro-load-saved"
+    />
+  );
+
+  if (c.locked) {
+    return (
+      <View style={styles.status}>
+        <LockNotice status={isLockedStatus(status) ? status : undefined} encounterId={encounterId} />
+        {unsaved ? (
+          <>
+            <Notice tone="error">
+              Your last changes were not saved, because the encounter was locked first. They are still shown here but
+              are not part of the record. If an addendum is started, you can save them with it.
+            </Notice>
+            {loadSaved}
+          </>
+        ) : null}
+      </View>
+    );
+  }
+  if (c.conflict) {
+    const { created_at, examiner_name, case_text } = c.conflict;
+    const saved = [created_at && formatDateTime(created_at), examiner_name].filter(Boolean).join(", ");
+    return (
+      <View style={styles.status} testID="neuro-conflict" accessibilityRole="alert">
+        <Notice tone="error">
+          This case was changed elsewhere. Your version below is not saved. Choose which one to keep.
+        </Notice>
+        <Text style={styles.savedLabel}>Saved version{saved ? ` (${saved})` : ""}</Text>
+        <Text style={styles.savedText} selectable>
+          {case_text || "No case text"}
+        </Text>
+        <Button title="Keep mine" onPress={() => keepMyCase(encounterId)} testID="neuro-keep-mine" />
+        {loadSaved}
+      </View>
+    );
+  }
+  if (c.refused) {
+    return (
+      <View style={styles.status} testID="neuro-refused" accessibilityRole="alert">
+        <Notice tone="error">
+          Your version below is not saved, because the encounter was locked first. It is not part of the record.
+        </Notice>
+        <Button title="Save it with this addendum" onPress={() => keepMyCase(encounterId)} testID="neuro-keep-mine" />
+        {loadSaved}
+      </View>
+    );
+  }
+  return (
+    <View>
+      <SaveStatus
+        state={unsaved ? (error ? "error" : "saving") : c.record ? "saved" : "idle"}
+        onRetry={() => void flushNeuroCase(encounterId).catch(() => {})} // a new failure shows its own toast
+      />
+      {unsaved && error ? <Text style={styles.saveError}>{error}</Text> : null}
+    </View>
   );
 }
 
@@ -171,6 +259,11 @@ const useStyles = makeStyles((colors) => ({
     paddingVertical: spacing.sm,
   },
   privacy: { color: colors.muted, fontSize: fs.sm, lineHeight: 19 },
+
+  status: { gap: spacing.sm },
+  savedLabel: { color: colors.onSurfaceSecondary, fontSize: fs.sm, fontWeight: "700" },
+  savedText: { color: colors.onSurface, fontSize: fs.base, lineHeight: 22 },
+  saveError: { color: colors.error, fontSize: fs.sm },
   disclaimerText: { flex: 1, color: colors.onBrandSecondary, fontSize: fs.sm, fontWeight: "600" },
 
   notice: {

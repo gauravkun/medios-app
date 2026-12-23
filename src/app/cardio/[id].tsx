@@ -1,17 +1,26 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { View, Text, Pressable, ActivityIndicator, ScrollView } from "react-native";
+import { useEffect, useState } from "react";
+import { View, Text, Pressable, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useRouter, useLocalSearchParams } from "expo-router";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useNavigation, useRouter, useLocalSearchParams } from "expo-router";
+import { useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 import * as ImagePicker from "expo-image-picker";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
-import { apiFetch, type ApiBody } from "@/lib/api";
+import { AI_TIMEOUT_MS, ApiError, apiFetch, type ApiBody } from "@/lib/api";
 import { uploadForm } from "@/lib/upload";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Button, Card, Loading, Badge } from "@/components/ui";
 import { SchemaForm } from "@/features/history/Questionnaire";
 import { useToast } from "@/components/toast";
+import { makeDocument } from "@/features/encounters/documents";
+import { errorText, formatDateTime, patientName } from "@/features/encounters/format";
+import { LoadError } from "@/features/encounters/LoadError";
+import { SaveStatus, UnsavedNotice, useAutosave } from "@/features/history";
+import { backOrHub } from "@/features/history/back";
+import { LockNotice, type RecordLock } from "@/features/history/lock";
+import { savesSettled } from "@/features/history/saves";
+
+type Cardio = { presentation: string | null; answers: Record<string, any> };
 
 function redFlags(schema: any, answers: Record<string, any>): string[] {
   if (!schema) return [];
@@ -32,74 +41,101 @@ function redFlags(schema: any, answers: Record<string, any>): string[] {
   return out;
 }
 
+/** A part that is not there yet, or could not be loaded, must not look like an empty one. */
+function Missing({ what, query }: { what: string; query: UseQueryResult<any> }) {
+  if (query.isLoading) return <Loading />;
+  if (!query.isError && !query.isPaused) return null;
+  return <LoadError what={what} error={query.error} onRetry={query.refetch} retrying={query.isFetching} />;
+}
+
 export default function CardioScreen() {
   const styles = useStyles();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const navigation = useNavigation();
   const qc = useQueryClient();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
 
-  const { data, isLoading } = useQuery({ queryKey: ["encounter", id], queryFn: () => apiFetch(`/encounters/${id}`) });
-  const { data: presentations } = useQuery({
+  const { data, error, refetch, isFetching } = useQuery({
+    queryKey: ["encounter", id],
+    queryFn: async () => {
+      await savesSettled(`cardio/${id}`);
+      return apiFetch(`/encounters/${id}`);
+    },
+    gcTime: 0, // opened again, it starts from the stored answers and not from an older copy
+  });
+  const lock: RecordLock = data?.lock ?? null;
+  const locked = !!lock?.locked;
+  const presentations = useQuery({
     queryKey: ["cardio-presentations"],
     queryFn: () => apiFetch("/cardio/presentations"),
   });
 
-  const [presentation, setPresentation] = useState<string | null>(null);
-  const [answers, setAnswers] = useState<Record<string, any>>({});
-  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle");
+  const [draft, setDraft] = useState<Cardio | null>(null); // null: nothing unsaved, show the server's answers
   const [ecgBusy, setEcgBusy] = useState(false);
   const [genBusy, setGenBusy] = useState(false);
-  const hydrated = useRef(false);
-  const timer = useRef<any>(null);
-  const latest = useRef<any>({});
-
-  useEffect(() => {
-    if (data && !hydrated.current) {
-      const c = data.encounter.cardio || {};
-      setPresentation(c.presentation || null);
-      setAnswers(c.answers || {});
-      latest.current = { cardio: { presentation: c.presentation || null, answers: c.answers || {} } };
-      hydrated.current = true;
-    }
-  }, [data]);
+  const saved = data?.encounter?.cardio;
+  const { presentation, answers }: Cardio = draft ?? {
+    presentation: saved?.presentation || null,
+    answers: saved?.answers || {},
+  };
 
   const patient = data?.patient;
-  const { data: schema } = useQuery({
+  const questions = useQuery({
     queryKey: ["cardio-schema", presentation],
     queryFn: () => apiFetch(`/cardio/schema/${presentation}`),
     enabled: !!presentation,
   });
-  const { data: ecgs } = useQuery({
+  const schema = questions.data;
+  const ecgs = useQuery({
     queryKey: ["ecg", patient?.id],
     queryFn: () => apiFetch(`/ecg?patient_id=${patient.id}`),
     enabled: !!patient?.id,
   });
 
-  const save = useCallback(() => {
-    setSaveState("saving");
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(async () => {
+  const save = useAutosave<Cardio>(
+    async (cardio) => {
       try {
-        await apiFetch(`/encounters/${id}`, { method: "PATCH", body: latest.current });
-        setSaveState("saved");
-      } catch {
-        setSaveState("idle");
+        const encounter = await apiFetch(`/encounters/${id}`, { method: "PATCH", body: { cardio } });
+        if (qc.getQueryData(["encounter", id])) {
+          // A read that started before this save would bring the older answers back.
+          await qc.cancelQueries({ queryKey: ["encounter", id] });
+          qc.setQueryData(["encounter", id], (old: any) => old && { ...old, encounter });
+        }
+        setDraft((d) => (d === cardio ? null : d));
+      } catch (e: any) {
+        if (e.status === 409) refetch(); // locked since this screen loaded
+        throw e;
       }
-    }, 600);
-  }, [id]);
-
-  const choosePresentation = (pid: string) => {
-    setPresentation(pid);
-    latest.current.cardio = { presentation: pid, answers };
-    save();
+    },
+    600,
+    locked,
+    {
+      record: `cardio/${id}`,
+      label: "Heart workup",
+      hub: lock?.encounter_id,
+      href: `/cardio/${id}`,
+      ready: !!data,
+      restore: setDraft,
+    },
+  );
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the lock ended this draft
+    if (save.lost) setDraft(null); // the stored answers may have been changed under an addendum since
+  }, [save.lost]);
+  const change = (next: Cardio) => {
+    if (locked) return;
+    setDraft(next);
+    save.schedule(next);
   };
-  const updateAnswers = (v: Record<string, any>) => {
-    setAnswers(v);
-    latest.current.cardio = { presentation, answers: v };
-    save();
+
+  /** Both take long. When the doctor went on to another patient meanwhile, the message says whom it is about. */
+  const failedLater = (what: string, e: any, otherwise: string) => {
+    if (e?.status === 401) return; // signed out: no patient's name on the sign-in page
+    const text = e instanceof ApiError && e.status >= 500 && e.status !== 503 ? otherwise : errorText(e);
+    toast.show(navigation.isFocused() ? text : `${what} of ${patientName(patient)}: ${text}`, "error");
   };
 
   const analyzeEcg = async () => {
@@ -111,6 +147,7 @@ export default function CardioScreen() {
       const attachment = await uploadForm<{ id: string }>(`/upload?patient_id=${patient.id}&encounter_id=${id}`, {
         uri: a.uri,
         name: a.fileName || "ecg.jpg",
+        file: a.file,
       });
       const study = await apiFetch<any>("/ecg/analyze", {
         method: "POST",
@@ -119,11 +156,22 @@ export default function CardioScreen() {
           encounter_id: id,
           patient_id: patient.id,
         } satisfies ApiBody<"EcgAnalyzeBody">,
+        timeoutMs: AI_TIMEOUT_MS,
       });
       qc.invalidateQueries({ queryKey: ["ecg", patient.id] });
-      router.push(`/ecg/${study.id}`);
-    } catch {
-      toast.show("ECG analysis failed. Try a clearer image.", "error");
+      const here = navigation.isFocused();
+      const name = patientName(patient);
+      if (study.encounter_id === null) {
+        qc.invalidateQueries({ queryKey: ["encounter", id] }); // locked since this screen loaded
+        toast.show(
+          `The encounter was completed meanwhile. This ECG is saved with ${name}, not in the encounter.`,
+          "info",
+        );
+      } else if (!here) toast.show(`ECG of ${name} is ready. Open it from the heart workup.`, "info");
+      if (here) router.push(`/ecg/${study.id}`);
+    } catch (e: any) {
+      if (e?.status === 409) refetch();
+      failedLater("ECG", e, "ECG analysis failed. Try a clearer image.");
     } finally {
       setEcgBusy(false);
     }
@@ -136,25 +184,31 @@ export default function CardioScreen() {
     }
     setGenBusy(true);
     try {
-      await apiFetch(`/encounters/${id}`, { method: "PATCH", body: latest.current });
-      const doc = await apiFetch<any>("/documents/generate", {
-        method: "POST",
-        body: { encounter_id: id, doc_type: "cardiovascular_history" } satisfies ApiBody<"GenerateBody">,
-      });
+      if (!(await save.flush())) return; // the document is made from the saved answers
+      const doc = await makeDocument("/documents/generate", {
+        encounter_id: id,
+        doc_type: "cardiovascular_history",
+      } satisfies ApiBody<"GenerateBody">);
       qc.invalidateQueries({ queryKey: ["documents"] });
-      router.push(`/document/${doc.id}`);
+      if (navigation.isFocused()) router.push(`/document/${doc.id}`);
+      else toast.show(`Heart history of ${patientName(patient)} is ready. Open it from Documents.`, "info");
     } catch (e: any) {
-      toast.show([400, 402, 429].includes(e?.status) ? e.message : "Generation failed.", "error");
+      if (e?.status === 409) refetch();
+      failedLater("Heart history", e, "Generation failed.");
     } finally {
       setGenBusy(false);
     }
   };
 
-  if (isLoading || !data) {
+  if (!data) {
     return (
       <View style={styles.container}>
-        <AppHeader title="Cardiovascular" onBack={() => router.back()} />
-        <Loading />
+        <AppHeader title="Cardiovascular" onBack={() => backOrHub(router, lock?.encounter_id)} />
+        {error ? (
+          <LoadError what="the heart workup" error={error} onRetry={refetch} retrying={isFetching} />
+        ) : (
+          <Loading />
+        )}
       </View>
     );
   }
@@ -167,17 +221,9 @@ export default function CardioScreen() {
       <AppHeader
         title="Cardiovascular workup"
         subtitle={fullName}
-        onBack={() => router.back()}
+        onBack={() => backOrHub(router, lock?.encounter_id)}
         testID="cardio-header"
-        right={
-          <View style={styles.saveBadge}>
-            {saveState === "saving" ? (
-              <ActivityIndicator size="small" color={colors.muted} />
-            ) : saveState === "saved" ? (
-              <Icon name="check" size={14} color={colors.success} />
-            ) : null}
-          </View>
-        }
+        right={<SaveStatus state={save.state} onRetry={locked ? undefined : save.flush} />}
       />
 
       <ScrollView
@@ -185,15 +231,20 @@ export default function CardioScreen() {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
+        {locked ? <LockNotice status={lock?.status} encounterId={lock?.encounter_id} /> : null}
+        {(locked && draft) || save.lost ? <UnsavedNotice again={!draft} /> : null}
         <Text style={styles.q}>What is the main presentation?</Text>
         <View style={styles.grid}>
-          {(presentations || []).map((p: any) => {
+          {(presentations.data || []).map((p: any) => {
             const sel = presentation === p.id;
             return (
               <Pressable
                 key={p.id}
                 testID={`cardio-present-${p.id}`}
-                onPress={() => choosePresentation(p.id)}
+                onPress={() => change({ presentation: p.id, answers })}
+                disabled={locked}
+                accessibilityRole="button"
+                accessibilityState={{ selected: sel, disabled: locked }}
                 style={[styles.presentCard, sel && styles.presentSel]}
               >
                 <Icon name={p.icon} size={22} color={sel ? colors.onBrandPrimary : colors.brandPrimary} />
@@ -202,6 +253,7 @@ export default function CardioScreen() {
             );
           })}
         </View>
+        {presentations.data ? null : <Missing what="the presentations" query={presentations} />}
 
         {flags.length ? (
           <View style={styles.flagBanner} testID="cardio-red-flags">
@@ -211,23 +263,28 @@ export default function CardioScreen() {
         ) : null}
 
         {presentation && schema ? (
-          <View style={{ gap: spacing.lg }}>
-            <SchemaForm schema={schema} value={answers} onChange={updateAnswers} />
+          <View style={{ gap: spacing.lg, pointerEvents: locked ? "none" : "auto" }} aria-disabled={locked}>
+            <SchemaForm schema={schema} value={answers} onChange={(v) => change({ presentation, answers: v })} />
           </View>
-        ) : null}
+        ) : (
+          <Missing what="the questions and red flags" query={questions} />
+        )}
 
         {/* ECG */}
         <View style={{ gap: spacing.md }}>
           <Text style={styles.q}>ECG</Text>
-          <Button
-            title={ecgBusy ? "Analyzing ECG…" : "Analyze ECG"}
-            icon="upload"
-            variant="secondary"
-            onPress={analyzeEcg}
-            loading={ecgBusy}
-            testID="cardio-analyze-ecg"
-          />
-          {(ecgs || []).length >= 2 ? (
+          {locked ? null : (
+            <Button
+              title={ecgBusy ? "Analyzing ECG…" : "Analyze ECG"}
+              icon="upload"
+              variant="secondary"
+              onPress={analyzeEcg}
+              loading={ecgBusy}
+              testID="cardio-analyze-ecg"
+            />
+          )}
+          {ecgs.data?.length ? null : <Missing what="the earlier ECGs" query={ecgs} />}
+          {(ecgs.data || []).length >= 2 ? (
             <Button
               title="Compare ECGs over time"
               icon="trending-up"
@@ -236,7 +293,7 @@ export default function CardioScreen() {
               testID="cardio-ecg-timeline"
             />
           ) : null}
-          {(ecgs || []).map((s: any) => {
+          {(ecgs.data || []).map((s: any) => {
             const ai = s.ai_interpretation || {};
             const urgent = (ai.urgent_flags || []).length > 0;
             return (
@@ -249,7 +306,7 @@ export default function CardioScreen() {
                     <Text style={styles.ecgRead} numberOfLines={2}>
                       {ai.rapid_read || "ECG analysis"}
                     </Text>
-                    <Text style={styles.muted}>{(s.created_at || "").slice(0, 16).replace("T", " ")}</Text>
+                    <Text style={styles.muted}>{formatDateTime(s.created_at)}</Text>
                   </View>
                   <Badge
                     label={
@@ -276,23 +333,24 @@ export default function CardioScreen() {
         </View>
       </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
-        <Button
-          title="Generate cardiovascular history"
-          icon="file-text"
-          onPress={generate}
-          loading={genBusy}
-          disabled={!presentation}
-          testID="cardio-generate"
-        />
-      </View>
+      {locked ? null : (
+        <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
+          <Button
+            title="Generate cardiovascular history"
+            icon="file-text"
+            onPress={generate}
+            loading={genBusy}
+            disabled={!presentation}
+            testID="cardio-generate"
+          />
+        </View>
+      )}
     </View>
   );
 }
 
 const useStyles = makeStyles((colors) => ({
   container: { flex: 1, backgroundColor: colors.surfaceSecondary },
-  saveBadge: { flexDirection: "row", alignItems: "center", minWidth: 20 },
   q: { color: colors.onSurface, fontSize: fs.xl, fontWeight: "800" },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   presentCard: {

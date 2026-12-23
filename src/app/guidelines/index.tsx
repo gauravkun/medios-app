@@ -77,7 +77,7 @@ export default function Guidelines() {
     try {
       await uploadForm(
         "/clinical/guidelines/hospital/documents",
-        { uri: a.uri, name: a.name },
+        { uri: a.uri, name: a.name, file: a.file },
         { title: a.name.replace(/\.[a-z]+$/i, "") },
       );
       toast.show("Uploaded — reading the guideline", "success");

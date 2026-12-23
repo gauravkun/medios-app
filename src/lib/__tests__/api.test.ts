@@ -1,4 +1,7 @@
+import { Platform } from "react-native";
+
 import {
+  AUTH_TOKEN_KEY,
   apiFetch,
   saveToken,
   isApiSlow,
@@ -80,12 +83,85 @@ describe("session expiry", () => {
     expect(handler).not.toHaveBeenCalled();
   });
 
+  it.each([200, 401])("drops the answer (%s) to a request of an earlier session", async (status) => {
+    const handler = jest.fn();
+    setUnauthorizedHandler(handler);
+    await saveToken("doctor-a");
+    let answer!: (r: unknown) => void;
+    globalThis.fetch = jest.fn(() => new Promise((resolve) => (answer = resolve))) as unknown as typeof fetch;
+    const late = apiFetch("/patients/p1");
+    await Promise.resolve();
+    await saveToken("doctor-b");
+    answer({
+      ok: status < 400,
+      status,
+      headers: { get: () => "application/json" },
+      json: async () => ({ first_name: "Asha", detail: "Session expired" }),
+    });
+    await expect(late).rejects.toMatchObject({ status: 401, message: "Your session ended. Please sign in again." });
+    expect(handler).not.toHaveBeenCalled(); // doctor B stays signed in
+    await saveToken(null);
+  });
+
+  it("a request sent after sign-out does not sign the next doctor out", async () => {
+    const handler = jest.fn();
+    setUnauthorizedHandler(handler);
+    await saveToken(null);
+    let answer!: (r: unknown) => void;
+    globalThis.fetch = jest.fn(() => new Promise((resolve) => (answer = resolve))) as unknown as typeof fetch;
+    const late = apiFetch("/exam", { method: "PUT", body: {} });
+    await Promise.resolve();
+    await saveToken("doctor-b");
+    answer({ ok: false, status: 401, headers: { get: () => null }, json: async () => ({ detail: "Not signed in" }) });
+    await expect(late).rejects.toMatchObject({ status: 401 });
+    expect(handler).not.toHaveBeenCalled();
+    await saveToken(null);
+  });
+
   it("does not sign out on other errors", async () => {
     const handler = jest.fn();
     setUnauthorizedHandler(handler);
     mockFetch(403, { detail: "Forbidden" });
     await expect(apiFetch("/admin/users")).rejects.toThrow();
     expect(handler).not.toHaveBeenCalled();
+  });
+});
+
+describe("two browser tabs", () => {
+  const kept: Record<string, string> = {};
+  const os = Platform.OS;
+  const before = window.localStorage;
+  beforeEach(() => {
+    Platform.OS = "web";
+    const localStorage = {
+      getItem: (k: string) => kept[k] ?? null,
+      setItem: (k: string, v: string) => (kept[k] = v),
+      removeItem: (k: string) => delete kept[k],
+    };
+    Object.defineProperty(window, "localStorage", { configurable: true, value: localStorage });
+    setUnauthorizedHandler(() => void saveToken(null)); // as AuthProvider does
+  });
+  afterEach(() => {
+    Platform.OS = os;
+    Object.defineProperty(window, "localStorage", { configurable: true, value: before });
+    setUnauthorizedHandler(null);
+  });
+
+  it("the old tab's 401 keeps the session of the next doctor, and does not use it", async () => {
+    await saveToken("doctor-a");
+    kept[AUTH_TOKEN_KEY] = "doctor-b"; // signed in on the other tab
+    mockFetch(401, { detail: "Session expired" });
+    await expect(apiFetch("/patients")).rejects.toMatchObject({ status: 401 });
+    expect(kept[AUTH_TOKEN_KEY]).toBe("doctor-b");
+    await expect(apiFetch("/patients")).rejects.toMatchObject({ status: 401 });
+    const headers = (globalThis.fetch as jest.Mock).mock.calls.map(([, init]) => init.headers.Authorization);
+    expect(headers).toEqual(["Bearer doctor-a", undefined]);
+  });
+
+  it("removes its own session", async () => {
+    await saveToken("doctor-a");
+    await saveToken(null);
+    expect(kept).toEqual({});
   });
 });
 
@@ -140,6 +216,29 @@ describe("timeout", () => {
   });
 });
 
+describe("an answer whose body never arrives", () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it.each([
+    [200, { status: 0, message: expect.stringContaining("too long") }],
+    [409, { status: 409 }],
+  ])("ends at the time limit (%s)", async (status, error) => {
+    globalThis.fetch = jest.fn(async (_url: string, init: RequestInit) => ({
+      ok: status < 400,
+      status,
+      headers: { get: () => "application/json" },
+      json: () =>
+        new Promise((_resolve, reject) => init.signal!.addEventListener("abort", () => reject(new Error("aborted")))),
+    })) as any;
+    const settled = jest.fn();
+    apiFetch("/patients").then(settled, settled);
+    await jest.advanceTimersByTimeAsync(TIMEOUT_MS + 1);
+    expect(settled).toHaveBeenCalledWith(expect.objectContaining(error));
+    expect(isApiSlow()).toBe(false);
+  });
+});
+
 describe("uploadForm", () => {
   it("posts multipart data with the bearer token and no JSON content type", async () => {
     await saveToken("tok");
@@ -148,13 +247,23 @@ describe("uploadForm", () => {
       .mockResolvedValueOnce({ blob: async () => new Blob(["x"]) })
       .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ id: "att1" }) });
     globalThis.fetch = fetchMock as any;
-    await expect(uploadForm("/upload?patient_id=p1", { uri: "blob:local", name: "ecg.jpg" })).resolves.toEqual({
+    await expect(
+      uploadForm("/upload?patient_id=p1", { uri: "file:///ecg.jpg", name: "ecg.jpg", file: undefined }),
+    ).resolves.toEqual({
       id: "att1",
     });
     const [url, init] = fetchMock.mock.calls[1];
     expect(url).toBe("https://api.test/api/upload?patient_id=p1");
     expect(init.headers).toEqual({ Authorization: "Bearer tok" });
     expect(init.body).toBeInstanceOf(FormData);
+  });
+
+  it("sends the browser's own file on web: the site's security policy blocks fetching a blob: address", async () => {
+    mockFetch(200, { id: "att1" });
+    const file = new Blob(["x"]) as File;
+    await uploadForm("/upload", { uri: "blob:https://app.test/1", name: "rx.pdf", file });
+    const urls = (globalThis.fetch as jest.Mock).mock.calls.map(([url]) => url);
+    expect(urls).toEqual(["https://api.test/api/upload"]);
   });
 });
 

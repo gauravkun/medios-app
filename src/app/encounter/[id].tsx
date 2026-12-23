@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { View, Text, Pressable, ActivityIndicator, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter, useLocalSearchParams } from "expo-router";
@@ -9,13 +9,32 @@ import * as DocumentPicker from "expo-document-picker";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
 import { apiFetch, type ApiBody } from "@/lib/api";
-import { uploadForm } from "@/lib/upload";
+import type { UploadFile } from "@/lib/upload";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Button, Card, Chip, Field, Loading, IconButton, EmptyState, Badge } from "@/components/ui";
+import { makeDocument } from "@/features/encounters/documents";
+import { errorText, mayBeStored } from "@/features/encounters/format";
 import { SchemaForm } from "@/features/history/Questionnaire";
+import { useReadPrescription } from "@/features/prescription/api";
+import { Tick } from "@/features/prescription/controls";
+import { readWarnings } from "@/features/prescription/medicine";
+import type { ReadMedicine } from "@/features/prescription/types";
 import { useToast } from "@/components/toast";
 
 const RECENT = ["Fever", "Cough", "Abdominal pain", "Chest pain", "Headache", "Vomiting", "Breathlessness"];
+
+/** A medicine in the sheet: read by AI, or typed by the doctor. Everything that is saved has a field here. */
+type SheetMedicine = ReadMedicine & { id?: string; source?: string; _include: boolean };
+
+const MED_FIELDS = [
+  ["generic_name", "Generic name"],
+  ["brand_name", "Brand name"],
+  ["strength", "Strength"],
+  ["frequency", "Frequency"],
+  ["duration", "Duration"],
+  ["route", "Route"],
+  ["indication", "What it is for"],
+] as const;
 
 function summarize(inst: any): string[] {
   const a = inst.answers || {};
@@ -69,8 +88,7 @@ export default function EncounterScreen() {
   const [pickerSearch, setPickerSearch] = useState("");
   const [editing, setEditing] = useState<any | null>(null);
   const [formSheet, setFormSheet] = useState<{ key: string; title: string; schema: any } | null>(null);
-  const [extractedMeds, setExtractedMeds] = useState<any[] | null>(null);
-  const [ocrBusy, setOcrBusy] = useState(false);
+  const [extractedMeds, setExtractedMeds] = useState<SheetMedicine[]>([]);
   const hydrated = useRef(false);
   const saveTimer = useRef<any>(null);
   const latest = useRef<any>({});
@@ -100,6 +118,7 @@ export default function EncounterScreen() {
   }, [data]);
 
   const patient = data?.patient;
+  const read = useReadPrescription(id, patient?.id);
 
   const { data: patientBundle } = useQuery({
     queryKey: ["patient", patient?.id],
@@ -194,27 +213,19 @@ export default function EncounterScreen() {
   };
 
   // ---- Medication upload + OCR ----
-  const uploadAndExtract = async (uri: string, name: string) => {
-    setOcrBusy(true);
+  const uploadAndExtract = (file: UploadFile) => {
+    setExtractedMeds([]);
     medsRef.current?.expand();
-    try {
-      const attachment = await uploadForm<{ id: string }>(`/upload?patient_id=${patient.id}&encounter_id=${id}`, {
-        uri,
-        name,
-      });
-      const out = await apiFetch<{ medications: any[] }>("/medications/extract", {
-        method: "POST",
-        body: { attachment_id: attachment.id } satisfies ApiBody<"ExtractBody">,
-      });
-      setExtractedMeds(out.medications.map((m) => ({ ...m, _include: true })));
-      if (!out.medications.length) toast.show("No medications detected. Add manually.", "info");
-    } catch {
-      toast.show("Couldn't process prescription.", "error");
-      setExtractedMeds([]);
-    } finally {
-      setOcrBusy(false);
-    }
+    // Nothing starts ticked: the doctor ticks each medicine after checking it against the original.
+    read.mutate(file, {
+      onSuccess: (out) => setExtractedMeds(out.medications.map((m) => ({ ...m, _include: false }))),
+    });
   };
+  const changeMed = useCallback(
+    (index: number, patch: Partial<SheetMedicine>) =>
+      setExtractedMeds((now) => now.map((m, i) => (i === index ? { ...m, ...patch } : m))),
+    [setExtractedMeds],
+  );
 
   const takePhoto = async () => {
     const perm = await ImagePicker.requestCameraPermissionsAsync();
@@ -225,43 +236,63 @@ export default function EncounterScreen() {
     const res = await ImagePicker.launchCameraAsync({ quality: 0.6 });
     if (!res.canceled && res.assets[0]) {
       const a = res.assets[0];
-      uploadAndExtract(a.uri, a.fileName || "photo.jpg");
+      uploadAndExtract({ uri: a.uri, name: a.fileName || "photo.jpg", file: a.file });
     }
   };
   const pickImage = async () => {
     const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.6 });
     if (!res.canceled && res.assets[0]) {
       const a = res.assets[0];
-      uploadAndExtract(a.uri, a.fileName || "image.jpg");
+      uploadAndExtract({ uri: a.uri, name: a.fileName || "image.jpg", file: a.file });
     }
   };
   const pickPdf = async () => {
     const res = await DocumentPicker.getDocumentAsync({ type: "application/pdf", copyToCacheDirectory: true });
     if (!res.canceled && res.assets[0]) {
       const a = res.assets[0];
-      // PDFs are stored but OCR only reads images; inform user.
-      uploadAndExtract(a.uri, a.name || "doc.pdf");
+      uploadAndExtract({ uri: a.uri, name: a.name || "doc.pdf", file: a.file });
     }
   };
 
+  const checkedMeds = extractedMeds.filter((m) => m._include);
+  const [medsBusy, setMedsBusy] = useState(false);
   const confirmMeds = async () => {
-    const meds = (extractedMeds || []).filter((m) => m._include);
+    if (checkedMeds.some((m) => !m.generic_name?.trim() && !m.brand_name?.trim())) {
+      toast.show("Enter the medicine name.", "error");
+      return;
+    }
+    setMedsBusy(true);
     try {
       await apiFetch("/medications/confirm", {
         method: "POST",
-        body: { patient_id: patient.id, encounter_id: id, medications: meds } satisfies ApiBody<"ConfirmMedsBody">,
+        body: {
+          patient_id: patient.id,
+          encounter_id: id,
+          medications: checkedMeds,
+        } satisfies ApiBody<"ConfirmMedsBody">,
       });
       qc.invalidateQueries({ queryKey: ["patient", patient.id] });
-      toast.show(`${meds.length} medication(s) added`, "success");
-      medsRef.current?.close();
-      setExtractedMeds(null);
-    } catch {
-      toast.show("Couldn't save medications.", "error");
+      toast.show(`${checkedMeds.length} medication(s) added`, "success");
+      // Medicines that were not ticked stay here, so none is dropped without the doctor deciding.
+      if (checkedMeds.length === extractedMeds.length) medsRef.current?.close();
+      else setExtractedMeds((now) => now.filter((m) => !checkedMeds.some((c) => c.id === m.id)));
+    } catch (e) {
+      qc.invalidateQueries({ queryKey: ["patient", patient.id] });
+      toast.show(
+        mayBeStored(e)
+          ? "No clear answer: the medicines may already be stored. Check the list before you add them again."
+          : errorText(e),
+        "error",
+      );
+    } finally {
+      setMedsBusy(false);
     }
   };
 
   const addManualMed = () => {
-    setExtractedMeds([{ id: `m-${Date.now()}`, _include: true, source: "DOCTOR" }]);
+    // While a file is being read, the sheet shows that instead.
+    if (!read.isPending)
+      setExtractedMeds((now) => [...now, { id: `m-${Date.now()}`, _include: true, source: "DOCTOR" }]);
     medsRef.current?.expand();
   };
 
@@ -281,10 +312,10 @@ export default function EncounterScreen() {
     setGenerating(doc_type);
     try {
       await apiFetch(`/encounters/${id}`, { method: "PATCH", body: latest.current });
-      const doc = await apiFetch<any>("/documents/generate", {
-        method: "POST",
-        body: { encounter_id: id, doc_type } satisfies ApiBody<"GenerateBody">,
-      });
+      const doc = await makeDocument("/documents/generate", {
+        encounter_id: id,
+        doc_type,
+      } satisfies ApiBody<"GenerateBody">);
       qc.invalidateQueries({ queryKey: ["documents"] });
       qc.invalidateQueries({ queryKey: ["dashboard"] });
       router.push(`/document/${doc.id}`);
@@ -753,7 +784,10 @@ export default function EncounterScreen() {
         backdropComponent={renderBackdrop}
         backgroundStyle={styles.sheetBg}
         handleIndicatorStyle={styles.handle}
-        onClose={() => setExtractedMeds(null)}
+        onClose={() => {
+          setExtractedMeds([]);
+          if (!read.isPending) read.reset();
+        }}
       >
         <BottomSheetScrollView
           contentContainerStyle={{
@@ -762,76 +796,100 @@ export default function EncounterScreen() {
             gap: spacing.md,
           }}
         >
-          <View style={{ backgroundColor: colors.surface, gap: spacing.xs }}>
-            <Text style={styles.sheetTitle}>AI extracted medications</Text>
-            <Text style={styles.aiNote}>Review and confirm before adding. AI can misread — verify each item.</Text>
-          </View>
-          {ocrBusy ? (
+          {read.isIdle ? (
+            <Text style={styles.sheetTitle}>Add medicine</Text>
+          ) : (
+            <View style={{ backgroundColor: colors.surface, gap: spacing.xs }}>
+              <Text style={styles.sheetTitle}>AI extracted medications</Text>
+              <Text style={styles.aiNote}>Read by AI. Check every medicine against the original.</Text>
+            </View>
+          )}
+          {read.isPending ? (
             <View style={{ paddingVertical: spacing.xxl, alignItems: "center", gap: spacing.md }}>
               <ActivityIndicator color={colors.brandPrimary} size="large" />
-              <Text style={styles.muted}>Extracting medications…</Text>
+              <Text style={styles.muted}>Uploading and reading. This can take a few minutes. Keep this open.</Text>
             </View>
-          ) : extractedMeds && extractedMeds.length ? (
+          ) : read.isError ? (
             <>
-              {extractedMeds.map((m, i) => (
-                <View key={m.id || i} style={[styles.medCard, !m._include && { opacity: 0.5 }]}>
-                  <View style={styles.rowBetween}>
-                    <Field
-                      value={m.generic_name || m.brand_name || ""}
-                      onChangeText={(t) =>
-                        setExtractedMeds((arr) => arr!.map((x, j) => (j === i ? { ...x, generic_name: t } : x)))
-                      }
-                      placeholder="Drug name"
-                      style={{ flex: 1 }}
-                      testID={`med-name-${i}`}
-                    />
-                    <Pressable
-                      onPress={() =>
-                        setExtractedMeds((arr) => arr!.map((x, j) => (j === i ? { ...x, _include: !x._include } : x)))
-                      }
-                      style={{ marginLeft: spacing.sm }}
-                    >
-                      <Icon
-                        name={m._include ? "check-square" : "square"}
-                        size={24}
-                        color={m._include ? colors.brandPrimary : colors.muted}
-                      />
-                    </Pressable>
-                  </View>
-                  <View style={{ flexDirection: "row", gap: spacing.sm, marginTop: spacing.sm }}>
-                    <Field
-                      value={m.strength || ""}
-                      onChangeText={(t) =>
-                        setExtractedMeds((arr) => arr!.map((x, j) => (j === i ? { ...x, strength: t } : x)))
-                      }
-                      placeholder="Strength"
-                      style={{ flex: 1 }}
-                    />
-                    <Field
-                      value={m.frequency || ""}
-                      onChangeText={(t) =>
-                        setExtractedMeds((arr) => arr!.map((x, j) => (j === i ? { ...x, frequency: t } : x)))
-                      }
-                      placeholder="Frequency"
-                      style={{ flex: 1 }}
-                    />
-                  </View>
-                </View>
-              ))}
-              <Button title="Confirm & add medications" icon="check" onPress={confirmMeds} testID="confirm-meds" />
+              <Text style={styles.readProblem} accessibilityRole="alert" testID="med-read-error">
+                {errorText(read.error)}
+              </Text>
+              <Button
+                title="Try again"
+                icon="refresh-cw"
+                onPress={() => uploadAndExtract(read.variables)}
+                testID="med-read-retry"
+              />
             </>
-          ) : (
+          ) : null}
+          {read.data
+            ? readWarnings(read.data).map((w) => (
+                <Text key={w} style={styles.readProblem} accessibilityRole="alert" testID="med-read-missed">
+                  {w}
+                </Text>
+              ))
+            : null}
+          {read.data && !read.data.medications.length ? (
             <EmptyState
               icon="file-minus"
-              title="Nothing extracted"
-              subtitle="The prescription couldn't be read. Try a clearer photo."
+              title="No medicines were read"
+              subtitle="The original may still list some. Check it and add them by hand, or try a clearer photo."
             />
-          )}
+          ) : null}
+          {extractedMeds.map((m, i) => (
+            <MedCard key={m.id || i} medicine={m} index={i} onChange={changeMed} />
+          ))}
+          {extractedMeds.length ? (
+            <Button
+              title={
+                checkedMeds.length ? `Add checked medicines (${checkedMeds.length})` : "Tick the medicines you checked"
+              }
+              icon="check"
+              onPress={confirmMeds}
+              disabled={!checkedMeds.length || medsBusy}
+              loading={medsBusy}
+              testID="confirm-meds"
+            />
+          ) : null}
         </BottomSheetScrollView>
       </BottomSheet>
     </View>
   );
 }
+
+const MedCard = memo(function MedCard({
+  medicine: m,
+  index,
+  onChange,
+}: {
+  medicine: SheetMedicine;
+  index: number;
+  onChange: (index: number, patch: Partial<SheetMedicine>) => void;
+}) {
+  const styles = useStyles();
+  const typed = m.source === "DOCTOR";
+  return (
+    <View style={styles.medCard}>
+      {MED_FIELDS.map(([key, label]) => (
+        <Field
+          key={key}
+          label={label}
+          accessibilityLabel={label}
+          value={m[key] || ""}
+          onChangeText={(t) => onChange(index, { [key]: t })}
+          placeholder={typed ? "Not entered" : "Not read"}
+          testID={`med-${key}-${index}`}
+        />
+      ))}
+      <Tick
+        label={typed ? "Add this medicine" : "I checked this against the original. Add it."}
+        checked={m._include}
+        onPress={() => onChange(index, { _include: !m._include })}
+        testID={`med-check-${index}`}
+      />
+    </View>
+  );
+});
 
 function QuestForm({
   inst,
@@ -1096,7 +1154,9 @@ const useStyles = makeStyles((colors) => ({
     padding: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
+    gap: spacing.sm,
   },
+  readProblem: { color: colors.error, fontSize: fs.base, fontWeight: "600", lineHeight: 20 },
   muted: { color: colors.muted, fontSize: fs.base },
 
   formBlock: {

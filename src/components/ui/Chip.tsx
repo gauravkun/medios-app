@@ -9,12 +9,14 @@ export function Chip({
   label,
   selected,
   onPress,
+  disabled,
   testID,
   icon,
 }: {
   label: string;
   selected?: boolean;
   onPress?: () => void;
+  disabled?: boolean;
   testID?: string;
   icon?: IconName;
 }) {
@@ -23,11 +25,12 @@ export function Chip({
   return (
     <Pressable
       testID={testID}
+      disabled={disabled}
       onPress={() => {
         haptic("select");
         onPress?.();
       }}
-      style={[styles.chip, selected ? styles.chipSelected : null]}
+      style={[styles.chip, selected ? styles.chipSelected : null, disabled && { opacity: 0.5 }]}
     >
       {icon ? <Icon name={icon} size={14} color={selected ? colors.onBrandPrimary : colors.onSurfaceTertiary} /> : null}
       <Text style={[styles.chipText, selected ? styles.chipTextSelected : null]}>{label}</Text>

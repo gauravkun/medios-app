@@ -13,7 +13,8 @@ export const AUTH_TOKEN_KEY = "medios_session_token";
 // Web stores the raw token in localStorage (existing sessions use that format); native uses SecureStore.
 // shortcut: localStorage is readable by any script on the page; move to an HttpOnly cookie once app and
 // API share a domain (TODO.md, "Session in an HttpOnly cookie").
-let memToken: string | null = null;
+// undefined: not read from storage yet. null: signed out in this tab, even if another tab has stored a newer session.
+let memToken: string | null | undefined;
 
 export async function loadToken(): Promise<string | null> {
   if (Platform.OS === "web") {
@@ -29,22 +30,19 @@ export async function loadToken(): Promise<string | null> {
 }
 
 export async function saveToken(token: string | null): Promise<void> {
+  const own = memToken;
   memToken = token;
   if (Platform.OS === "web") {
     try {
       if (token) window.localStorage.setItem(AUTH_TOKEN_KEY, token);
-      else window.localStorage.removeItem(AUTH_TOKEN_KEY);
+      // In another tab the next doctor may have signed in since.
+      else if (window.localStorage.getItem(AUTH_TOKEN_KEY) === own) window.localStorage.removeItem(AUTH_TOKEN_KEY);
     } catch {}
   } else if (token) {
     await storage.secureSet(AUTH_TOKEN_KEY, token);
   } else {
     await storage.secureRemove(AUTH_TOKEN_KEY);
   }
-}
-
-async function authHeader(): Promise<Record<string, string>> {
-  const token = memToken ?? (await loadToken());
-  return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
 // ---- Slow-server banner ----
@@ -103,6 +101,9 @@ async function toApiError(res: Response): Promise<ApiError> {
 // ---- Requests ----
 // Long enough for a Render cold start (~60 s); uploads pass a longer limit.
 export const TIMEOUT_MS = 90_000;
+// The API gives the AI up to three tries of 90 seconds. Giving up sooner than that leads the doctor to try again, and
+// both requests then make a document, a summary or an ECG reading.
+export const AI_TIMEOUT_MS = 5 * 60_000;
 
 type RequestOpts = {
   method?: string;
@@ -113,10 +114,18 @@ type RequestOpts = {
   fetchImpl?: (url: string, init: RequestInit) => Promise<Response>;
 };
 
-/** One path for every API call: auth header, slow banner, timeout, 401 sign-out and readable errors. */
-export async function apiRequest(path: string, opts: RequestOpts = {}): Promise<Response> {
+/**
+ * One path for every API call: auth header, slow banner, timeout, 401 sign-out and readable errors. The body of a good
+ * answer is taken in by `read`, so that the time limit covers it as well.
+ */
+export async function apiRequest<T = Response>(
+  path: string,
+  opts: RequestOpts = {},
+  read: (res: Response) => Promise<T> = async (res) => res as T,
+): Promise<T> {
   const auth = opts.auth !== false;
-  const headers = { ...opts.headers, ...(auth ? await authHeader() : {}) };
+  const token = !auth ? null : memToken === undefined ? await loadToken() : memToken;
+  const headers = { ...opts.headers, ...(token ? { Authorization: `Bearer ${token}` } : {}) };
   const controller = new AbortController();
   const abortTimer = setTimeout(() => controller.abort(), opts.timeoutMs ?? TIMEOUT_MS);
   let slow = false;
@@ -124,43 +133,49 @@ export async function apiRequest(path: string, opts: RequestOpts = {}): Promise<
     slow = true;
     setSlow(1);
   }, SLOW_MS);
-  let res: Response;
   try {
-    res = await (opts.fetchImpl ?? fetch)(`${BASE}${path}`, {
+    const res = await (opts.fetchImpl ?? fetch)(`${BASE}${path}`, {
       method: opts.method || "GET",
       headers,
       body: opts.body,
       signal: controller.signal,
     });
+    const body = res.ok ? await read(res) : undefined;
+    // The answer to a request of an earlier session says nothing about this one, and must not reach the next doctor.
+    if (auth && token !== memToken) throw new ApiError("Your session ended. Please sign in again.", 401);
+    if (!res.ok) {
+      if (auth && res.status === 401) onUnauthorized?.();
+      throw await toApiError(res);
+    }
+    return body as T;
   } catch (e) {
-    if (controller.signal.aborted) throw new ApiError("The server took too long to respond. Please try again.", 0);
+    if (controller.signal.aborted && !(e instanceof ApiError))
+      throw new ApiError("The server took too long to respond. Please try again.", 0);
     throw e;
   } finally {
     clearTimeout(abortTimer);
     clearTimeout(slowTimer);
     if (slow) setSlow(-1);
   }
-  if (!res.ok) {
-    if (auth && res.status === 401) onUnauthorized?.();
-    throw await toApiError(res);
-  }
-  return res;
 }
 
-type Opts = { method?: string; body?: unknown; auth?: boolean };
+type Opts = { method?: string; body?: unknown; auth?: boolean; timeoutMs?: number };
 
 /** JSON request; returns the parsed body (or text, or undefined for 204). */
 export async function apiFetch<T = any>(path: string, opts: Opts = {}): Promise<T> {
-  const res = await apiRequest(path, {
+  const request = {
     method: opts.method,
     auth: opts.auth,
     headers: { "Content-Type": "application/json" },
     body: opts.body ? JSON.stringify(opts.body) : undefined,
+    timeoutMs: opts.timeoutMs,
+  };
+  return apiRequest<T>(path, request, async (res) => {
+    if (res.status === 204) return undefined as T;
+    const ct = res.headers.get("content-type") || "";
+    if (ct.includes("application/json")) return res.json();
+    return (await res.text()) as T;
   });
-  if (res.status === 204) return undefined as T;
-  const ct = res.headers.get("content-type") || "";
-  if (ct.includes("application/json")) return res.json();
-  return (await res.text()) as T;
 }
 
 // Files and PDFs open from a plain link, so ask the API for a short-lived signed one instead of

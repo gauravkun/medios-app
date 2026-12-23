@@ -215,11 +215,63 @@ export interface paths {
         get: operations["get_encounter_api_clinical_encounters__eid__get"];
         put?: never;
         post?: never;
-        delete?: never;
+        /** Remove Encounter */
+        delete: operations["remove_encounter_api_clinical_encounters__eid__delete"];
         options?: never;
         head?: never;
         /** Patch Encounter */
         patch: operations["patch_encounter_api_clinical_encounters__eid__patch"];
+        trace?: never;
+    };
+    "/api/clinical/encounters/{eid}/addenda": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Addenda */
+        get: operations["list_addenda_api_clinical_encounters__eid__addenda_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/encounters/{eid}/addenda/{aid}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Addendum Changes */
+        get: operations["addendum_changes_api_clinical_encounters__eid__addenda__aid__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/encounters/{eid}/addenda/{aid}/finalise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Finalise Addendum */
+        post: operations["finalise_addendum_api_clinical_encounters__eid__addenda__aid__finalise_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/clinical/encounters/{eid}/additional-history": {
@@ -312,6 +364,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/clinical/encounters/{eid}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Documents */
+        get: operations["list_documents_api_clinical_encounters__eid__documents_get"];
+        put?: never;
+        /** Draft Document */
+        post: operations["draft_document_api_clinical_encounters__eid__documents_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/clinical/encounters/{eid}/findings": {
         parameters: {
             query?: never;
@@ -385,6 +455,109 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/clinical/encounters/{eid}/neuro": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Neuro */
+        get: operations["get_neuro_api_clinical_encounters__eid__neuro_get"];
+        /** Save Neuro */
+        put: operations["save_neuro_api_clinical_encounters__eid__neuro_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/encounters/{eid}/prescription": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Prescription */
+        get: operations["get_prescription_api_clinical_encounters__eid__prescription_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/encounters/{eid}/prescription/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Medicines */
+        post: operations["add_medicines_api_clinical_encounters__eid__prescription_items_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/encounters/{eid}/prescription/items/{item_key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edit Medicine */
+        put: operations["edit_medicine_api_clinical_encounters__eid__prescription_items__item_key__put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/encounters/{eid}/prescription/items/{item_key}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Remove Medicine */
+        post: operations["remove_medicine_api_clinical_encounters__eid__prescription_items__item_key__remove_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/encounters/{eid}/prescription/plan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Plan */
+        put: operations["save_plan_api_clinical_encounters__eid__prescription_plan_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/clinical/encounters/{eid}/pulse-bp": {
         parameters: {
             query?: never;
@@ -415,11 +588,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /**
-         * Reopen
-         * @description Authorised reopen: the owning doctor OR an admin, with a mandatory reason. Audited.
-         */
-        post: operations["reopen_api_clinical_encounters__eid__reopen_post"];
+        /** Start Addendum */
+        post: operations["start_addendum_api_clinical_encounters__eid__reopen_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -732,6 +902,23 @@ export interface paths {
         };
         /** Syndrome */
         get: operations["syndrome_api_clinical_guidelines__key__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/instruction-bundles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Instruction Bundles */
+        get: operations["instruction_bundles_api_clinical_instruction_bundles_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1171,6 +1358,81 @@ export interface paths {
         get: operations["versions_api_clinical_knowledge__entity___rid__versions_get"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/lab-reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Reports */
+        get: operations["list_reports_api_clinical_lab_reports_get"];
+        put?: never;
+        /** Save Report */
+        post: operations["save_report_api_clinical_lab_reports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/lab-reports/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read Report
+         * @description A draft for the doctor to check. Nothing is saved.
+         */
+        post: operations["read_report_api_clinical_lab_reports_read_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/lab-reports/{report_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Report */
+        get: operations["get_report_api_clinical_lab_reports__report_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/clinical/lab-reports/{report_id}/retract": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Retract Report
+         * @description Marks a report entered in error. It stays on record; repeating the call changes nothing.
+         */
+        post: operations["retract_report_api_clinical_lab_reports__report_id__retract_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1694,7 +1956,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Extract Medications */
+        /**
+         * Extract Medications
+         * @description Medicines read from a photo or PDF, as a draft for the doctor to check. Nothing is saved.
+         */
         post: operations["extract_medications_api_medications_extract_post"];
         delete?: never;
         options?: never;
@@ -2070,6 +2335,8 @@ export interface components {
             encounter_at?: string | null;
             /** History Status */
             history_status?: ("in_progress" | "completed") | null;
+            /** Patient Id */
+            patient_id?: string | null;
             /** Setting */
             setting?: ("OPD" | "ER" | "Ward" | "ICU" | "Telemedicine" | "Home visit") | null;
             /** Status */
@@ -2111,6 +2378,16 @@ export interface components {
             vitals?: {
                 [key: string]: unknown;
             } | null;
+        };
+        /** EngineResults */
+        EngineResults: {
+            /** Engine Version */
+            engine_version: string;
+            localisation?: components["schemas"]["Localisation"] | null;
+            /** Logics */
+            logics?: components["schemas"]["LogicOut"][];
+            /** Next Tests */
+            next_tests?: components["schemas"]["NextTests"][];
         };
         /** ExtractBody */
         ExtractBody: {
@@ -2189,10 +2466,104 @@ export interface components {
             /** Text */
             text?: string | null;
         };
+        /** HubDocumentIn */
+        HubDocumentIn: {
+            /**
+             * Doc Type
+             * @enum {string}
+             */
+            doc_type: "full_history" | "discharge_summary";
+        };
+        /** InstructionIn */
+        InstructionIn: {
+            /** Bundle Key */
+            bundle_key?: string | null;
+            /** Item Id */
+            item_id?: string | null;
+            /** Text */
+            text: string;
+        };
         /** JoinIn */
         JoinIn: {
             /** Code */
             code: string;
+        };
+        /**
+         * LabReportIn
+         * @description What the doctor confirmed: the draft after checking, or a report typed by hand.
+         */
+        LabReportIn: {
+            /** Attachment Id */
+            attachment_id?: string | null;
+            /** Collected Date */
+            collected_date?: string | null;
+            /** Encounter Id */
+            encounter_id?: string | null;
+            /** Lab Name */
+            lab_name?: string | null;
+            /** Notes */
+            notes?: string | null;
+            /** Patient Id */
+            patient_id: string;
+            reader?: components["schemas"]["ReaderInfo"] | null;
+            /** Report Date */
+            report_date?: string | null;
+            /** Results */
+            results?: components["schemas"]["LabResult"][];
+            /** Title */
+            title?: string | null;
+        };
+        /** LabResult */
+        LabResult: {
+            /** Flag */
+            flag?: ("H" | "L" | "HH" | "LL" | "abnormal") | null;
+            /** Name */
+            name: string;
+            /** Page */
+            page?: number | null;
+            /** Panel */
+            panel?: string | null;
+            /** Reference Range */
+            reference_range?: string | null;
+            /** Unit */
+            unit?: string | null;
+            /** Value */
+            value?: string | null;
+        };
+        /** LevelProb */
+        LevelProb: {
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "cerebrum" | "brainstem" | "spinal_cord" | "spinal_roots" | "peripheral_nerve" | "neuromuscular_junction" | "muscle";
+            /** Prob */
+            prob: number;
+        };
+        /** Localisation */
+        Localisation: {
+            /** Levels */
+            levels: components["schemas"]["LevelProb"][];
+            /** Low Confidence */
+            low_confidence: boolean;
+            /** Sub */
+            sub?: string | null;
+            /** Supporting */
+            supporting?: string[];
+        };
+        /** LogicOut */
+        LogicOut: {
+            /**
+             * Id
+             * @enum {string}
+             */
+            id: "tloc_seizure_vs_syncope" | "stroke_type" | "headache_primary_vs_secondary" | "dementia_subtype" | "parkinsonism_cause" | "cns_demyelination" | "acute_weakness" | "myelopathy_cause";
+            /** Low Confidence */
+            low_confidence: boolean;
+            /** Ranked */
+            ranked: components["schemas"]["RankedDx"][];
+            /** Title */
+            title: string;
         };
         /**
          * MedicationItem
@@ -2215,6 +2586,83 @@ export interface components {
             source?: string | null;
             /** Strength */
             strength?: string | null;
+        };
+        /** MedicineEdit */
+        MedicineEdit: {
+            /** Duration */
+            duration?: string | null;
+            /** Expected Revision */
+            expected_revision: number;
+            /** Frequency */
+            frequency?: string | null;
+            /** Generic Name */
+            generic_name: string;
+            /** Instructions */
+            instructions?: string | null;
+            /**
+             * Source
+             * @default manual
+             * @enum {string}
+             */
+            source: "manual" | "photo" | "patient_list";
+            /** Source Medication Id */
+            source_medication_id?: string | null;
+            /** Strength */
+            strength?: string | null;
+            /** Time Of Day */
+            time_of_day?: ("morning" | "afternoon" | "evening" | "night")[];
+        };
+        /** MedicineIn */
+        MedicineIn: {
+            /** Duration */
+            duration?: string | null;
+            /** Frequency */
+            frequency?: string | null;
+            /** Generic Name */
+            generic_name: string;
+            /** Instructions */
+            instructions?: string | null;
+            /**
+             * Source
+             * @default manual
+             * @enum {string}
+             */
+            source: "manual" | "photo" | "patient_list";
+            /** Source Medication Id */
+            source_medication_id?: string | null;
+            /** Strength */
+            strength?: string | null;
+            /** Time Of Day */
+            time_of_day?: ("morning" | "afternoon" | "evening" | "night")[];
+        };
+        /** MedicinesIn */
+        MedicinesIn: {
+            /** Items */
+            items: components["schemas"]["MedicineIn"][];
+        };
+        /** NeuroIn */
+        NeuroIn: {
+            /**
+             * Case Text
+             * @default
+             */
+            case_text: string;
+            /** Exam Done */
+            exam_done?: string[];
+            /** Expected Revision */
+            expected_revision?: number | null;
+            /** Manual Logics */
+            manual_logics?: {
+                [key: string]: boolean;
+            };
+            results?: components["schemas"]["EngineResults"] | null;
+        };
+        /** NextTests */
+        NextTests: {
+            /** Source */
+            source: string;
+            /** Tests */
+            tests: string[];
         };
         /** OrgIn */
         OrgIn: {
@@ -2293,6 +2741,13 @@ export interface components {
             /** Weight */
             weight?: number | null;
         };
+        /** PlanIn */
+        PlanIn: {
+            /** General Instructions */
+            general_instructions: components["schemas"]["InstructionIn"][];
+            /** No Medicines */
+            no_medicines: boolean;
+        };
         /** ProfileBody */
         ProfileBody: {
             /** Clinic */
@@ -2330,10 +2785,32 @@ export interface components {
             /** Sex */
             sex?: string | null;
         };
+        /** RankedDx */
+        RankedDx: {
+            /** Dx */
+            dx: string;
+            /** Prob */
+            prob: number;
+        };
+        /** ReaderInfo */
+        ReaderInfo: {
+            /** Model */
+            model: string;
+            /**
+             * Provider
+             * @enum {string}
+             */
+            provider: "anthropic" | "medgemma";
+        };
         /** RejectIn */
         RejectIn: {
             /** Reason */
             reason: string;
+        };
+        /** RemoveIn */
+        RemoveIn: {
+            /** Expected Revision */
+            expected_revision: number;
         };
         /** ReopenIn */
         ReopenIn: {
@@ -2813,7 +3290,7 @@ export interface operations {
         parameters: {
             query?: {
                 patient_id?: string | null;
-                status?: ("draft" | "in_progress" | "completed" | "closed") | null;
+                status?: ("draft" | "in_progress" | "completed" | "closed" | "pending") | null;
                 limit?: number;
                 skip?: number;
             };
@@ -2913,6 +3390,41 @@ export interface operations {
             };
         };
     };
+    remove_encounter_api_clinical_encounters__eid__delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     patch_encounter_api_clinical_encounters__eid__patch: {
         parameters: {
             query?: never;
@@ -2937,6 +3449,113 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_addenda_api_clinical_encounters__eid__addenda_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    addendum_changes_api_clinical_encounters__eid__addenda__aid__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+                aid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    finalise_addendum_api_clinical_encounters__eid__addenda__aid__finalise_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+                aid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */
@@ -3148,6 +3767,80 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_documents_api_clinical_encounters__eid__documents_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    draft_document_api_clinical_encounters__eid__documents_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HubDocumentIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */
@@ -3376,6 +4069,273 @@ export interface operations {
             };
         };
     };
+    get_neuro_api_clinical_encounters__eid__neuro_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_neuro_api_clinical_encounters__eid__neuro_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NeuroIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_prescription_api_clinical_encounters__eid__prescription_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_medicines_api_clinical_encounters__eid__prescription_items_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MedicinesIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    edit_medicine_api_clinical_encounters__eid__prescription_items__item_key__put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+                item_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MedicineEdit"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_medicine_api_clinical_encounters__eid__prescription_items__item_key__remove_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+                item_key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemoveIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_plan_api_clinical_encounters__eid__prescription_plan_put: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                eid: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     get_pulse_bp_api_clinical_encounters__eid__pulse_bp_get: {
         parameters: {
             query?: never;
@@ -3446,7 +4406,7 @@ export interface operations {
             };
         };
     };
-    reopen_api_clinical_encounters__eid__reopen_post: {
+    start_addendum_api_clinical_encounters__eid__reopen_post: {
         parameters: {
             query?: never;
             header?: {
@@ -3469,7 +4429,9 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */
@@ -4161,6 +5123,39 @@ export interface operations {
                 };
                 content: {
                     "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    instruction_bundles_api_clinical_instruction_bundles_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */
@@ -5188,6 +6183,192 @@ export interface operations {
             };
         };
     };
+    list_reports_api_clinical_lab_reports_get: {
+        parameters: {
+            query: {
+                patient_id: string;
+                include_retracted?: boolean;
+                limit?: number;
+                skip?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    save_report_api_clinical_lab_reports_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LabReportIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_report_api_clinical_lab_reports_read_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExtractBody"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_report_api_clinical_lab_reports__report_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    retract_report_api_clinical_lab_reports__report_id__retract_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                report_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RetractIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     create_org_api_clinical_orgs_post: {
         parameters: {
             query?: never;
@@ -5573,7 +6754,9 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */
@@ -6278,7 +7461,9 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
                 };
             };
             /** @description Validation Error */

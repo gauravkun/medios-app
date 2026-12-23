@@ -13,4 +13,11 @@ export function shouldRetry(failureCount: number, error: unknown): boolean {
   return failureCount < 2;
 }
 
-export const queryClient = new QueryClient({ defaultOptions: { queries: { retry: shouldRetry } } });
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: { retry: shouldRetry },
+    // By default a save made offline waits, with no error, until the browser is online again: the form stays locked as
+    // "saving" and the text is lost on a reload. Send it anyway, so it fails at once and the doctor is told.
+    mutations: { networkMode: "always" },
+  },
+});

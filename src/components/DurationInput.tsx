@@ -1,11 +1,12 @@
 // Duration answer: slider for quick entry + exact number field + unit chips.
 // Value shape (stored as-is): { amount: number, unit: "minutes" | "hours" | "days" | "weeks" | "months" | "years" }
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { View, Text } from "react-native";
 import Slider from "@react-native-community/slider";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs } from "@/theme/tokens";
 import { Chip, Field } from "@/components/ui";
+import { useToast } from "@/components/toast";
 
 export type Duration = { amount: number; unit: string };
 const UNITS: { key: string; max: number }[] = [
@@ -30,6 +31,7 @@ export function DurationInput({
 }) {
   const styles = useStyles();
   const { colors } = useTheme();
+  const { show } = useToast();
   const [unit, setUnit] = useState(value?.unit || "days");
   const [amount, setAmount] = useState<number>(value?.amount ?? 0);
   const [text, setText] = useState(value?.amount != null ? String(value.amount) : "");
@@ -45,11 +47,25 @@ export function DurationInput({
   const commit = (a: number, u: string) => {
     if (!(a > 0) || a > 1000) {
       setErr("Enter a number greater than 0 (max 1000)");
-      return;
+      return false;
     }
     setErr(null);
     if (a !== value?.amount || u !== value?.unit) onCommit({ amount: a, unit: u });
+    return true;
   };
+  const commitTyped = () => {
+    if (text.trim() === "") return true;
+    return commit(Number(text), unit);
+  };
+  // On a phone the field can go away (next section, back) without losing focus first.
+  const leave = useRef(() => {});
+  useEffect(() => {
+    leave.current = () => {
+      if (commitTyped()) return;
+      show(`The duration “${text.trim()}” is not saved. Enter a number only, and choose the unit.`, "error");
+    };
+  });
+  useEffect(() => () => leave.current(), []);
   const label = amount > 0 ? `${amount} ${amount === 1 ? unit.slice(0, -1) : unit}` : "Not set";
 
   return (
@@ -69,7 +85,7 @@ export function DurationInput({
               const n = Number(t);
               if (t.trim() !== "" && !isNaN(n)) setAmount(n);
             }}
-            onBlur={() => text.trim() !== "" && commit(Number(text), unit)}
+            onBlur={commitTyped}
             testID={testID ? `${testID}-amount` : undefined}
           />
         </View>

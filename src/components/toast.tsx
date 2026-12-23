@@ -24,9 +24,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       setState({ msg, kind });
       Animated.timing(opacity, { toValue: 1, duration: 180, useNativeDriver: true }).start();
       if (timer.current) clearTimeout(timer.current);
+      const readable = Math.max(2800, msg.length * 60); // a warning of two sentences needs longer than "Saved"
       timer.current = setTimeout(() => {
         Animated.timing(opacity, { toValue: 0, duration: 220, useNativeDriver: true }).start(() => setState(null));
-      }, 2800);
+      }, readable);
     },
     [opacity],
   );
@@ -45,7 +46,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         >
           <View style={styles.toast}>
             <Icon name={iconName} size={18} color={tint} />
-            <Text style={styles.txt} numberOfLines={2}>
+            <Text style={styles.txt} numberOfLines={4}>
               {state.msg}
             </Text>
           </View>

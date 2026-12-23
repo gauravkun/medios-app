@@ -1,11 +1,16 @@
+import { useState, useSyncExternalStore } from "react";
 import { View, Text, ScrollView } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { useIsFocused, useRouter } from "expo-router";
 import { useQuery } from "@tanstack/react-query";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs } from "@/theme/tokens";
 import { apiFetch } from "@/lib/api";
 import { useAuth } from "@/features/auth";
+import { ConfirmDialog } from "@/features/encounters/ConfirmDialog";
+import { allUnsaved, useFailedSaves } from "@/features/history/saves";
+import { caseStore } from "@/features/neuro/caseStore";
+import { neuroUnsaved } from "@/features/neuro/caseSync";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Avatar, Button, Card, Badge } from "@/components/ui";
 
@@ -23,11 +28,26 @@ function Row({ icon, label, value }: any) {
   );
 }
 
+/** Names of the sections with a change that is not stored yet. Signing out drops these changes. */
+function useNotSaved(): string[] {
+  useFailedSaves(""); // its result is not needed: it renders again when any section was saved
+  const neuro = useSyncExternalStore(caseStore.subscribe, neuroUnsaved, neuroUnsaved);
+  return [...new Set([...allUnsaved().map((s) => s.label), ...(neuro ? ["Neurology"] : [])])];
+}
+
+/** At most five names, so that a phone still shows the buttons below them. */
+const listed = (names: string[]) =>
+  names.length > 5 ? `${names.slice(0, 5).join(", ")} and ${names.length - 5} more` : names.join(", ");
+
 export default function Profile() {
   const styles = useStyles();
   const insets = useSafeAreaInsets();
   const { user, signOut } = useAuth();
   const router = useRouter();
+  const notSaved = useNotSaved();
+  const [asking, setAsking] = useState(false);
+  const focused = useIsFocused();
+  if (asking && !focused) setAsking(false); // the tab stays mounted, and the question would cover the next one
   const isAdmin = !!(user?.is_admin || user?.role === "admin");
 
   const { data: sub } = useQuery({ queryKey: ["subscription"], queryFn: () => apiFetch("/subscription") });
@@ -111,8 +131,27 @@ export default function Profile() {
           testID="open-guidelines"
         />
 
-        <Button title="Sign out" icon="log-out" variant="secondary" onPress={signOut} testID="sign-out" />
+        <Button
+          title="Sign out"
+          icon="log-out"
+          variant="secondary"
+          onPress={() => (notSaved.length ? setAsking(true) : signOut())}
+          testID="sign-out"
+        />
       </ScrollView>
+      <ConfirmDialog
+        visible={asking}
+        title={notSaved.length ? "Sign out anyway?" : "Sign out?"}
+        body={
+          notSaved.length
+            ? `Not saved yet: ${listed(notSaved)}. Changes that are not saved when you sign out are lost.`
+            : "Everything is saved now."
+        }
+        confirmLabel="Sign out"
+        destructive={notSaved.length > 0}
+        onConfirm={signOut}
+        onCancel={() => setAsking(false)}
+      />
     </View>
   );
 }

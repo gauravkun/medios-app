@@ -1,3 +1,4 @@
+import "@/lib/browser-back"; // first: its Back listener must be there before the router's
 import { useEffect } from "react";
 import { View, ActivityIndicator, Text, StyleSheet } from "react-native";
 import { Stack, useRouter, useSegments } from "expo-router";
@@ -11,6 +12,7 @@ import { StatusBar } from "expo-status-bar";
 import { ErrorBoundary } from "@/components/error-boundary";
 import { queryClient } from "@/lib/query-client";
 import { AuthProvider, useAuth } from "@/features/auth";
+import { forgetUnsaved } from "@/features/history/saves";
 import { caseStore } from "@/features/neuro/caseStore";
 import { ToastProvider } from "@/components/toast";
 import { WakeBanner } from "@/components/WakeBanner";
@@ -26,6 +28,48 @@ function Splash() {
     </View>
   );
 }
+
+/** Every page behind the sign-in. A page that is missing here opens without a session; signOut.test.tsx checks that. */
+const SIGNED_IN_PAGES = [
+  "(tabs)",
+  "patient/[id]",
+  "encounter/[id]",
+  "cardio/[id]",
+  "ecg/[id]",
+  "ecg/timeline/[patientId]",
+  "document/[id]",
+  "history/index",
+  "history/new",
+  "history/[id]/index",
+  "history/[id]/addenda",
+  "history/[id]/background",
+  "history/[id]/checklist",
+  "history/[id]/documents",
+  "history/[id]/exam",
+  "history/[id]/patient",
+  "history/[id]/prescription",
+  "history/[id]/pulse-bp",
+  "history/[id]/summary",
+  "history/[id]/vitals",
+  "neuro/case",
+  "neuro/exam",
+  "neuro/evidence/[engine]",
+  "neuro/kb/index",
+  "neuro/kb/[chapter]",
+  "neuro/kb/revision",
+  "complaints/pinned",
+  "guidelines/index",
+  "guidelines/[key]",
+  "guidelines/diff/[id]",
+  "knowledge/index",
+  "knowledge/documents",
+  "knowledge/document/[id]",
+  "knowledge/list/[entity]",
+  "knowledge/record/[entity]/[id]",
+  "knowledge/search",
+  "knowledge/source-new",
+  "admin",
+];
 
 function AuthGate() {
   const { user, loading } = useAuth();
@@ -46,25 +90,34 @@ function AuthGate() {
     }
   }, [user, loading, segments, router]);
 
-  // Neurology case text is patient-identifiable and lives in memory; drop it when the session ends.
+  // Patient data lives in memory: the neurology cases, changes that are not saved yet and everything read from the API.
+  // Drop it when the session ends. The screens are gone by then, so none of them can put it back.
   useEffect(() => {
-    if (!user) caseStore.reset();
+    if (user) return;
+    caseStore.reset();
+    forgetUnsaved();
+    queryClient.clear();
   }, [user]);
 
   if (loading) return <Splash />;
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#FFFFFF" } }}>
+      {/* First, so it is what remains when a guard changes; the effect above then opens the right page. */}
       <Stack.Screen name="index" />
-      <Stack.Screen name="login" />
-      <Stack.Screen name="onboarding" />
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="patient/new" options={{ presentation: "modal" }} />
-      <Stack.Screen name="patient/[id]" />
-      <Stack.Screen name="encounter/[id]" />
-      <Stack.Screen name="cardio/[id]" />
-      <Stack.Screen name="ecg/[id]" />
-      <Stack.Screen name="document/[id]" />
+      {/* A closed guard removes its pages from the history, so Back never leads into the session before. */}
+      <Stack.Protected guard={!user}>
+        <Stack.Screen name="login" />
+      </Stack.Protected>
+      <Stack.Protected guard={!!user && !user.onboarded}>
+        <Stack.Screen name="onboarding" />
+      </Stack.Protected>
+      <Stack.Protected guard={!!user?.onboarded}>
+        <Stack.Screen name="patient/new" options={{ presentation: "modal" }} />
+        {SIGNED_IN_PAGES.map((name) => (
+          <Stack.Screen key={name} name={name} />
+        ))}
+      </Stack.Protected>
     </Stack>
   );
 }

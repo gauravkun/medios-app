@@ -19,7 +19,7 @@ export default function Login() {
   const styles = useStyles();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { signInWithIdToken } = useAuth();
+  const { signInWithIdToken, sessionEnded } = useAuth();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
 
@@ -63,6 +63,11 @@ export default function Login() {
         </View>
 
         <View style={{ gap: spacing.md }}>
+          {sessionEnded ? (
+            <Text style={styles.ended} accessibilityRole="alert" testID="session-ended">
+              Your session has ended. Please sign in again. Changes that were not saved are lost.
+            </Text>
+          ) : null}
           {Platform.OS === "web" ? (
             <View style={busy ? { opacity: 0.6, pointerEvents: "none" } : undefined}>
               <GoogleSignInButton onCredential={onCredential} onError={(m) => toast.show(m, "error")} />
@@ -120,6 +125,7 @@ const useStyles = makeStyles((colors) => ({
   featureTitle: { color: "#FFFFFF", fontSize: fs.lg, fontWeight: "700" },
   featureSub: { color: "#94A3B8", fontSize: fs.base, marginTop: 1 },
 
+  ended: { color: "#FFFFFF", fontSize: fs.base, fontWeight: "600", textAlign: "center", lineHeight: 20 },
   googleBtn: {
     flexDirection: "row",
     alignItems: "center",

@@ -1,5 +1,6 @@
 // Auth context — Google sign-in (ID token -> POST /api/auth/google -> session token).
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
+import { forgetUnsaved } from "@/features/history/saves";
 import { apiFetch, loadToken, saveToken, setUnauthorizedHandler, type ApiBody } from "@/lib/api";
 
 export type DoctorProfile = {
@@ -23,6 +24,8 @@ export type User = {
 type AuthCtx = {
   user: User | null;
   loading: boolean;
+  /** The API ended the session while a doctor was signed in, so changes that were not saved are lost. */
+  sessionEnded: boolean;
   signInWithIdToken: (idToken: string) => Promise<void>;
   signOut: () => Promise<void>;
   refreshUser: () => Promise<void>;
@@ -35,6 +38,8 @@ export const useAuth = () => useContext(Ctx);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [sessionEnded, setSessionEnded] = useState(false);
+  const signedIn = !!user;
 
   const signInWithIdToken = useCallback(async (idToken: string) => {
     const res = await apiFetch<{ session_token: string; user: User }>("/auth/google", {
@@ -43,6 +48,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       body: { id_token: idToken } satisfies ApiBody<"GoogleSignInBody">,
     });
     await saveToken(res.session_token);
+    setSessionEnded(false);
     setUser(res.user);
   }, []);
 
@@ -55,14 +61,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const endSession = useCallback(async () => {
+    forgetUnsaved(); // before the screens close, as closing sends their last change
+    setUser(null);
+    await saveToken(null);
+  }, []);
+
   // Any authenticated request that gets a 401 ends the session; AuthGate then redirects to /login.
   useEffect(() => {
     setUnauthorizedHandler(() => {
-      void saveToken(null);
-      setUser(null);
+      if (signedIn) setSessionEnded(true);
+      void endSession();
     });
     return () => setUnauthorizedHandler(null);
-  }, []);
+  }, [endSession, signedIn]);
 
   // Bootstrap: restore a saved session
   useEffect(() => {
@@ -73,14 +85,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [refreshUser]);
 
   const signOut = useCallback(async () => {
-    try {
-      await apiFetch("/auth/logout", { method: "POST" });
-    } catch {}
-    await saveToken(null);
-    setUser(null);
-  }, []);
+    // Not waited for: on a slow server the patient data would stay open until it answers.
+    apiFetch("/auth/logout", { method: "POST" }).catch(() => {});
+    await endSession();
+  }, [endSession]);
 
   return (
-    <Ctx.Provider value={{ user, loading, signInWithIdToken, signOut, refreshUser, setUser }}>{children}</Ctx.Provider>
+    <Ctx.Provider value={{ user, loading, sessionEnded, signInWithIdToken, signOut, refreshUser, setUser }}>
+      {children}
+    </Ctx.Provider>
   );
 }

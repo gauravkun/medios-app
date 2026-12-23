@@ -115,9 +115,7 @@ export function SchemaForm({
           <View style={styles.scaleHeader}>
             <Text style={styles.label}>{f.label}</Text>
             <View style={styles.scaleBadge}>
-              <Text style={styles.scaleBadgeText}>
-                {cur}/{max}
-              </Text>
+              <Text style={styles.scaleBadgeText}>{typeof v === "number" ? `${v}/${max}` : "Not answered"}</Text>
             </View>
           </View>
           <Slider

@@ -387,7 +387,12 @@ export default function EcgReview() {
             </Text>
           </View>
         ) : consensus.passes > 1 ? (
-          <Text style={styles.consistentNote}>AI cross-checked over {consensus.passes} reads.</Text>
+          <Text style={styles.consistentNote} testID="ecg-cross-checked">
+            AI cross-checked over {consensus.passes} reads.
+            {consensus.worded_differently?.length
+              ? ` The reads word ${consensus.worded_differently.join(", ")} differently: compare them with the tracing.`
+              : ""}
+          </Text>
         ) : null}
 
         {(ai.urgent_flags || []).length ? (

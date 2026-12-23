@@ -78,6 +78,18 @@ beforeEach(() => {
   mockBack.mockClear();
 });
 
+it("names the fields the AI readings word differently, although they do not disagree", async () => {
+  await open({ consensus: { passes: 3, disagreement: false, worded_differently: ["conduction", "T waves"] } });
+  expect(screen.getByTestId("ecg-cross-checked")).toHaveTextContent(
+    "AI cross-checked over 3 reads. The reads word conduction, T waves differently: compare them with the tracing.",
+  );
+});
+
+it("says only that the readings were cross-checked when nothing differs", async () => {
+  await open({ consensus: { passes: 3, disagreement: false } }); // also what an older record holds
+  expect(screen.getByTestId("ecg-cross-checked")).toHaveTextContent("AI cross-checked over 3 reads.");
+});
+
 it.each(["ecg-confirm", "ecg-save-structured"])("%s stores the typed values and the typed note", async (button) => {
   await open();
   await type("ecg-input-rate", "38");

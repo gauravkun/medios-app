@@ -33,6 +33,15 @@ Tick the box and note the commit when done.
 - [ ] **Confirm auto-deploy:** check that a push to `main` triggers a Cloudflare build, with `EXPO_PUBLIC_BACKEND_URL` and
       `EXPO_PUBLIC_GOOGLE_CLIENT_ID` set for Production (and Preview if used).
 
+- [ ] **Encounter hub on the live site** (built 2026-12-23; the contract is `docs/specs/encounter-hub.md` in `medios-api`).
+      Deploy the API first, then the app. Then check once with a real AI key and a real phone:
+      - photo, PDF and ECG upload (the live security policy used to block every upload; uploads now send the picker's own file);
+      - one prescription photo, one prescription PDF and one ECG read by the AI (ECG reading failed silently before this change);
+      - full history and discharge summary drafts;
+      - keyboard and safe areas on the prescription, neurology and checklist screens.
+- [ ] **Review the general instructions** (owner): the hypertension, diabetes, fatty liver, chronic disease and home-measure
+      texts are drafts in `app/data/instruction_bundles.py` of `medios-api`, and the app labels them so until they are approved.
+
 ## P1: security and production hardening
 
 - [x] **Keep the token out of URLs** (2026-12-19, uncommitted): ECG images and PDFs use the API's short-lived signed links
@@ -76,6 +85,15 @@ Tick the box and note the commit when done.
       Also refresh the pins in `package.json` `resolutions`: `bun audit` (2026-12-19) reports 27 advisories (1 critical `shell-quote`, 11 high, mostly
       `undici`), largely from those old pins. `expo-doctor` fails 6 checks. CI runs both as report-only; when they pass, remove
       `continue-on-error` in `.github/workflows/ci.yml`. Dependabot (`.github/dependabot.yml`) opens weekly update PRs.
+
+- [ ] **Older encounter form** (`src/app/encounter/[id].tsx`): closing the medicine sheet drops entries that were not added yet
+      without asking.
+- [ ] **New patient:** the sex starts as "Male" (`src/app/patient/new.tsx`), so a doctor who overlooks it stores a wrong value.
+      Start with nothing chosen.
+- [ ] **Offline reads:** a screen opened without a connection keeps its loading state until the connection is back.
+- [ ] **Encounter hub, later:** screens for lab reports (the API is ready: read, save, list, retract); an app path for an admin
+      to start or finalise an addendum; a revision check on general instructions edited on two devices at once; a "reviewed"
+      mark that removes "Drafted with AI" from a PDF.
 
 ## P3: web polish
 

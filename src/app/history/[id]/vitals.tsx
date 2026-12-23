@@ -7,7 +7,14 @@ import { makeStyles } from "@/theme";
 import { spacing, fs } from "@/theme/tokens";
 import { apiFetch } from "@/lib/api";
 import { AppHeader, Badge, Button, Card, Chip, Field, Loading } from "@/components/ui";
+import { AskBeforeLeaving } from "@/components/AskBeforeLeaving";
 import { useToast } from "@/components/toast";
+import { LoadError } from "@/features/encounters/LoadError";
+import { formatDateTime, mayBeStored } from "@/features/encounters/format";
+import { UnsavedNotice } from "@/features/history";
+import { backOrHub } from "@/features/history/back";
+import { isLockedStatus, LockNotice } from "@/features/history/lock";
+import { currentSession } from "@/features/history/saves";
 
 const VITALS: { key: string; label: string; units: string[]; two?: boolean }[] = [
   { key: "bp", label: "Blood pressure", units: ["mmHg"], two: true },
@@ -26,8 +33,23 @@ const SOURCES = [
   { key: "reported", label: "Reported" },
   { key: "imported", label: "Imported" },
 ];
-const blank = (units: Record<string, string>) =>
-  Object.fromEntries(VITALS.map((x) => [x.key, { v: "", v2: "", unit: units[x.key] || x.units[0] }]));
+type Form = Record<string, { v: string; v2: string; unit: string }>;
+const BLANK: Form = Object.fromEntries(VITALS.map((x) => [x.key, { v: "", v2: "", unit: x.units[0] }]));
+/** One line for each measurement in the form. */
+const typedLines = (form: Form) =>
+  VITALS.filter((x) => form[x.key].v || form[x.key].v2).map(
+    (x) => `${x.label}: ${form[x.key].v}${x.two ? `/${form[x.key].v2}` : ""} ${form[x.key].unit}`,
+  );
+/** The form has to be corrected first; nothing was sent. */
+class NotValid extends Error {}
+/** Clears the measurements that were saved, and keeps those that were typed or changed while they were saved. */
+const clearSaved = (now: Form, saved: Form): Form =>
+  Object.fromEntries(
+    Object.entries(now).map(([k, f]) => {
+      const s = saved[k];
+      return [k, f.v === s.v && f.v2 === s.v2 && f.unit === s.unit ? { ...f, v: "", v2: "" } : f];
+    }),
+  );
 
 export default function VitalsScreen() {
   const styles = useStyles();
@@ -36,9 +58,11 @@ export default function VitalsScreen() {
   const qc = useQueryClient();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [form, setForm] = useState<Record<string, { v: string; v2: string; unit: string }>>(blank({}));
+  const [form, setForm] = useState(BLANK);
   const [source, setSource] = useState("measured");
   const [error, setError] = useState<string | null>(null);
+  const [maybeStored, setMaybeStored] = useState<string[]>([]); // lines that were sent, but there was no clear answer
+  const [session] = useState(currentSession);
 
   const enc = useQuery({
     queryKey: ["clinical-encounter", id],
@@ -48,7 +72,10 @@ export default function VitalsScreen() {
     queryKey: ["clinical-vitals", id],
     queryFn: () => apiFetch<any>(`/clinical/encounters/${id}/vitals`),
   });
-  const locked = ["completed", "closed"].includes(enc.data?.encounter?.status);
+  const locked = isLockedStatus(enc.data?.encounter?.status);
+  const lines = typedLines(form);
+  const typed = lines.join("\n");
+  const unclear = lines.some((line) => maybeStored.includes(line));
   const set = (k: string, patch: any) => setForm((f) => ({ ...f, [k]: { ...f[k], ...patch } }));
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ["clinical-vitals", id] });
@@ -56,7 +83,7 @@ export default function VitalsScreen() {
   };
 
   const saveMut = useMutation({
-    mutationFn: () => {
+    mutationFn: (form: Form) => {
       const at = new Date().toISOString();
       const vitals = VITALS.filter((x) => form[x.key].v.trim() !== "" || (x.two && form[x.key].v2.trim() !== "")).map(
         (x) => {
@@ -64,20 +91,36 @@ export default function VitalsScreen() {
           const value = Number(f.v);
           const value_2 = x.two ? Number(f.v2) : undefined;
           if (f.v.trim() === "" || isNaN(value) || (x.two && (f.v2.trim() === "" || isNaN(value_2!))))
-            throw new Error(`${x.label}: enter a valid number${x.two ? " for both systolic and diastolic" : ""}`);
+            throw new NotValid(`${x.label}: enter a valid number${x.two ? " for both systolic and diastolic" : ""}`);
           return { name: x.key, value, ...(x.two ? { value_2 } : {}), unit: f.unit, source, captured_at: at };
         },
       );
-      if (!vitals.length) throw new Error("Enter at least one measurement");
+      if (!vitals.length) throw new NotValid("Enter at least one measurement");
       return apiFetch(`/clinical/encounters/${id}/vitals`, { method: "POST", body: { vitals } });
     },
-    onSuccess: () => {
+    onSuccess: (_, saved) => {
       setError(null);
-      setForm(blank(Object.fromEntries(VITALS.map((x) => [x.key, form[x.key].unit]))));
+      setForm((now) => clearSaved(now, saved));
+      setMaybeStored([]);
       refresh();
       toast.show("Vitals saved", "success");
     },
-    onError: (e: any) => setError(e.message), // typed values are kept — no data loss
+    // Typed values are kept. The doctor may have left the screen, so the message is also shown as a toast.
+    onError: (e: any, sent) => {
+      if (e instanceof NotValid) return setError(e.message);
+      // Signed out: the sign-in page says enough, and the next doctor must not read it.
+      if (e?.status === 401 || session !== currentSession()) return;
+      const noAnswer = mayBeStored(e);
+      if (noAnswer) {
+        refresh();
+        setMaybeStored(typedLines(sent));
+      }
+      const text = noAnswer
+        ? "No clear answer: the vital signs may already be saved. Check the list before you save them again."
+        : `Vital signs not saved. ${e.message}`;
+      setError(text);
+      toast.show(text, "error");
+    },
   });
   const retract = useMutation({
     mutationFn: (vid: string) =>
@@ -89,6 +132,7 @@ export default function VitalsScreen() {
     onError: (e: any) => toast.show(e.message, "error"),
   });
 
+  const read = q.isSuccess && !q.isPaused; // the newest list arrived, so an empty one means that nothing is recorded
   const rows = q.data?.vitals || [];
   const label = (k: string) => VITALS.find((x) => x.key === k)?.label || k;
   return (
@@ -96,21 +140,28 @@ export default function VitalsScreen() {
       <AppHeader
         title="Vital signs"
         subtitle="Original values & units are stored unchanged"
-        onBack={() => router.back()}
+        onBack={() => backOrHub(router, id)}
         testID="vitals-header"
+      />
+      <AskBeforeLeaving
+        when={!locked && !!typed}
+        text={
+          unclear
+            ? "It is not clear whether the vital signs you typed were saved. Check the list."
+            : "What you typed in the vital signs form is not saved."
+        }
+        unclear={unclear}
       />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: insets.bottom + 110 }}
         >
-          {locked ? (
-            <Card>
-              <Text style={styles.muted}>
-                This encounter is {enc.data?.encounter?.status}. Reopen it from the encounter page to add or correct
-                vitals.
-              </Text>
-            </Card>
+          {enc.isLoading ? null : locked ? (
+            <>
+              <LockNotice status={enc.data.encounter.status} />
+              {typed ? <UnsavedNotice text={typed} /> : null}
+            </>
           ) : (
             <Card style={{ gap: spacing.md }}>
               <Text style={styles.muted}>
@@ -181,44 +232,45 @@ export default function VitalsScreen() {
           <Text style={styles.section}>Recorded</Text>
           {q.isLoading ? (
             <Loading />
+          ) : !read ? (
+            <LoadError what="the vital signs" error={q.error} onRetry={q.refetch} retrying={q.isFetching} />
           ) : rows.length === 0 ? (
             <Text style={styles.muted}>No vitals recorded yet.</Text>
-          ) : (
-            rows.map((v: any) => (
-              <Card key={v.id} testID={`vital-row-${v.id}`}>
-                <View style={styles.rowBetween}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={[styles.vLabel, v.status !== "active" && styles.strike]}>
-                      {label(v.name)}: {v.value}
-                      {v.value_2 != null ? `/${v.value_2}` : ""} {v.unit}
-                    </Text>
-                    <Text style={styles.muted}>
-                      {new Date(v.captured_at).toLocaleString()} · {v.source}
-                    </Text>
-                  </View>
-                  {v.status !== "active" ? (
-                    <Badge label="Entered in error" tone="danger" />
-                  ) : !locked ? (
-                    <Button
-                      title="Mark error"
-                      variant="ghost"
-                      onPress={() => retract.mutate(v.id)}
-                      style={{ height: 44 }}
-                      testID={`vital-retract-${v.id}`}
-                    />
-                  ) : null}
+          ) : null}
+          {rows.map((v: any) => (
+            <Card key={v.id} testID={`vital-row-${v.id}`}>
+              <View style={styles.rowBetween}>
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.vLabel, v.status !== "active" && styles.strike]}>
+                    {label(v.name)}: {v.value}
+                    {v.value_2 != null ? `/${v.value_2}` : ""} {v.unit}
+                  </Text>
+                  <Text style={styles.muted}>
+                    {formatDateTime(v.captured_at)} · {v.source}
+                  </Text>
                 </View>
-              </Card>
-            ))
-          )}
+                {v.status !== "active" ? (
+                  <Badge label="Entered in error" tone="danger" />
+                ) : !locked ? (
+                  <Button
+                    title="Mark error"
+                    variant="ghost"
+                    onPress={() => retract.mutate(v.id)}
+                    style={{ height: 44 }}
+                    testID={`vital-retract-${v.id}`}
+                  />
+                ) : null}
+              </View>
+            </Card>
+          ))}
         </ScrollView>
       </KeyboardAvoidingView>
-      {!locked ? (
+      {!enc.isLoading && !locked ? (
         <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
           <Button
             title="Save measurements"
             icon="save"
-            onPress={() => saveMut.mutate()}
+            onPress={() => saveMut.mutate(form)}
             loading={saveMut.isPending}
             testID="vitals-save"
           />

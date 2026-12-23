@@ -14,7 +14,12 @@ import { RangeFlag, RefHint } from "@/features/pulse-bp/RangeFlag";
 import { LearnView } from "@/features/pulse-bp/LearnView";
 import { VivaView } from "@/features/pulse-bp/VivaView";
 import { useToast } from "@/components/toast";
-import { SaveStatus, SaveState } from "@/features/history";
+import { formatDateTime } from "@/features/encounters/format";
+import { LoadError } from "@/features/encounters/LoadError";
+import { SaveStatus, UnsavedNotice, useAutosave } from "@/features/history";
+import { backOrHub } from "@/features/history/back";
+import { isLockedStatus, LockNotice } from "@/features/history/lock";
+import { savesSettled, useFailedSaves } from "@/features/history/saves";
 
 type Data = Record<string, any>;
 
@@ -34,6 +39,51 @@ function Calc({ c, cfl, k, label, unit }: any) {
   ) : null;
 }
 
+/** What the doctor entered, on top of this `revision`. `note` is null while the note is the generated one. */
+type Draft = { data: Data; note: string | null; revision: number };
+type Saved = {
+  revision: number;
+  data: Data;
+  note_text?: string | null;
+  generated_note?: string | null;
+  created_at?: string;
+  examiner_name?: string | null;
+};
+
+const draftOf = (r: Saved | null): Draft => ({
+  data: r?.data ?? {},
+  note: r?.note_text || null,
+  revision: r?.revision ?? 0,
+});
+const filled = (v: unknown) => v != null && v !== "" && !(Array.isArray(v) && !v.length);
+/** Two drafts with the same signature are stored as the same record. Blank fields mean "not examined" and are not sent. */
+const signature = ({ data, note }: Omit<Draft, "revision">) =>
+  JSON.stringify([
+    Object.entries(data)
+      .filter(([, v]) => filled(v))
+      .sort(([a], [b]) => (a < b ? -1 : 1)),
+    note?.trim() || null,
+  ]);
+/** What a draft has and the stored record has not, one line per field. */
+function unsavedLines(draft: Draft, stored: Saved | null, fields: any[]): string {
+  const saved = stored?.data ?? {};
+  const same = (k: string) =>
+    signature({ data: { k: draft.data[k] }, note: null }) === signature({ data: { k: saved[k] }, note: null });
+  const lines = [...new Set([...Object.keys(draft.data), ...Object.keys(saved)])]
+    .filter((k) => !same(k))
+    .map((k) => {
+      const f = fields.find((x) => x.key === k);
+      const v = draft.data[k];
+      return `${f?.label ?? k}: ${filled(v) ? `${[v].flat().join(", ")}${f?.unit ? ` ${f.unit}` : ""}` : "blank"}`;
+    });
+  const note = draft.note?.trim() || "";
+  if (note !== (stored?.note_text?.trim() || ""))
+    lines.push(`Note: ${note || (draft.note === null ? "the generated text" : "blank")}`);
+  return lines.join("\n");
+}
+const notANumber = (text = "") => Number.isNaN(Number(text.trim()));
+const CHANGED = "The examination was changed elsewhere. Choose which version to keep.";
+
 export default function PulseBpScreen() {
   const styles = useStyles();
   const { colors } = useTheme();
@@ -43,15 +93,21 @@ export default function PulseBpScreen() {
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
   const spec = useQuery({ queryKey: ["pulse-bp-spec"], queryFn: () => apiFetch<any>("/clinical/pulse-bp/spec") });
+  const path = `/clinical/encounters/${id}/pulse-bp`;
+  const record = `pulse-bp/${id}`;
   const rec = useQuery({
     queryKey: ["pulse-bp", id],
-    queryFn: () => apiFetch<any>(`/clinical/encounters/${id}/pulse-bp`),
+    queryFn: async () => {
+      await savesSettled(record);
+      return apiFetch<{ record: Saved | null }>(path);
+    },
+    gcTime: 0, // the form is filled from this once, so it must be the newest record each time the screen opens
   });
   const enc = useQuery({
     queryKey: ["clinical-encounter", id],
     queryFn: () => apiFetch<any>(`/clinical/encounters/${id}`),
   });
-  const locked = ["completed", "closed"].includes(enc.data?.encounter?.status);
+  const locked = isLockedStatus(enc.data?.encounter?.status);
 
   const [data, setData] = useState<Data>({});
   const [texts, setTexts] = useState<Record<string, string>>({});
@@ -61,87 +117,206 @@ export default function PulseBpScreen() {
   const [liveErr, setLiveErr] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [noteEdited, setNoteEdited] = useState(false);
-  const [save, setSave] = useState<SaveState>("idle");
-  const revRef = useRef(0);
+  const [conflict, setConflict] = useState<Saved | null>(null); // saved elsewhere while this form had unsaved changes
+  const [refused, setRefused] = useState(false); // the lock kept this form's changes out, and nothing else is stored
+  const undecided = useRef(false); // refused changes are in the form, and the doctor has not chosen yet
+  const draft = useRef<Draft>(draftOf(null));
+  // The record this form is based on. `lost` holds saves that got no answer; the server may have stored them.
+  const base = useRef({ revision: 0, signature: "", lost: [] as string[] });
   const loaded = useRef(false);
-  const timer = useRef<any>(null);
-  const lastSaved = useRef("");
   const age = enc.data?.patient?.age;
 
+  const fill = (next: Draft, generated?: string | null) => {
+    draft.current = next;
+    setData(next.data);
+    setTexts(
+      Object.fromEntries(
+        Object.entries(next.data)
+          .filter(([, v]) => typeof v === "number")
+          .map(([k, v]) => [k, String(v)]),
+      ),
+    );
+    setNote(next.note ?? generated ?? "");
+    setNoteEdited(next.note !== null);
+  };
+  const baseOn = (r: Saved | null) => {
+    base.current = { revision: r?.revision ?? 0, signature: signature(draftOf(r)), lost: [] };
+  };
+  const decided = () => {
+    undecided.current = false;
+    setConflict(null);
+    setRefused(false);
+  };
+  const show = (r: Saved | null) => {
+    baseOn(r);
+    fill(draftOf(r), r?.generated_note);
+    decided();
+  };
   useEffect(() => {
     if (loaded.current || !rec.data) return;
     loaded.current = true;
-    const r = rec.data.record;
-    lastSaved.current = JSON.stringify({ data: r?.data || {}, note_text: r?.note_text || null });
-    if (r) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync editable draft from server data
-      setData(r.data);
-      setTexts(
-        Object.fromEntries(
-          Object.entries(r.data)
-            .filter(([, v]) => typeof v === "number")
-            .map(([k, v]) => [k, String(v)]),
-        ),
-      );
-      revRef.current = r.revision;
-      if (r.note_text) {
-        setNote(r.note_text);
-        setNoteEdited(true);
-      }
-    }
-  }, [rec.data]);
+    show(rec.data.record);
+  }, [rec.data]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Live calculations + generated note (server is the single source of truth), then autosave.
+  const save = useAutosave<Draft>(
+    async (value) => {
+      const mine = signature(value);
+      while (mine !== base.current.signature || base.current.lost.length) {
+        const { revision, lost } = base.current;
+        try {
+          const saved = await apiFetch<Saved>(path, {
+            method: "PUT",
+            body: { data: value.data, note_text: value.note, expected_revision: revision },
+          });
+          base.current = { revision: saved.revision, signature: mine, lost: [] };
+          // A read that waits for the connection keeps its old copy, which the next visit would show.
+          qc.setQueryData<{ record: Saved | null }>(["pulse-bp", id], (old) =>
+            old && (old.record?.revision ?? 0) < saved.revision ? { record: saved } : undefined,
+          );
+        } catch (e: any) {
+          if (e.status !== 409) {
+            if (!e.status || e.status >= 500) lost.push(mine);
+            throw e;
+          }
+          const now = await enc.refetch();
+          if (isLockedStatus(now.data?.encounter?.status)) throw e;
+          const { record: newest } = await apiFetch<{ record: Saved | null }>(path);
+          // The doctor has chosen a version in the meantime; that one is saved next.
+          if (base.current.revision !== revision) return;
+          if (!newest) throw e;
+          if ([mine, ...lost].includes(signature(draftOf(newest)))) {
+            // Our own earlier save, whose answer never came: the changes since then go on top of it.
+            baseOn(newest);
+          } else {
+            setConflict(newest);
+            throw Object.assign(new Error(CHANGED), { status: 409 });
+          }
+        }
+      }
+      qc.invalidateQueries({ queryKey: ["clinical-encounter", id] });
+    },
+    700,
+    locked,
+    {
+      record,
+      label: "Pulse & BP",
+      hub: id,
+      href: `/history/${id}/pulse-bp`,
+      ready: !!rec.data,
+      // The examination may have been changed elsewhere since this was typed; the saved version is then shown beside it.
+      restore: (left) => (left.revision === base.current.revision ? fill(left) : false),
+    },
+  );
+  const { lost } = save;
+  const settled = useRef<typeof lost>(null); // the refused change that the doctor has decided about
+  const store = () => {
+    settled.current = lost;
+    save.schedule(draft.current); // takes the place of the change that is still waiting
+  };
+  const loadSaved = (theirs: Saved | null) => {
+    show(theirs);
+    store();
+  };
+  const kept = useFailedSaves(id).find((u) => u.record === record); // gone once it is saved or discarded
   useEffect(() => {
-    if (!loaded.current) return;
-    clearTimeout(timer.current);
-    timer.current = setTimeout(async () => {
+    if (!lost || lost === settled.current) return;
+    if (locked) {
+      // It is stored after all when only the answer of its save was lost. The record at hand may be old: read it again.
+      rec.refetch({ throwOnError: true }).then(
+        ({ data: now }) => {
+          if (!now || !kept || signature(kept.value as Draft) !== signature(draftOf(now.record))) return;
+          show(now.record);
+          save.dismiss(kept.value as Draft);
+        },
+        () => {}, // not known: it stays kept
+      );
+      return;
+    }
+    const compare = (stored: Saved | null) => {
+      baseOn(stored);
+      setConflict(stored);
+      setRefused(!stored);
+    };
+    undecided.current = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- kept outside the form until the encounter is unlocked
+    fill(lost.value);
+    compare(rec.data?.record ?? null);
+    void rec.refetch().then(({ data: now }) => {
+      if (!undecided.current) return;
+      const newest = now?.record ?? null;
+      if (signature(draft.current) === signature(draftOf(newest))) loadSaved(newest);
+      else compare(newest);
+    });
+  }, [lost, locked]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const unsaved =
+    !!conflict ||
+    refused ||
+    save.state === "saving" ||
+    save.state === "error" ||
+    Object.values(texts).some((t) => notANumber(t));
+  useEffect(() => {
+    // Stored elsewhere since this form was filled, and nothing typed here would be lost.
+    if (!unsaved && rec.data && (rec.data.record?.revision ?? 0) > base.current.revision) show(rec.data.record);
+  }, [rec.data, unsaved]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const change = (next: Partial<Draft>) => {
+    draft.current = { ...draft.current, ...next, revision: base.current.revision };
+    if (next.data) setData(next.data);
+    if (conflict || refused) save.amend(draft.current);
+    else save.schedule(draft.current);
+  };
+  const keepMine = (theirs: Saved | null) => {
+    baseOn(theirs);
+    decided();
+    store();
+  };
+
+  // Live calculations and the generated note; the server is the single source of truth for both.
+  const ready = !!rec.data;
+  const sex = enc.data?.patient?.sex;
+  useEffect(() => {
+    if (!ready) return;
+    let current = true;
+    const timer = setTimeout(async () => {
       try {
         const p = await apiFetch<any>("/clinical/pulse-bp/preview", {
           method: "POST",
-          body: { data, age: typeof age === "number" ? age : undefined, sex: enc.data?.patient?.sex || undefined },
+          body: { data, age: typeof age === "number" ? age : undefined, sex: sex || undefined },
         });
+        if (!current) return;
         setLive(p.calculations);
         setLiveErr(null);
-        if (!noteEdited) setNote(p.generated_note);
-        if (locked) return;
-        const clean = Object.fromEntries(
-          Object.entries(data).filter(([, v]) => v != null && v !== "" && !(Array.isArray(v) && !v.length)),
-        );
-        const sig = JSON.stringify({ data: clean, note_text: noteEdited ? note.trim() || null : null });
-        if (sig === lastSaved.current) return; // nothing changed since last save
-        setSave("saving");
-        const saved = await apiFetch<any>(`/clinical/encounters/${id}/pulse-bp`, {
-          method: "PUT",
-          body: { data, note_text: noteEdited ? note : null, expected_revision: revRef.current },
-        });
-        revRef.current = saved.revision;
-        lastSaved.current = sig;
-        setSave("saved");
-        qc.invalidateQueries({ queryKey: ["clinical-encounter", id] });
+        if (!noteEdited && !locked) setNote(p.generated_note); // a locked note stays as it was saved
       } catch (e: any) {
-        setSave("error");
-        if (e.status === 409) {
-          // Changed elsewhere: reload the latest revision instead of failing every later save.
-          toast.show("Examination was updated elsewhere — reloaded latest version", "error");
-          loaded.current = false;
-          rec.refetch();
-          return;
-        }
-        setLiveErr(e.message);
+        if (current) setLiveErr(e.message);
       }
     }, 700);
-    return () => clearTimeout(timer.current);
-  }, [data, note, noteEdited, age]); // eslint-disable-line react-hooks/exhaustive-deps
+    return () => {
+      current = false;
+      clearTimeout(timer);
+    };
+  }, [ready, data, noteEdited, age, sex, locked]);
 
-  const setVal = (k: string, v: any) => setData((d) => ({ ...d, [k]: v }));
-  if (spec.isLoading || rec.isLoading)
+  const setVal = (k: string, v: any) => change({ data: { ...draft.current.data, [k]: v } });
+  if (!spec.data || !rec.data) {
+    const failed = [spec, rec].filter((q) => q.isError);
     return (
       <View style={styles.container}>
-        <AppHeader title="Pulse & BP" onBack={() => router.back()} />
-        <Loading />
+        <AppHeader title="Pulse & BP" onBack={() => backOrHub(router, id)} />
+        {failed.length ? (
+          <LoadError
+            what="the examination"
+            error={failed[0].error}
+            onRetry={() => failed.forEach((q) => q.refetch())}
+            retrying={failed.some((q) => q.isFetching)}
+          />
+        ) : (
+          <Loading />
+        )}
       </View>
     );
+  }
 
   const ff = live?.field_flags || {};
   const renderField = (f: any) => {
@@ -158,10 +333,15 @@ export default function PulseBpScreen() {
             testID={`pbp-${f.key}`}
             onChangeText={(t) => {
               setTexts((x) => ({ ...x, [f.key]: t }));
-              const n = Number(t);
-              setVal(f.key, t.trim() === "" || isNaN(n) ? null : n);
+              // Text that is not a number must not wipe the value: blank means "not examined".
+              if (!notANumber(t)) setVal(f.key, t.trim() === "" ? null : Number(t));
             }}
           />
+          {notANumber(texts[f.key]) ? (
+            <Text style={styles.err} accessibilityRole="alert" testID={`pbp-not-number-${f.key}`}>
+              Not a number, so it is not saved. The value stays {v ?? "blank"}.
+            </Text>
+          ) : null}
           {ff[f.key] ? <RangeFlag flag={ff[f.key]} testID={`pbp-flag-${f.key}`} /> : <RefHint text={f.ref} />}
           {f.key === "arm_circ" && live?.recommended_cuff ? (
             <Text style={styles.muted} testID="pbp-cuff-rec">
@@ -200,6 +380,14 @@ export default function PulseBpScreen() {
     );
   };
 
+  const notStored =
+    locked && lost && kept
+      ? unsavedLines(
+          kept.value as Draft,
+          rec.data.record,
+          spec.data.sections.flatMap((s: any) => s.fields),
+        )
+      : "";
   const c = live || {};
   const cfl = c.calc_flags || {};
   return (
@@ -207,8 +395,13 @@ export default function PulseBpScreen() {
       <AppHeader
         title="Pulse & BP"
         subtitle="Blank = not examined — never documented as normal"
-        onBack={() => router.back()}
-        right={<SaveStatus state={save} />}
+        onBack={() => backOrHub(router, id)}
+        right={
+          <SaveStatus
+            state={conflict || refused ? "error" : save.state}
+            onRetry={locked || conflict || refused ? undefined : save.flush}
+          />
+        }
         testID="pbp-header"
       />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -216,6 +409,47 @@ export default function PulseBpScreen() {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: insets.bottom + 40 }}
         >
+          {locked ? <LockNotice status={enc.data.encounter.status} /> : null}
+          {notStored ? <UnsavedNotice text={notStored} /> : null}
+          {refused && !locked ? (
+            <Card testID="pbp-refused" style={{ gap: spacing.sm }}>
+              <View style={styles.warn} accessibilityRole="alert">
+                <Icon name="alert-triangle" size={14} color={colors.error} />
+                <Text style={styles.warnText}>
+                  What you entered is not saved, because the encounter was locked first. No examination is stored.
+                </Text>
+              </View>
+              <Button title="Save it with this addendum" onPress={() => keepMine(null)} testID="pbp-keep-mine" />
+              <Button title="Discard it" variant="secondary" onPress={() => loadSaved(null)} testID="pbp-discard" />
+            </Card>
+          ) : null}
+          {conflict && !locked ? (
+            <Card testID="pbp-conflict" style={{ gap: spacing.sm }}>
+              <View style={styles.warn} accessibilityRole="alert">
+                <Icon name="alert-triangle" size={14} color={colors.error} />
+                <Text style={styles.warnText}>
+                  This examination was changed elsewhere. What you entered is not saved. Choose which version to keep.
+                </Text>
+              </View>
+              <Text style={styles.label}>
+                Saved version (
+                {[conflict.created_at && formatDateTime(conflict.created_at), conflict.examiner_name]
+                  .filter(Boolean)
+                  .join(", ") || `revision ${conflict.revision}`}
+                )
+              </Text>
+              <Text style={styles.calc} selectable>
+                {conflict.note_text || conflict.generated_note || "No findings recorded"}
+              </Text>
+              <Button title="Keep mine" onPress={() => keepMine(conflict)} testID="pbp-keep-mine" />
+              <Button
+                title="Load the saved version"
+                variant="secondary"
+                onPress={() => loadSaved(conflict)}
+                testID="pbp-load-saved"
+              />
+            </Card>
+          ) : null}
           <Segmented options={["Examine", "Learn", "Viva"]} value={mode} onChange={setMode} testID="pbp-mode" />
           {typeof age === "number" && age < 18 ? (
             <View style={styles.warn} testID="pbp-age-warning">
@@ -346,6 +580,7 @@ export default function PulseBpScreen() {
                   onChangeText={(t) => {
                     setNote(t);
                     setNoteEdited(true);
+                    change({ note: t });
                   }}
                   editable={!locked}
                   multiline
@@ -378,13 +613,16 @@ export default function PulseBpScreen() {
                       }
                     }}
                   />
-                  {noteEdited ? (
+                  {noteEdited && !locked ? (
                     <Button
                       title="Regenerate"
                       icon="refresh-cw"
                       variant="ghost"
                       style={{ flex: 1 }}
-                      onPress={() => setNoteEdited(false)}
+                      onPress={() => {
+                        setNoteEdited(false);
+                        change({ note: null });
+                      }}
                       testID="pbp-regenerate"
                     />
                   ) : null}

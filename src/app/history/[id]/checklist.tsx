@@ -7,10 +7,36 @@ import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
 import { apiFetch } from "@/lib/api";
 import { AppHeader, Badge, Button, Card, Chip, Field, Loading } from "@/components/ui";
-import { STATES, ProgressBar, PrototypeNote, SaveStatus, SaveState } from "@/features/history";
+import { useToast } from "@/components/toast";
+import { stateLabel, STATES, ProgressBar, PrototypeNote, SaveStatus, SaveState } from "@/features/history";
+import { LoadError } from "@/features/encounters/LoadError";
+import { backOrHub } from "@/features/history/back";
+import { isLockedStatus, LockNotice } from "@/features/history/lock";
+import {
+  currentSession,
+  dropUnsaved,
+  keepUnsaved,
+  savesSettled,
+  takeUnsaved,
+  unsavedChanged,
+  type Unsaved,
+} from "@/features/history/saves";
 import { DurationInput } from "@/components/DurationInput";
 
+const asText = (v: any) => (v != null && typeof v !== "object" ? String(v) : "");
+
 type Resp = { state: string; value?: any; notes?: string | null; revision?: number };
+
+/** Two answers with the same signature are stored as the same record. */
+const signature = (r: Resp) =>
+  JSON.stringify([r.state, r.state === "positive" ? (r.value ?? null) : null, r.notes || null]);
+const describe = (r?: Resp) => {
+  if (!r) return "none";
+  const v = r.value;
+  const value =
+    v && typeof v === "object" && "amount" in v ? `${v.amount} ${v.unit}` : Array.isArray(v) ? v.join(", ") : asText(v);
+  return [stateLabel(r.state), value, r.notes].filter(Boolean).join(", ");
+};
 
 export default function ChecklistScreen() {
   const styles = useStyles();
@@ -18,69 +44,63 @@ export default function ChecklistScreen() {
   const router = useRouter();
   const qc = useQueryClient();
   const { id, template } = useLocalSearchParams<{ id: string; template: string }>();
+  const toast = useToast();
+  const record = `checklist/${id}/${template}`;
   const q = useQuery({
     queryKey: ["clinical-checklists", id],
-    queryFn: () => apiFetch<any>(`/clinical/encounters/${id}/checklists`),
+    queryFn: async () => {
+      await savesSettled(record);
+      return apiFetch<any>(`/clinical/encounters/${id}/checklists`);
+    },
+    gcTime: 0, // opened again, it starts from the stored answers and not from an older copy
   });
+  // A read of an earlier visit may still be running and bring the answers from before the last saves: read again. Offline
+  // the copy at hand is shown until then.
+  useEffect(() => void q.refetch(), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const [opened, setOpened] = useState(false);
+  const ready = opened || q.isFetchedAfterMount || q.isPaused;
+  // Once shown, the form stays: the doctor may be typing when the connection returns and the waiting read goes on.
+  if (q.data && ready && !opened) setOpened(true);
   const cl = q.data?.checklists?.find((c: any) => c.template_id === template);
-  const locked = !!q.data && ["completed", "closed"].includes(q.data.status);
+  const locked = isLockedStatus(q.data?.status);
 
   const [resp, setResp] = useState<Record<string, Resp>>({});
   const [save, setSave] = useState<Record<string, SaveState>>({});
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [section, setSection] = useState(0);
   const revRef = useRef<Record<string, number>>({}); // latest server revision per item
-  const latestRef = useRef<Record<string, Resp>>({}); // latest local answer per item
-  const chain = useRef<Record<string, Promise<void>>>({}); // serialises saves per item
-  const seq = useRef<Record<string, number>>({});
+  const latestRef = useRef<Record<string, Resp>>({}); // the answer on screen per item
+  const unsaved = useRef<Record<string, Unsaved<Resp>>>({}); // answers that are not stored yet, per item
+  const unanswered = useRef<Record<string, string[]>>({}); // saves that got no reply; the server may have stored them
+  const chain = useRef<Record<string, Promise<boolean>>>({}); // serialises saves per item
+  const mounted = useRef(true);
+  const [session] = useState(currentSession);
 
-  useEffect(() => {
-    if (!cl) return;
-    const r = cl.responses || {};
-    setResp(r);
-    Object.entries(r).forEach(([k, v]: any) => {
-      revRef.current[k] = v.revision;
-      latestRef.current[k] = v;
-    });
-  }, [cl?.template_id, q.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  const questionText = (itemId: string): string =>
+    cl?.template?.sections?.flatMap((x: any) => x.items).find((x: any) => x.id === itemId)?.text ?? "A question";
+  const mark = (itemId: string, state: SaveState, error = "") => {
+    setSave((x) => ({ ...x, [itemId]: state }));
+    setErrors((x) => ({ ...x, [itemId]: error }));
+  };
+  function stored(itemId: string, change: Unsaved<Resp>, saved: Resp) {
+    revRef.current[itemId] = saved.revision ?? 0;
+    delete unanswered.current[itemId];
+    dropUnsaved(change);
+    if (unsaved.current[itemId] === change) {
+      delete unsaved.current[itemId];
+      latestRef.current[itemId] = saved;
+      setResp((r) => ({ ...r, [itemId]: saved }));
+      mark(itemId, "saved");
+    }
+    qc.invalidateQueries({ queryKey: ["clinical-encounter", id] });
+  }
 
-  const sections = cl?.template?.sections || [];
-  const visible = (it: any) => !it.show_if || it.show_if.states.includes(resp[it.show_if.item_id]?.state);
-
-  const progress = useMemo(() => {
-    let answered = 0,
-      total = 0,
-      req = 0,
-      reqDone = 0;
-    const per = sections.map((s: any) => {
-      let a = 0,
-        t = 0;
-      s.items.filter(visible).forEach((it: any) => {
-        t++;
-        if (resp[it.id]) a++;
-        if (it.required) {
-          req++;
-          if (resp[it.id]) reqDone++;
-        }
-      });
-      answered += a;
-      total += t;
-      return { a, t };
-    });
-    return { answered, total, req, reqDone, per };
-  }, [resp, sections]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  function persist(itemId: string, next: Resp) {
-    // Optimistic + serialised: each tap shows immediately; saves for one question run in order
-    // using the revision returned by the previous save, so quick taps never conflict or get lost.
-    const mine = (seq.current[itemId] || 0) + 1;
-    seq.current[itemId] = mine;
-    latestRef.current[itemId] = next;
-    setResp((r) => ({ ...r, [itemId]: { ...(r[itemId] || {}), ...next } }));
-    setSave((s) => ({ ...s, [itemId]: "saving" }));
-    setErrors((e) => ({ ...e, [itemId]: "" }));
-    chain.current[itemId] = (chain.current[itemId] || Promise.resolve()).then(async () => {
-      if (seq.current[itemId] !== mine) return; // superseded by a newer tap
+  function send(itemId: string): Promise<boolean> {
+    const run = async (): Promise<boolean> => {
+      const change = unsaved.current[itemId];
+      if (!change) return true; // the save before this one already stored it
+      if (session !== currentSession()) return false;
+      const next = change.value;
       try {
         const saved = await apiFetch<any>(`/clinical/encounters/${id}/responses/${encodeURIComponent(itemId)}`, {
           method: "PUT",
@@ -91,42 +111,147 @@ export default function ChecklistScreen() {
             expected_revision: revRef.current[itemId] ?? 0,
           },
         });
-        revRef.current[itemId] = saved.revision;
-        if (seq.current[itemId] === mine) {
-          setResp((r) => ({ ...r, [itemId]: saved }));
-          setSave((s) => ({ ...s, [itemId]: "saved" }));
-        }
-        qc.invalidateQueries({ queryKey: ["clinical-encounter", id] });
+        stored(itemId, change, saved);
+        return true;
       } catch (e: any) {
-        setSave((s) => ({ ...s, [itemId]: "error" }));
-        setErrors((x) => ({ ...x, [itemId]: e.message }));
-        if (e.status === 409) q.refetch();
+        let reason: string = typeof e?.status === "number" ? e.message : "Check your connection and try again.";
+        if (e?.status === 409) {
+          const now = await apiFetch<any>(`/clinical/encounters/${id}/checklists`).catch(() => null);
+          const theirs = now?.checklists?.find((c: any) => c.template_id === template)?.responses?.[itemId];
+          if (theirs && !isLockedStatus(now.status) && theirs.revision !== revRef.current[itemId]) {
+            const same = signature(theirs);
+            revRef.current[itemId] = theirs.revision;
+            if (same === signature(next)) {
+              stored(itemId, change, theirs);
+              return true;
+            }
+            // Our own earlier save, whose reply never came: this answer goes on top of it.
+            if (unanswered.current[itemId]?.includes(same)) return run();
+            reason = `It was changed elsewhere to: ${describe(theirs)}. Tap “Not saved” to keep your answer instead.`;
+          } else if (mounted.current) void q.refetch(); // locked since this screen loaded
+        } else if (!e?.status || e.status >= 500) {
+          unanswered.current[itemId] = [...(unanswered.current[itemId] ?? []), signature(next)];
+        }
+        if (session !== currentSession()) return false; // not a matter for the next doctor
+        if (unsaved.current[itemId] !== change) return false; // a newer answer is sent next
+        change.failed = true;
+        change.refused = e?.status === 409;
+        unsavedChanged();
+        mark(itemId, "error", reason);
+        // The question may be in another section, or this screen may be gone. When the session ended (401), the sign-in
+        // page is the message.
+        if (e?.status !== 401) toast.show(`“${questionText(itemId)}” is not saved. ${reason}`, "error");
+        return false;
       }
-    });
+    };
+    chain.current[itemId] = (chain.current[itemId] ?? Promise.resolve(true)).then(run);
+    return chain.current[itemId];
   }
 
-  if (q.isLoading)
+  const hold = (itemId: string, value: Resp, failed: boolean) => {
+    const change: Unsaved<Resp> = {
+      record,
+      part: itemId,
+      label: `Checklist question “${questionText(itemId)}”`,
+      hub: id,
+      href: `/history/${id}/checklist?template=${encodeURIComponent(template)}`,
+      value,
+      send: () => send(itemId),
+      open: mounted.current,
+      failed,
+      refused: failed,
+    };
+    latestRef.current[itemId] = value;
+    unsaved.current[itemId] = change;
+    keepUnsaved(change);
+  };
+
+  useEffect(() => {
+    if (!cl || !ready) return;
+    const stored: Record<string, Resp> = cl.responses || {};
+    for (const [k, v] of Object.entries(stored)) {
+      // Never over an answer that is not stored yet, nor by a read that started before the last save.
+      if (unsaved.current[k] || (v.revision ?? 0) < (revRef.current[k] ?? 0)) continue;
+      revRef.current[k] = v.revision ?? 0;
+      latestRef.current[k] = v;
+    }
+    for (const left of takeUnsaved<Resp>(record)) {
+      const itemId = left.part!;
+      hold(itemId, left.value, true);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- kept outside React while this screen was closed
+      mark(itemId, "error", `This answer was not saved earlier. Saved answer: ${describe(stored[itemId])}.`);
+    }
+    setResp({ ...latestRef.current });
+  }, [cl?.template_id, q.dataUpdatedAt, ready]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    mounted.current = true;
+    const waiting = unsaved.current;
+    return () => {
+      mounted.current = false;
+      Object.values(waiting).forEach((x) => (x.open = false));
+    };
+  }, []);
+
+  const sections = cl?.template?.sections || [];
+  const visible = (it: any) => !it.show_if || it.show_if.states.includes(resp[it.show_if.item_id]?.state);
+
+  const progress = useMemo(() => {
+    const done = (items: any[]) => items.filter((it) => resp[it.id]).length;
+    const shown: any[][] = sections.map((x: any) => x.items.filter(visible));
+    const required = shown.flat().filter((it) => it.required);
+    const per = shown.map((items) => ({ a: done(items), t: items.length }));
+    return {
+      answered: done(shown.flat()),
+      total: shown.flat().length,
+      req: required.length,
+      reqDone: done(required),
+      per,
+    };
+  }, [resp, sections]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  function persist(itemId: string, next: Resp) {
+    if (session !== currentSession()) return; // a field that closes because the session ended
+    if (locked) {
+      // Text fields save on blur, which can come after the lock: say so instead of dropping the text silently.
+      setSave((s) => ({ ...s, [itemId]: "error" }));
+      return;
+    }
+    // Each tap shows at once. Saves of one question run in order with the revision that the save before returned, and
+    // send the newest answer, so quick taps never conflict or get lost.
+    hold(itemId, next, false);
+    setResp((r) => ({ ...r, [itemId]: { ...(r[itemId] || {}), ...next } }));
+    mark(itemId, "saving");
+    void send(itemId);
+  }
+
+  if (!q.data || !ready)
     return (
       <View style={styles.container}>
-        <AppHeader title="Checklist" onBack={() => router.back()} />
-        <Loading />
+        <AppHeader title="Checklist" onBack={() => backOrHub(router, id)} />
+        {q.error ? (
+          <LoadError what="the checklist" error={q.error} onRetry={q.refetch} retrying={q.isFetching} />
+        ) : (
+          <Loading />
+        )}
       </View>
     );
   if (!cl)
     return (
       <View style={styles.container}>
-        <AppHeader title="Checklist" onBack={() => router.back()} />
+        <AppHeader title="Checklist" onBack={() => backOrHub(router, id)} />
         <Text style={styles.err}>Checklist not found for this encounter.</Text>
       </View>
     );
 
   const s = sections[section];
+  // A question that is hidden by a later answer stays while its own answer is not saved, or nobody could solve that.
+  const shown = s?.items.filter((it: any) => visible(it) || save[it.id] === "error");
   return (
     <View style={styles.container}>
       <AppHeader
         title={cl.complaint}
         subtitle={`Template ${cl.template.key} · v${cl.template.version}`}
-        onBack={() => router.back()}
+        onBack={() => backOrHub(router, id)}
         testID="checklist-header"
       />
       <View style={styles.progressWrap}>
@@ -148,7 +273,9 @@ export default function ChecklistScreen() {
         {sections.map((x: any, i: number) => (
           <Chip
             key={x.id}
-            label={`${x.title} ${progress.per[i]?.a}/${progress.per[i]?.t}`}
+            label={`${x.title} ${progress.per[i]?.a}/${progress.per[i]?.t}${
+              x.items.some((it: any) => save[it.id] === "error") ? " · not saved" : ""
+            }`}
             selected={i === section}
             onPress={() => setSection(i)}
             testID={`section-tab-${i}`}
@@ -160,7 +287,8 @@ export default function ChecklistScreen() {
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: insets.bottom + 110 }}
         >
-          {s?.items.filter(visible).map((it: any) => (
+          {locked ? <LockNotice status={q.data.status} /> : null}
+          {shown?.map((it: any) => (
             <Question
               key={it.id}
               item={it}
@@ -192,7 +320,7 @@ export default function ChecklistScreen() {
             testID="section-next"
           />
         ) : (
-          <Button title="Done" onPress={() => router.back()} style={{ flex: 1 }} testID="checklist-done" />
+          <Button title="Done" onPress={() => backOrHub(router, id)} style={{ flex: 1 }} testID="checklist-done" />
         )}
       </View>
     </View>
@@ -218,28 +346,58 @@ function Question({
 }) {
   const styles = useStyles();
   const { colors } = useTheme();
-  const asText = (v: any) => (v != null && typeof v !== "object" ? String(v) : "");
-  const [text, setText] = useState(asText(resp?.value));
-  const [notes, setNotes] = useState(resp?.notes || "");
-  const [showNotes, setShowNotes] = useState(!!resp?.notes);
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync editable draft from server data
-    setText(asText(resp?.value));
-    setNotes(resp?.notes || "");
-  }, [resp?.revision]); // eslint-disable-line react-hooks/exhaustive-deps
+  const { show } = useToast();
+  // Typed but not saved yet; an absent part shows the saved answer. `from` is the answer the typing started from.
+  const [typed, setTyped] = useState<{ value?: string; notes?: string; from?: Resp }>({});
+  const [showNotes, setShowNotes] = useState(false);
+  const notesOpen = showNotes || !!resp?.notes || typed.notes !== undefined;
 
   const st = resp?.state;
   const t = item.response_type;
   const latest = () => getLatest() || resp;
-  const base = () => {
+  const type = (part: { value?: string; notes?: string }) => setTyped((d) => ({ from: latest(), ...d, ...part }));
+
+  /** What was typed and is not in the latest answer yet. An answer changed elsewhere since then is newer, and wins. */
+  const takeTyped = (): { value?: any; notes?: string | null } => {
     const l = latest();
-    return { state: l?.state || "positive", value: l?.value ?? null, notes: l?.notes || null };
+    const parts: { value?: any; notes?: string | null } = {};
+    if (typed.value !== undefined && l?.state === "positive") {
+      const text = typed.value.trim();
+      const value = t === "numeric" && text !== "" && !Number.isNaN(Number(text)) ? Number(text) : text || null;
+      if (value !== (l.value ?? null)) parts.value = value;
+    }
+    if (typed.notes !== undefined && (typed.notes.trim() || null) !== (l?.notes || null))
+      parts.notes = typed.notes.trim() || null;
+    const newer =
+      ("value" in parts && asText(l?.value) !== asText(typed.from?.value)) ||
+      ("notes" in parts && (l?.notes || null) !== (typed.from?.notes || null));
+    if (!newer) return parts;
+    show(`“${item.text}” was changed elsewhere. What you typed is not saved.`, "error");
+    return {};
   };
-  const setValue = (v: any) => onSave({ ...base(), state: "positive", value: v });
+  /** Every save takes along what is typed, so that a tap never drops it. */
+  const answer = (change?: { state?: string; value?: any }) => {
+    const parts = takeTyped();
+    if (change || Object.keys(parts).length) {
+      const l = latest();
+      const next = { value: l?.value ?? null, notes: l?.notes || null, ...parts, ...change };
+      const state = change?.state ?? l?.state ?? "positive";
+      onSave({ ...next, state, value: state === "positive" ? next.value : null });
+      if (locked) show(`The encounter is locked. What you typed in “${item.text}” is not saved.`, "error");
+    }
+    if (!locked) setTyped({}); // in a locked encounter it stays visible
+  };
+  const setValue = (v: any) => answer({ state: "positive", value: v });
   const retry = () => {
     const l = latest();
     if (l) onSave({ state: l.state, value: l.value ?? null, notes: l.notes || null });
   };
+  // On a phone the next section, Done and Back can close the field without it losing focus first.
+  const leave = useRef(answer);
+  useEffect(() => {
+    leave.current = answer;
+  });
+  useEffect(() => () => leave.current(), []);
 
   return (
     <Card testID={`q-${item.key}`}>
@@ -256,7 +414,7 @@ function Question({
             <Pressable
               key={x.key}
               disabled={locked}
-              onPress={() => onSave({ ...base(), state: x.key, value: x.key === "positive" ? base().value : null })}
+              onPress={() => answer({ state: x.key })}
               style={[
                 styles.stateBtn,
                 on &&
@@ -316,7 +474,11 @@ function Question({
             <DurationInput
               value={resp?.value}
               disabled={locked}
-              onCommit={(v) => setValue(v)}
+              onCommit={(v) => {
+                // It also commits when it goes away, which can be because the answer is no longer Yes.
+                const l = latest();
+                if (l?.state === "positive" && JSON.stringify(l.value) !== JSON.stringify(v)) setValue(v);
+              }}
               testID={`q-${item.key}-duration`}
             />
           ) : t === "severity" ? (
@@ -333,13 +495,10 @@ function Question({
             </View>
           ) : (
             <Field
-              value={text}
+              value={typed.value ?? asText(resp?.value)}
               editable={!locked}
-              onChangeText={setText}
-              onBlur={() => {
-                const v = t === "numeric" ? (text.trim() === "" ? null : Number(text)) : text.trim() || null;
-                if (v !== (resp?.value ?? null)) setValue(t === "numeric" && Number.isNaN(v) ? text : v);
-              }}
+              onChangeText={(value) => type({ value })}
+              onBlur={() => answer()}
               keyboardType={t === "numeric" ? "decimal-pad" : "default"}
               placeholder={t === "numeric" ? `Value${item.unit ? ` (${item.unit})` : ""}` : "Details"}
               testID={`q-${item.key}-value`}
@@ -348,17 +507,13 @@ function Question({
         </View>
       ) : null}
 
-      {showNotes ? (
+      {notesOpen ? (
         <View style={{ marginTop: spacing.sm }}>
           <Field
-            value={notes}
+            value={typed.notes ?? (resp?.notes || "")}
             editable={!locked && !!st}
-            onChangeText={setNotes}
-            onBlur={() =>
-              st &&
-              (notes.trim() || null) !== (resp?.notes || null) &&
-              onSave({ ...base(), notes: notes.trim() || null })
-            }
+            onChangeText={(notes) => type({ notes })}
+            onBlur={() => answer()}
             placeholder={st ? "Note (optional)" : "Choose a response first"}
             maxLength={2000}
             testID={`q-${item.key}-notes`}
@@ -366,7 +521,7 @@ function Question({
         </View>
       ) : null}
       <View style={[styles.rowBetween, { marginTop: spacing.xs }]}>
-        {!showNotes && !locked ? (
+        {!notesOpen && !locked ? (
           <Pressable
             onPress={() => setShowNotes(true)}
             hitSlop={8}
@@ -378,7 +533,7 @@ function Question({
         ) : (
           <View />
         )}
-        <SaveStatus state={save} onRetry={retry} />
+        <SaveStatus state={save} onRetry={locked ? undefined : retry} />
       </View>
       {error ? <Text style={styles.err}>{error}</Text> : null}
     </Card>

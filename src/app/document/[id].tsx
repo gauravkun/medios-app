@@ -1,14 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  View,
-  Text,
-  TextInput,
-  ScrollView,
-  KeyboardAvoidingView,
-  Platform,
-  ActivityIndicator,
-  Pressable,
-} from "react-native";
+import { useEffect, useState } from "react";
+import { View, Text, TextInput, ScrollView, KeyboardAvoidingView, Platform, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -20,6 +11,15 @@ import { apiFetch, pdfLink, type ApiBody } from "@/lib/api";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Loading } from "@/components/ui";
 import { useToast } from "@/components/toast";
+import { formatDateTime } from "@/features/encounters/format";
+import { LoadError } from "@/features/encounters/LoadError";
+import { SaveStatus, UnsavedNotice, useAutosave } from "@/features/history";
+import { who } from "@/features/history/addenda";
+import { backOrHub } from "@/features/history/back";
+import { LockNotice, type RecordLock } from "@/features/history/lock";
+import { savesSettled } from "@/features/history/saves";
+
+type Amendment = { addendum_id: string; seq: number; at: string; by_name: string | null; version: number };
 
 export default function DocumentEditor() {
   const styles = useStyles();
@@ -30,39 +30,78 @@ export default function DocumentEditor() {
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
 
-  const { data, isLoading } = useQuery({ queryKey: ["document", id], queryFn: () => apiFetch(`/documents/${id}`) });
+  const { data, error, refetch, isFetching } = useQuery({
+    queryKey: ["document", id],
+    queryFn: async () => {
+      await savesSettled(`document/${id}`);
+      return apiFetch(`/documents/${id}`);
+    },
+    gcTime: 0, // opened again, it starts from the stored text and not from an older copy
+  });
+  const lock: RecordLock = data?.lock ?? null;
+  const locked = !!lock?.locked;
+  const readOnly = locked || !!data?.read_only;
 
-  const [content, setContent] = useState("");
-  const [save, setSave] = useState<"idle" | "saving" | "saved">("idle");
-  const hydrated = useRef(false);
-  const timer = useRef<any>(null);
+  // null: nothing unsaved, so the newest text from the server is shown. Unsaved typing is never replaced.
+  const [draft, setDraft] = useState<string | null>(null);
+  const content: string = draft ?? data?.content ?? "";
 
-  useEffect(() => {
-    if (data && !hydrated.current) {
-      setContent(data.content || "");
-      hydrated.current = true;
-    }
-  }, [data]);
-
-  const onChange = (t: string) => {
-    setContent(t);
-    setSave("saving");
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(async () => {
+  const save = useAutosave<string>(
+    async (text) => {
       try {
-        await apiFetch(`/documents/${id}`, { method: "PATCH", body: { content: t } satisfies ApiBody<"DocEditBody"> });
-        setSave("saved");
+        const saved = await apiFetch(`/documents/${id}`, {
+          method: "PATCH",
+          body: { content: text } satisfies ApiBody<"DocEditBody">,
+        });
+        if (qc.getQueryData(["document", id])) {
+          // A read that started before this save would bring the older text back.
+          await qc.cancelQueries({ queryKey: ["document", id] });
+          qc.setQueryData(["document", id], (old: any) => old && { ...old, ...saved });
+        }
+        setDraft((d) => (d === text ? null : d));
         qc.invalidateQueries({ queryKey: ["documents"] });
-      } catch {
-        setSave("idle");
+      } catch (e: any) {
+        if (e.status === 409) refetch(); // locked since this screen loaded
+        throw e;
       }
-    }, 800);
+    },
+    800,
+    readOnly,
+    {
+      record: `document/${id}`,
+      label: data?.title ?? "Document",
+      hub: lock?.encounter_id,
+      href: `/document/${id}`,
+      ready: !!data,
+      restore: setDraft,
+    },
+  );
+  useEffect(() => {
+    if (!save.lost) return;
+    const { value } = save.lost;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the lock ended this draft
+    setDraft(null); // the stored text may have been changed under an addendum since
+    // It is stored after all when only the answer of its save was lost. The text at hand may be old, so read it again.
+    refetch({ throwOnError: true }).then(
+      ({ data: now }) => now?.content === value && save.dismiss(value),
+      () => {}, // not known: it stays kept
+    );
+  }, [save.lost]); // eslint-disable-line react-hooks/exhaustive-deps
+  const onChange = (t: string) => {
+    setDraft(t);
+    save.schedule(t);
   };
 
   const exportPdf = async () => {
     // On web, open the tab before awaiting the link so popup blockers still see the user's click.
     const tab = Platform.OS === "web" ? window.open("", "_blank") : null;
     if (tab) tab.opener = null;
+    // The PDF is made from the stored text, so the last correction has to be stored first.
+    if (!readOnly && !(await save.flush())) {
+      tab?.close();
+      toast.show("PDF not opened: your last change is not saved yet.", "error");
+      return;
+    }
     try {
       const url = await pdfLink(id!);
       if (tab) tab.location.href = url;
@@ -77,43 +116,56 @@ export default function DocumentEditor() {
     toast.show("Copied to clipboard", "success");
   };
 
-  if (isLoading || !data) {
+  if (!data) {
     return (
       <View style={styles.container}>
-        <AppHeader title="Document" onBack={() => router.back()} />
-        <Loading label="Loading document…" />
+        <AppHeader title="Document" onBack={() => backOrHub(router, lock?.encounter_id)} />
+        {error ? (
+          <LoadError what="this document" error={error} onRetry={refetch} retrying={isFetching} />
+        ) : (
+          <Loading label="Loading document…" />
+        )}
       </View>
     );
   }
 
+  const amendments: Amendment[] = data.amendments || [];
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <AppHeader
         title={data.title}
         subtitle={data.patient_name}
-        onBack={() => router.back()}
+        onBack={() => backOrHub(router, lock?.encounter_id)}
         testID="document-header"
-        right={
-          <View style={styles.saveBadge}>
-            {save === "saving" ? (
-              <>
-                <ActivityIndicator size="small" color={colors.muted} />
-                <Text style={styles.saveText}>Saving…</Text>
-              </>
-            ) : save === "saved" ? (
-              <>
-                <Icon name="check" size={14} color={colors.success} />
-                <Text style={[styles.saveText, { color: colors.success }]}>Saved</Text>
-              </>
-            ) : null}
-          </View>
-        }
+        right={<SaveStatus state={save.state} onRetry={readOnly ? undefined : save.flush} />}
       />
 
       <ScrollView
-        contentContainerStyle={{ padding: spacing.lg, paddingBottom: insets.bottom + 100 }}
+        contentContainerStyle={{ padding: spacing.lg, paddingBottom: insets.bottom + 100, gap: spacing.lg }}
         keyboardShouldPersistTaps="handled"
       >
+        {data.read_only ? (
+          <View style={styles.info} testID="document-read-only">
+            <Icon name="info" size={16} color={colors.onBrandSecondary} />
+            <Text style={styles.infoText}>Made from the prescription. Change the prescription to update it.</Text>
+          </View>
+        ) : null}
+        {locked ? <LockNotice status={lock?.status} encounterId={lock?.encounter_id} /> : null}
+        {save.lost && save.lost.value !== data.content ? (
+          <UnsavedNotice text={save.lost.value} />
+        ) : readOnly && draft !== null ? (
+          <UnsavedNotice />
+        ) : null}
+        {amendments.length ? (
+          <View style={styles.amendments} testID="document-amendments">
+            <Text style={styles.amendmentsTitle}>Amendments</Text>
+            {amendments.map((a) => (
+              <Text key={a.addendum_id} style={styles.amendment}>
+                Addendum {a.seq} · {formatDateTime(a.at)} · {who(a.by_name)}
+              </Text>
+            ))}
+          </View>
+        ) : null}
         {data.ai_generated ? (
           <View style={styles.aiBanner} testID="ai-draft-banner">
             <Icon name="alert-triangle" size={16} color={colors.warning} />
@@ -124,6 +176,7 @@ export default function DocumentEditor() {
         <TextInput
           value={content}
           onChangeText={onChange}
+          editable={!readOnly}
           multiline
           style={styles.editor}
           placeholder="Document content…"
@@ -149,8 +202,18 @@ export default function DocumentEditor() {
 
 const useStyles = makeStyles((colors) => ({
   container: { flex: 1, backgroundColor: colors.surface },
-  saveBadge: { flexDirection: "row", alignItems: "center", gap: 4 },
-  saveText: { color: colors.muted, fontSize: fs.sm, fontWeight: "600" },
+  info: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing.sm,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    backgroundColor: colors.brandSecondary,
+  },
+  infoText: { flex: 1, color: colors.onBrandSecondary, fontSize: fs.base, fontWeight: "600" },
+  amendments: { gap: spacing.xs },
+  amendmentsTitle: { color: colors.onSurface, fontSize: fs.base, fontWeight: "700" },
+  amendment: { color: colors.muted, fontSize: fs.sm, lineHeight: 18 },
   aiBanner: {
     flexDirection: "row",
     alignItems: "center",
@@ -158,7 +221,6 @@ const useStyles = makeStyles((colors) => ({
     backgroundColor: "#FEF3C7",
     borderRadius: radius.md,
     padding: spacing.md,
-    marginBottom: spacing.lg,
   },
   aiBannerText: { color: colors.warning, fontSize: fs.base, fontWeight: "600", flex: 1 },
   editor: {

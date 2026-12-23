@@ -1,16 +1,23 @@
 import { useEffect, useState } from "react";
 import { View, Text, ScrollView, TextInput, Platform, KeyboardAvoidingView, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useRouter, useLocalSearchParams } from "expo-router";
+import { useNavigation, useRouter, useLocalSearchParams } from "expo-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Image } from "expo-image";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
-import { apiFetch, fileLink } from "@/lib/api";
+import { AI_TIMEOUT_MS, apiFetch, fileLink } from "@/lib/api";
+import { AskBeforeLeaving } from "@/components/AskBeforeLeaving";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Button, Card, Loading, Badge, Chip } from "@/components/ui";
-import { EcgLeadMap } from "@/features/ecg/EcgLeadMap";
+import { EcgLeadMap, aiStGrid } from "@/features/ecg/EcgLeadMap";
+import { axisChoice, rhythmChoice } from "@/features/ecg/prefill";
 import { useToast } from "@/components/toast";
+import { errorText, patientName } from "@/features/encounters/format";
+import { LoadError } from "@/features/encounters/LoadError";
+import { UnsavedNotice } from "@/features/history";
+import { backOrHub } from "@/features/history/back";
+import { LockNotice, type RecordLock } from "@/features/history/lock";
 
 const MEASUREMENTS: [string, string][] = [
   ["Rate", "rate_bpm"],
@@ -45,6 +52,8 @@ const RHYTHM_OPTS = [
   "Junctional",
   "Other",
 ];
+/** "60-70" would be sent as null: the API stores no value and answers that all is well. */
+const PLAIN_NUMBER = /^\d+(\.\d+)?$/;
 const AXIS_OPTS = ["Normal", "Left axis", "Right axis", "Extreme"];
 const ST_STATES: { key: string; label: string }[] = [
   { key: "ISO", label: "—" },
@@ -58,11 +67,24 @@ export default function EcgReview() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const navigation = useNavigation();
   const qc = useQueryClient();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
 
-  const { data, isLoading } = useQuery({ queryKey: ["ecg-study", id], queryFn: () => apiFetch(`/ecg/${id}`) });
+  const { data, error, refetch, isFetching } = useQuery({
+    queryKey: ["ecg-study", id],
+    queryFn: () => apiFetch(`/ecg/${id}`),
+  });
+  const lock: RecordLock = data?.lock ?? null;
+  const locked = !!lock?.locked;
+  // The study itself has only the patient's id.
+  const patient = useQuery({
+    queryKey: ["patient", data?.patient_id],
+    queryFn: () => apiFetch<any>(`/patients/${data.patient_id}`),
+    enabled: !!data?.patient_id,
+  });
+  const person = patient.data?.patient;
   const attachmentId: string | undefined = data?.attachment_id;
   // Signed links expire after ~120 s; refresh well before that so a re-render never loads a dead link.
   const { data: imageUrl } = useQuery({
@@ -71,8 +93,9 @@ export default function EcgReview() {
     enabled: !!attachmentId,
     staleTime: 60_000,
   });
-  const [note, setNote] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [typedNote, setTypedNote] = useState<string | null>(null);
+  const [busy, setBusy] = useState<"values" | "note" | null>(null); // which button is saving
+  const fixed = locked || !!busy; // the screen closes after a save, so nothing may be typed during it
   const [cmp, setCmp] = useState<any>(null);
   const [cmpBusy, setCmpBusy] = useState(false);
 
@@ -85,7 +108,27 @@ export default function EcgReview() {
   const [qtc, setQtc] = useState("");
   const [stGrid, setStGrid] = useState<Record<string, string>>({});
   const [impression, setImpression] = useState("");
-  const [savingStruct, setSavingStruct] = useState(false);
+
+  /** A request can end after the doctor went on to another patient: then say whose ECG it is about. */
+  const say = (text: string, kind: "success" | "error" | "info") =>
+    toast.show(navigation.isFocused() ? text : `${person ? `ECG of ${patientName(person)}` : "ECG"}: ${text}`, kind);
+  /** What was on the screen when it was last saved, and the way out. */
+  const [stored, setStored] = useState<{ content: string; close: () => void } | null>(null);
+  useEffect(() => stored?.close(), [stored]); // after the render that stops AskBeforeLeaving
+  const savedAndClose = () =>
+    setStored({
+      content,
+      // Only while the doctor is still here, or it would close the screen they are on by now.
+      close: () => {
+        if (navigation.isFocused()) backOrHub(router, lock?.encounter_id);
+      },
+    });
+  // The encounter may have been locked since this screen loaded, so read the study again.
+  const failed = (e: any) => {
+    if (e?.status === 401) return; // signed out: no patient's name on the sign-in page
+    say(errorText(e), "error");
+    refetch();
+  };
 
   const cycleLead = (lead: string) => {
     setStGrid((g) => {
@@ -99,142 +142,174 @@ export default function EcgReview() {
   const prefillFromAI = () => {
     const ai = data?.ai_interpretation || {};
     if (ai.rate_bpm != null) setRate(String(ai.rate_bpm));
-    if (ai.rhythm) {
-      const r = String(ai.rhythm).toLowerCase();
-      let mapped = "Other";
-      if (r.includes("fibrillation") || r.includes("afib") || r.includes("a-fib")) mapped = "Atrial fibrillation";
-      else if (r.includes("flutter")) mapped = "Atrial flutter";
-      else if (r.includes("paced") || r.includes("pacemaker")) mapped = "Paced";
-      else if (r.includes("junctional")) mapped = "Junctional";
-      else if (r.includes("block")) mapped = "AV block";
-      else if (
-        r.includes("ventricular tachy") ||
-        /\bvt\b/.test(r) ||
-        r.includes("wide-complex tach") ||
-        r.includes("wide complex tach")
-      )
-        mapped = "VT";
-      else if (r.includes("svt") || r.includes("avnrt") || r.includes("avrt") || r.includes("supraventricular"))
-        mapped = "SVT";
-      else if (r.includes("sinus")) {
-        mapped = r.includes("brady") ? "Sinus brady" : r.includes("tachy") ? "Sinus tachy" : "Sinus rhythm";
-      }
-      setRhythm(mapped);
-    }
-    if (ai.axis) {
-      const a = String(ai.axis).toLowerCase();
-      setAxis(
-        a.includes("left")
-          ? "Left axis"
-          : a.includes("right")
-            ? "Right axis"
-            : a.includes("extreme")
-              ? "Extreme"
-              : a.includes("normal")
-                ? "Normal"
-                : "",
-      );
-    }
+    const aiRhythm = rhythmChoice(ai.rhythm);
+    if (aiRhythm) setRhythm(aiRhythm);
+    const aiAxis = axisChoice(ai.axis);
+    if (aiAxis) setAxis(aiAxis);
     if (ai.pr_ms != null) setPr(String(ai.pr_ms));
     if (ai.qrs_ms != null) setQrs(String(ai.qrs_ms));
     if (ai.qtc_ms != null) setQtc(String(ai.qtc_ms));
-    const isch = ai.ischemia || {};
-    const g: Record<string, string> = {};
-    (isch.st_elevation_leads || []).forEach((l: string) => {
-      g[l] = "STE";
-    });
-    (isch.st_depression_leads || []).forEach((l: string) => {
-      if (!g[l]) g[l] = "STD";
-    });
-    (isch.t_inversion_leads || []).forEach((l: string) => {
-      if (!g[l]) g[l] = "TINV";
-    });
-    setStGrid(g);
-    toast.show("Prefilled from AI read — verify against the tracing", "info");
+    const aiLeads = Object.entries(aiStGrid(ai.ischemia)).filter(([lead]) => LEADS.includes(lead));
+    // A lead that is already marked stays as it is.
+    setStGrid((g) => Object.fromEntries([...aiLeads, ...Object.entries(g).filter(([, change]) => change !== "ISO")]));
+    toast.show(
+      aiRhythm
+        ? "Prefilled from AI read — verify against the tracing"
+        : "Rhythm not filled in: choose it. Verify all other values against the tracing.",
+      "info",
+    );
   };
 
-  const saveStructured = async () => {
-    const hasGrid = Object.values(stGrid).some((v) => v && v !== "ISO");
-    if (!rhythm && !rate && !axis && !pr && !qrs && !qtc && !impression && !hasGrid) {
-      toast.show("Enter at least the rhythm or a finding before saving.", "info");
-      return;
-    }
-    setSavingStruct(true);
-    try {
-      const payload: any = { st_grid: stGrid };
-      if (rate) payload.rate_bpm = Number(rate);
-      if (rhythm) payload.rhythm = rhythm;
-      if (axis) payload.axis = axis;
-      if (pr) payload.pr_ms = Number(pr);
-      if (qrs) payload.qrs_ms = Number(qrs);
-      if (qtc) payload.qtc_ms = Number(qtc);
-      if (impression) payload.impression = impression;
-      await apiFetch(`/ecg/${id}/structured`, { method: "PATCH", body: payload });
-      qc.invalidateQueries({ queryKey: ["ecg-study", id] });
-      qc.invalidateQueries({ queryKey: ["ecg", data?.patient_id] });
-      toast.show("Structured ECG saved & confirmed", "success");
-      router.back();
-    } catch {
-      toast.show("Couldn't save structured ECG.", "error");
-    } finally {
-      setSavingStruct(false);
-    }
+  const refresh = () => {
+    qc.invalidateQueries({ queryKey: ["ecg-study", id] });
+    qc.invalidateQueries({ queryKey: ["ecg", data?.patient_id] });
   };
+  const sendReview = (clinician_interpretation: string, review_status: string) =>
+    apiFetch(`/ecg/${id}/review`, { method: "PATCH", body: { clinician_interpretation, review_status } });
 
   const compare = async () => {
     setCmpBusy(true);
     try {
-      const r = await apiFetch<any>(`/ecg/${id}/compare`, { method: "POST" });
+      const r = await apiFetch<any>(`/ecg/${id}/compare`, { method: "POST", timeoutMs: AI_TIMEOUT_MS });
       setCmp(r);
-      if (!r.available) toast.show("No previous ECG to compare.", "info");
-    } catch {
-      toast.show("Comparison failed.", "error");
+      if (!r.available) say("No previous ECG to compare.", "info");
+    } catch (e) {
+      failed(e);
     } finally {
       setCmpBusy(false);
     }
   };
 
-  useEffect(() => {
-    if (data) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- sync editable draft from server data
-      setNote(data.clinician_interpretation || data.ai_interpretation?.rapid_read || "");
-      const cs = data.clinician_structured;
-      if (cs) {
-        if (cs.rate_bpm != null) setRate(String(cs.rate_bpm));
-        setRhythm(cs.rhythm || "");
-        setAxis(cs.axis || "");
-        if (cs.pr_ms != null) setPr(String(cs.pr_ms));
-        if (cs.qrs_ms != null) setQrs(String(cs.qrs_ms));
-        if (cs.qtc_ms != null) setQtc(String(cs.qtc_ms));
-        setStGrid(cs.st_grid || {});
-        setImpression(cs.impression || "");
-      }
-    }
-  }, [data]);
+  const status = data?.review_status;
+  const rejected = status === "CLINICIAN_REJECTED";
+  const aiText: string = (data?.ai_interpretation?.rapid_read || "").trim();
+  const storedNote: string = data?.clinician_interpretation || "";
+  // Rejecting used to store the untouched AI text as the clinician's words.
+  const clinicianText = rejected && storedNote.trim() === aiText ? "" : storedNote;
+  // Nothing typed: the note is the saved one, or the AI draft. A refetch never replaces what was typed.
+  const savedNote = clinicianText || (rejected ? "" : aiText);
+  const note = typedNote ?? savedNote;
+  const isAiText = note.trim() === aiText;
+  // The doctor's words, and not the untouched AI draft or the note that the API makes from the values.
+  const ownNote = !!note.trim() && (note !== savedNote || rejected || status === "CLINICIAN_EDITED");
+  const cs = data?.clinician_structured;
+  const [shownCs, setShownCs] = useState<any>(null);
+  if (cs && cs !== shownCs) {
+    setShownCs(cs);
+    if (cs.rate_bpm != null) setRate(String(cs.rate_bpm));
+    setRhythm(cs.rhythm || "");
+    setAxis(cs.axis || "");
+    if (cs.pr_ms != null) setPr(String(cs.pr_ms));
+    if (cs.qrs_ms != null) setQrs(String(cs.qrs_ms));
+    if (cs.qtc_ms != null) setQtc(String(cs.qtc_ms));
+    setStGrid(cs.st_grid || {});
+    setImpression(cs.impression || "");
+  }
 
-  const review = async (status: string) => {
-    setBusy(true);
+  const values = [rate, rhythm, axis, pr, qrs, qtc, impression].map((v) => v.trim());
+  const savedValues = [cs?.rate_bpm, cs?.rhythm, cs?.axis, cs?.pr_ms, cs?.qrs_ms, cs?.qtc_ms, cs?.impression];
+  const hasValues = values.some(Boolean) || LEADS.some((lead) => (stGrid[lead] || "ISO") !== "ISO");
+  const leadsUnsaved = LEADS.some((lead) => (stGrid[lead] || "ISO") !== (cs?.st_grid?.[lead] || "ISO"));
+  const valuesUnsaved = values.some((v, i) => v !== String(savedValues[i] ?? "").trim()) || leadsUnsaved;
+  const content = JSON.stringify([values, stGrid, note]);
+  const numbers: [name: string, key: string, text: string][] = [
+    ["Rate", "rate_bpm", rate.trim()],
+    ["PR", "pr_ms", pr.trim()],
+    ["QRS", "qrs_ms", qrs.trim()],
+    ["QTc", "qtc_ms", qtc.trim()],
+  ];
+
+  /**
+   * The values and the note are separate calls. The values go first, because the API then writes its own note from
+   * them, and a note in the doctor's words has to replace that one. An untouched AI draft must not.
+   */
+  const save = async (withValues: boolean, withNote: boolean) => {
+    const wrong = withValues && numbers.find(([, , text]) => text && !PLAIN_NUMBER.test(text));
+    if (wrong) {
+      toast.show(`${wrong[0]}: "${wrong[2]}" is not a number. Nothing is saved yet.`, "error");
+      return;
+    }
+    const sendNote = ownNote || (withNote && !withValues);
+    // Unchanged since it was confirmed: a note made from the values does not become the doctor's own words.
+    const confirmed = note === savedNote && status === "CLINICIAN_CONFIRMED";
+    setBusy(withNote ? "note" : "values");
+    let valuesSaved = false;
     try {
-      await apiFetch(`/ecg/${id}/review`, {
-        method: "PATCH",
-        body: { clinician_interpretation: note, review_status: status },
-      });
-      qc.invalidateQueries({ queryKey: ["ecg-study", id] });
-      qc.invalidateQueries({ queryKey: ["ecg", data?.patient_id] });
-      toast.show(status === "CLINICIAN_REJECTED" ? "Marked as rejected" : "Interpretation saved", "success");
-      router.back();
-    } catch {
-      toast.show("Couldn't save review.", "error");
+      if (withValues) {
+        const payload: any = { st_grid: stGrid };
+        for (const [, key, text] of numbers) if (text) payload[key] = Number(text);
+        if (rhythm) payload.rhythm = rhythm;
+        if (axis) payload.axis = axis;
+        if (impression.trim()) payload.impression = impression.trim();
+        await apiFetch(`/ecg/${id}/structured`, { method: "PATCH", body: payload });
+        valuesSaved = true;
+      }
+      if (sendNote) await sendReview(note, confirmed || isAiText ? "CLINICIAN_CONFIRMED" : "CLINICIAN_EDITED");
+      say(
+        withValues && !hasValues
+          ? "Saved. The confirmed values were removed from this ECG."
+          : withNote
+            ? "Interpretation saved"
+            : "Structured ECG saved & confirmed",
+        "success",
+      );
+      savedAndClose();
+    } catch (e: any) {
+      if (e?.status === 401) return;
+      if (ownNote) setTypedNote(note); // the values may have replaced the saved note, so keep this one here
+      const what = valuesSaved
+        ? "The values are saved, but your note is not."
+        : withValues && ownNote
+          ? "The values and note are not saved."
+          : withValues
+            ? "The values are not saved."
+            : "Your note is not saved.";
+      say(`${what} ${errorText(e)}`, "error");
     } finally {
-      setBusy(false);
+      refresh(); // also after a failure: the encounter may have been locked since this screen loaded
+      setBusy(null);
+    }
+  };
+  const saveStructured = () => {
+    if (hasValues || valuesUnsaved) save(true, false);
+    else toast.show("Enter at least the rhythm or a finding before saving.", "info");
+  };
+  const confirm = () => {
+    // An approved study with no text is read as agreement with the AI text when documents are written.
+    if (note.trim() || valuesUnsaved) save(valuesUnsaved, true);
+    else toast.show("Type your interpretation, or enter values, before you confirm.", "info");
+  };
+
+  /**
+   * Rejects the AI read, so its text is not stored as the doctor's. Values that were entered are not stored as
+   * confirmed, so they stay on the screen.
+   */
+  const reject = async () => {
+    setBusy("note");
+    try {
+      await sendReview(ownNote && !isAiText ? note : "", "CLINICIAN_REJECTED");
+      say(
+        valuesUnsaved ? "Marked as rejected. Your changes to the values are not saved." : "Marked as rejected",
+        valuesUnsaved ? "info" : "success",
+      );
+      refresh();
+      if (!valuesUnsaved) savedAndClose();
+    } catch (e) {
+      failed(e);
+    } finally {
+      setBusy(null);
     }
   };
 
-  if (isLoading || !data) {
+  if (!data) {
     return (
       <View style={styles.container}>
-        <AppHeader title="ECG" onBack={() => router.back()} />
-        <Loading label="Loading ECG…" />
+        <AppHeader title="ECG" onBack={() => backOrHub(router, lock?.encounter_id)} />
+        {error ? (
+          <LoadError what="this ECG" error={error} onRetry={refetch} retrying={isFetching} />
+        ) : (
+          <Loading label="Loading ECG…" />
+        )}
       </View>
     );
   }
@@ -243,19 +318,12 @@ export default function EcgReview() {
   const consensus = data.consensus || {};
   const q = ai.quality || {};
   // ST/T map: prefer the live clinician grid being edited; else derive from the AI read.
-  const aiIsch = ai.ischemia || {};
-  const aiGrid: Record<string, string> = {};
-  (aiIsch.st_elevation_leads || []).forEach((l: string) => {
-    aiGrid[l] = "STE";
-  });
-  (aiIsch.st_depression_leads || []).forEach((l: string) => {
-    if (!aiGrid[l]) aiGrid[l] = "STD";
-  });
-  (aiIsch.t_inversion_leads || []).forEach((l: string) => {
-    if (!aiGrid[l]) aiGrid[l] = "TINV";
-  });
+  const comparison = cmp ?? (locked ? data.comparison : null);
+  const unsaved = (note && note !== savedNote) || valuesUnsaved;
+  // While editing, the note starts from the AI read. In a locked record that would pass for the clinician's own words.
+  const shownNote = locked && note === savedNote ? clinicianText : note;
   const liveHasGrid = Object.values(stGrid).some((v) => v && v !== "ISO");
-  const mapGrid = liveHasGrid ? stGrid : aiGrid;
+  const mapGrid = liveHasGrid ? stGrid : aiStGrid(ai.ischemia);
   const qtone = q.grade === "GOOD" ? "success" : q.grade === "ACCEPTABLE" ? "info" : "warning";
   const conf = ai.confidence || "LOW";
   const val = (k: string) => {
@@ -269,14 +337,33 @@ export default function EcgReview() {
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <AppHeader
         title="ECG analysis"
-        onBack={() => router.back()}
+        subtitle={
+          person
+            ? [patientName(person), person.mrn].filter(Boolean).join(" · ")
+            : patient.isFetching
+              ? "Loading patient…"
+              : "Patient name could not be loaded"
+        }
+        onBack={() => backOrHub(router, lock?.encounter_id)}
         testID="ecg-header"
         right={<Badge label={q.grade || "—"} tone={qtone as any} />}
       />
+      <AskBeforeLeaving when={!!unsaved && content !== stored?.content} text="What you entered is not saved." />
       <ScrollView
         contentContainerStyle={{ padding: spacing.lg, paddingBottom: insets.bottom + 100, gap: spacing.lg }}
         keyboardShouldPersistTaps="handled"
       >
+        {locked ? <LockNotice status={lock?.status} encounterId={lock?.encounter_id} /> : null}
+        {locked && unsaved ? <UnsavedNotice /> : null}
+        {data.encounter_id === null ? (
+          <Text style={styles.muted}>This ECG is saved with the patient. It is not part of an encounter.</Text>
+        ) : null}
+        {rejected ? (
+          <View style={styles.disagree} testID="ecg-rejected" accessibilityRole="alert">
+            <Icon name="x-circle" size={16} color={colors.error} />
+            <Text style={styles.disagreeText}>The AI reading was rejected by the clinician. Do not rely on it.</Text>
+          </View>
+        ) : null}
         <Image
           source={imageUrl ? { uri: imageUrl } : undefined}
           style={styles.ecgImage}
@@ -320,7 +407,7 @@ export default function EcgReview() {
         <Card>
           <EcgLeadMap
             stGrid={mapGrid}
-            title={liveHasGrid ? "ST / T territory (clinician)" : "ST / T territory (AI read)"}
+            title={`ST / T territory (${!liveHasGrid ? "AI read" : leadsUnsaved ? "not saved yet" : "clinician"})`}
           />
         </Card>
 
@@ -328,25 +415,36 @@ export default function EcgReview() {
         <Card testID="ecg-structured-entry">
           <View style={styles.structHead}>
             <Text style={styles.sectionTitle}>Clinician ECG (confirmed record)</Text>
-            <Pressable onPress={prefillFromAI} testID="ecg-prefill" hitSlop={12}>
-              <Text style={styles.prefill}>Prefill from AI</Text>
-            </Pressable>
+            {locked ? null : (
+              <Pressable onPress={prefillFromAI} testID="ecg-prefill" hitSlop={12} accessibilityRole="button">
+                <Text style={styles.prefill}>Prefill from AI</Text>
+              </Pressable>
+            )}
           </View>
-          <Text style={styles.structHint}>
-            Tap to enter what you see on the tracing. This becomes the confirmed interpretation — no AI guessing.
-          </Text>
+          {locked && cs ? null : (
+            <Text style={styles.structHint}>
+              {locked
+                ? "No clinician values were recorded for this ECG."
+                : "Tap to enter what you see on the tracing. This becomes the confirmed interpretation — no AI guessing."}
+            </Text>
+          )}
 
           <Text style={styles.fieldLabel}>Rhythm</Text>
           <View style={styles.chipWrap}>
             {RHYTHM_OPTS.map((o) => (
-              <Chip key={o} label={o} selected={rhythm === o} onPress={() => setRhythm(rhythm === o ? "" : o)} />
+              <Chip
+                key={o}
+                label={o}
+                selected={rhythm === o}
+                onPress={() => !fixed && setRhythm(rhythm === o ? "" : o)}
+              />
             ))}
           </View>
 
           <Text style={styles.fieldLabel}>Axis</Text>
           <View style={styles.chipWrap}>
             {AXIS_OPTS.map((o) => (
-              <Chip key={o} label={o} selected={axis === o} onPress={() => setAxis(axis === o ? "" : o)} />
+              <Chip key={o} label={o} selected={axis === o} onPress={() => !fixed && setAxis(axis === o ? "" : o)} />
             ))}
           </View>
 
@@ -356,6 +454,7 @@ export default function EcgReview() {
               <TextInput
                 value={rate}
                 onChangeText={setRate}
+                editable={!fixed}
                 testID="ecg-input-rate"
                 keyboardType="number-pad"
                 placeholder="bpm"
@@ -368,6 +467,7 @@ export default function EcgReview() {
               <TextInput
                 value={pr}
                 onChangeText={setPr}
+                editable={!fixed}
                 testID="ecg-input-pr"
                 keyboardType="number-pad"
                 placeholder="ms"
@@ -380,6 +480,7 @@ export default function EcgReview() {
               <TextInput
                 value={qrs}
                 onChangeText={setQrs}
+                editable={!fixed}
                 testID="ecg-input-qrs"
                 keyboardType="number-pad"
                 placeholder="ms"
@@ -392,6 +493,7 @@ export default function EcgReview() {
               <TextInput
                 value={qtc}
                 onChangeText={setQtc}
+                editable={!fixed}
                 testID="ecg-input-qtc"
                 keyboardType="number-pad"
                 placeholder="ms"
@@ -401,7 +503,7 @@ export default function EcgReview() {
             </View>
           </View>
 
-          <Text style={styles.fieldLabel}>ST / T per lead (tap to cycle)</Text>
+          <Text style={styles.fieldLabel}>ST / T per lead{locked ? "" : " (tap to cycle)"}</Text>
           <View style={styles.grid}>
             {LEADS.map((lead) => {
               const st = stGrid[lead] || "ISO";
@@ -418,6 +520,7 @@ export default function EcgReview() {
                 <Pressable
                   key={lead}
                   onPress={() => cycleLead(lead)}
+                  disabled={fixed}
                   testID={`ecg-lead-${lead}`}
                   style={[
                     styles.leadCell,
@@ -437,6 +540,7 @@ export default function EcgReview() {
           <TextInput
             value={impression}
             onChangeText={setImpression}
+            editable={!fixed}
             testID="ecg-input-impression"
             placeholder="e.g. Acute inferior STEMI"
             placeholderTextColor={colors.onSurfaceTertiary}
@@ -444,12 +548,15 @@ export default function EcgReview() {
             multiline
           />
 
-          <Button
-            title="Save confirmed ECG"
-            onPress={saveStructured}
-            loading={savingStruct}
-            testID="ecg-save-structured"
-          />
+          {locked ? null : (
+            <Button
+              title="Save confirmed ECG"
+              onPress={saveStructured}
+              loading={busy === "values"}
+              disabled={!!busy}
+              testID="ecg-save-structured"
+            />
+          )}
         </Card>
 
         <Text style={styles.secondLook}>AI SECOND LOOK · EXPERIMENTAL — VERIFY AGAINST THE TRACING</Text>
@@ -575,20 +682,22 @@ export default function EcgReview() {
         <Card>
           <View style={styles.compareHead}>
             <Text style={styles.sectionTitle}>Serial comparison</Text>
-            <Button
-              title={cmpBusy ? "Comparing…" : "Compare with previous"}
-              variant="secondary"
-              onPress={compare}
-              loading={cmpBusy}
-              testID="ecg-compare"
-            />
+            {locked ? null : (
+              <Button
+                title={cmpBusy ? "Comparing…" : "Compare with previous"}
+                variant="secondary"
+                onPress={compare}
+                loading={cmpBusy}
+                testID="ecg-compare"
+              />
+            )}
           </View>
-          {cmp && cmp.available === false ? (
+          {comparison && comparison.available === false ? (
             <Text style={styles.bullet}>No previous ECG on record for this patient.</Text>
-          ) : cmp && cmp.available ? (
+          ) : comparison && comparison.available ? (
             <View>
-              {cmp.summary ? <Text style={styles.rapid}>{cmp.summary}</Text> : null}
-              {(cmp.changes || []).map((c: any, i: number) => (
+              {comparison.summary ? <Text style={styles.rapid}>{comparison.summary}</Text> : null}
+              {(comparison.changes || []).map((c: any, i: number) => (
                 <View key={i} style={styles.narrRow}>
                   <Text style={styles.narrLabel}>{c.parameter}</Text>
                   <Text style={styles.narrValue}>
@@ -599,18 +708,25 @@ export default function EcgReview() {
               ))}
             </View>
           ) : (
-            <Text style={styles.muted}>Compare this ECG against the patient&apos;s most recent prior ECG.</Text>
+            <Text style={styles.muted}>
+              {locked
+                ? "No comparison was saved with this ECG."
+                : "Compare this ECG against the patient's most recent prior ECG."}
+            </Text>
           )}
         </Card>
 
         <View style={{ gap: spacing.sm }}>
           <Text style={styles.sectionTitle}>Clinician interpretation</Text>
           <TextInput
-            value={note}
-            onChangeText={setNote}
+            value={shownNote}
+            onChangeText={setTypedNote}
+            editable={!fixed}
             multiline
             style={styles.noteInput}
-            placeholder="Confirm or correct the interpretation…"
+            placeholder={
+              locked ? "No clinician interpretation was recorded." : "Confirm or correct the interpretation…"
+            }
             placeholderTextColor={colors.muted}
             textAlignVertical="top"
             testID="ecg-clinician-note"
@@ -618,26 +734,27 @@ export default function EcgReview() {
         </View>
       </ScrollView>
 
-      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
-        <Button
-          title="Reject"
-          variant="secondary"
-          onPress={() => review("CLINICIAN_REJECTED")}
-          disabled={busy}
-          style={{ flex: 1 }}
-          testID="ecg-reject"
-        />
-        <Button
-          title="Confirm"
-          icon="check"
-          onPress={() =>
-            review(note.trim() === (ai.rapid_read || "").trim() ? "CLINICIAN_CONFIRMED" : "CLINICIAN_EDITED")
-          }
-          loading={busy}
-          style={{ flex: 1 }}
-          testID="ecg-confirm"
-        />
-      </View>
+      {locked ? null : (
+        <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
+          <Button
+            title="Reject"
+            variant="secondary"
+            onPress={reject}
+            disabled={!!busy}
+            style={{ flex: 1 }}
+            testID="ecg-reject"
+          />
+          <Button
+            title="Confirm"
+            icon="check"
+            onPress={confirm}
+            loading={busy === "note"}
+            disabled={!!busy}
+            style={{ flex: 1 }}
+            testID="ecg-confirm"
+          />
+        </View>
+      )}
     </KeyboardAvoidingView>
   );
 }

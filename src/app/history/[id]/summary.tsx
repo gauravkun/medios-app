@@ -1,15 +1,21 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { View, Text, ScrollView, KeyboardAvoidingView, Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter, useLocalSearchParams } from "expo-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
-import { apiFetch } from "@/lib/api";
+import { AI_TIMEOUT_MS, apiFetch } from "@/lib/api";
 import { Icon } from "@/components/Icon";
 import { AppHeader, Badge, Button, Card, Field, Loading } from "@/components/ui";
+import { AskBeforeLeaving } from "@/components/AskBeforeLeaving";
 import { useToast } from "@/components/toast";
-import { stateLabel } from "@/features/history";
+import { formatDateTime } from "@/features/encounters/format";
+import { LoadError } from "@/features/encounters/LoadError";
+import { stateLabel, UnsavedNotice } from "@/features/history";
+import { neuroSupportLines } from "@/features/history/addenda";
+import { backOrHub } from "@/features/history/back";
+import { isLockedStatus, LockNotice } from "@/features/history/lock";
 
 const VITAL_LABEL: Record<string, string> = {
   bp: "Blood pressure",
@@ -58,42 +64,76 @@ export default function HistorySummary() {
   const qc = useQueryClient();
   const toast = useToast();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const [edit, setEdit] = useState("");
   const q = useQuery({
     queryKey: ["clinical-summary", id],
     queryFn: () => apiFetch<any>(`/clinical/encounters/${id}/history-summary`),
   });
+  const enc = useQuery({
+    queryKey: ["clinical-encounter", id],
+    queryFn: () => apiFetch<any>(`/clinical/encounters/${id}`),
+  });
+  const locked = isLockedStatus(enc.data?.encounter?.status);
   const s = q.data?.latest;
-  const current = s ? s.clinician_text || s.hpi_ai_text || s.hpi_deterministic || "" : "";
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync editable draft from server data
-    setEdit(current);
-  }, [s?.version]); // eslint-disable-line react-hooks/exhaustive-deps
+  const current: string = s ? s.clinician_text || s.hpi_ai_text || s.hpi_deterministic || "" : "";
+  const read = q.isSuccess && !q.isPaused; // the newest version arrived, so none means that none was generated
 
+  // null: nothing typed, so the newest version is shown. Typed text is never replaced; `base` is the version it corrects.
+  // `saved`: stored, but the version made from it has not been read yet.
+  const [draft, setDraft] = useState<{ text: string; base: number; saved?: boolean } | null>(null);
+  const edit = draft?.text ?? current;
+  const unsaved = !!s && edit.trim() !== current.trim();
+  const newer = unsaved && !!draft && draft.base !== s.version; // made elsewhere since the doctor started typing
+  const onChange = (text: string) => setDraft({ text, base: unsaved && draft ? draft.base : s.version });
+
+  // Returned to the mutations, so they stay pending until the new version is on the screen.
   const refresh = () => {
-    qc.invalidateQueries({ queryKey: ["clinical-summary", id] });
     qc.invalidateQueries({ queryKey: ["clinical-encounter", id] });
+    return qc.invalidateQueries({ queryKey: ["clinical-summary", id] });
   };
   const gen = useMutation({
     mutationFn: () =>
-      apiFetch(`/clinical/encounters/${id}/history-summary`, { method: "POST", body: { use_ai: true } }),
+      apiFetch(`/clinical/encounters/${id}/history-summary`, {
+        method: "POST",
+        body: { use_ai: true },
+        timeoutMs: AI_TIMEOUT_MS,
+      }),
     onSuccess: refresh,
     onError: (e: any) => toast.show(e.message, "error"),
   });
   const save = useMutation({
-    mutationFn: () =>
+    mutationFn: ({ text, base }: { text: string; base: number }) =>
       apiFetch(`/clinical/encounters/${id}/history-summary/edit`, {
         method: "POST",
-        body: { clinician_text: edit.trim(), expected_version: s.version },
+        body: { clinician_text: text.trim(), expected_version: base },
       }),
-    onSuccess: () => {
-      refresh();
+    onSuccess: async (_, sent) => {
       toast.show("Reviewed version saved", "success");
+      setDraft((d) => d && { ...d, saved: true });
+      await refresh();
+      // When that failed, the text on screen is the saved one and the version read before is the old one.
+      if (qc.getQueryData<any>(["clinical-summary", id])?.latest?.version > sent.base) setDraft(null);
     },
-    onError: (e: any) => toast.show(e.message, "error"),
+    onError: (e: any) => {
+      if (e.status !== 409) return toast.show(e.message, "error");
+      refresh(); // locked, or there is a newer version: shown next to the typed text, which stays
+      const locked = /start an addendum/i.test(e.message);
+      toast.show(locked ? e.message : "Not saved. The summary was changed elsewhere.", "error");
+    },
   });
 
+  const busy = gen.isPending || save.isPending; // a new version is on its way and will replace the text
   const st = s?.structured;
+  // An edited version keeps the lists of the generated version before it.
+  const listsMade = [s, ...(q.data?.versions ?? [])].find((v) => v?.kind === "generated")?.created_at;
+  const madeWhen = listsMade ? `on ${formatDateTime(listsMade)}` : "with the generated version";
+  const origin = !s ? null : s.clinician_text ? (
+    <Badge label="Clinician reviewed" tone="success" />
+  ) : s.ai_generated ? (
+    <Badge label="AI draft" tone="info" />
+  ) : (
+    <Badge label="From responses" tone="neutral" />
+  );
+  const supportLines = neuroSupportLines(st?.neurology?.support);
   const hist = (x: any) =>
     `${x.text || stateLabel(x.state)}${x.text && x.state !== "positive" ? ` (${stateLabel(x.state)})` : ""}`;
 
@@ -101,10 +141,11 @@ export default function HistorySummary() {
     <View style={styles.container}>
       <AppHeader
         title="History summary"
-        subtitle={s ? `Version ${s.version} · ${s.kind.replace("_", " ")}` : "Not generated"}
-        onBack={() => router.back()}
+        subtitle={s ? `Version ${s.version} · ${s.kind.replace("_", " ")}` : read ? "Not generated" : undefined}
+        onBack={() => backOrHub(router, id)}
         testID="summary-header"
       />
+      <AskBeforeLeaving when={!locked && unsaved && !draft?.saved} text="Your edit of the summary is not saved." />
       {q.isLoading ? (
         <Loading />
       ) : (
@@ -120,20 +161,55 @@ export default function HistorySummary() {
                 negatives.
               </Text>
             </View>
+            {locked ? <LockNotice status={enc.data.encounter.status} /> : null}
+            {locked && unsaved && edit.trim() ? <UnsavedNotice /> : null}
+            {read ? null : (
+              <LoadError what="the history summary" error={q.error} onRetry={q.refetch} retrying={q.isFetching} />
+            )}
             {!s ? (
-              <Text style={styles.muted}>Generate a summary from the responses you have recorded.</Text>
+              read ? (
+                <Text style={styles.muted}>
+                  {locked
+                    ? "No summary was generated for this encounter."
+                    : "Generate a summary from the responses you have recorded."}
+                </Text>
+              ) : null
             ) : (
               <>
+                {newer ? (
+                  <Card style={{ gap: spacing.sm }} testID="summary-newer">
+                    <View style={styles.rowBetween}>
+                      <Text style={styles.title}>Newer version {s.version}</Text>
+                      {origin}
+                    </View>
+                    <Text style={styles.warn} accessibilityRole="alert">
+                      This version was made elsewhere while you were typing. Your own text is below and is not saved.
+                    </Text>
+                    <Text style={styles.li} selectable>
+                      {current}
+                    </Text>
+                    {locked ? null : (
+                      <>
+                        <Button
+                          title="Keep my text"
+                          variant="secondary"
+                          onPress={() => setDraft({ text: edit, base: s.version })}
+                          testID="summary-keep-mine"
+                        />
+                        <Button
+                          title={`Discard my text, use version ${s.version}`}
+                          variant="ghost"
+                          onPress={() => setDraft(null)}
+                          testID="summary-use-newer"
+                        />
+                      </>
+                    )}
+                  </Card>
+                ) : null}
                 <Card style={{ gap: spacing.sm }}>
                   <View style={styles.rowBetween}>
                     <Text style={styles.title}>History of presenting illness</Text>
-                    {s.clinician_text ? (
-                      <Badge label="Clinician reviewed" tone="success" />
-                    ) : s.ai_generated ? (
-                      <Badge label="AI draft" tone="info" />
-                    ) : (
-                      <Badge label="From responses" tone="neutral" />
-                    )}
+                    {newer ? <Badge label="Not saved" tone="warning" /> : origin}
                   </View>
                   {s.ai_label && !s.clinician_text ? (
                     <Text style={styles.aiLabel} testID="summary-ai-label">
@@ -148,7 +224,8 @@ export default function HistorySummary() {
                   ))}
                   <Field
                     value={edit}
-                    onChangeText={setEdit}
+                    onChangeText={onChange}
+                    editable={!locked && !busy}
                     multiline
                     maxLength={20000}
                     style={{ minHeight: 150, textAlignVertical: "top" }}
@@ -160,6 +237,10 @@ export default function HistorySummary() {
                     </Text>
                   ) : null}
                 </Card>
+                <Text style={styles.muted} testID="summary-age">
+                  The lists below were made {madeWhen}. Entries made after that are not included.
+                  {locked ? "" : " Regenerate to add them."}
+                </Text>
                 {st.complaints.map((c: any) => (
                   <Card key={c.template_id} style={{ gap: spacing.md }} testID={`summary-complaint-${c.template_id}`}>
                     <Text style={styles.title}>
@@ -214,7 +295,7 @@ export default function HistorySummary() {
                     title="Vital signs (latest)"
                     items={st.vitals_latest}
                     render={(v: any) =>
-                      `${VITAL_LABEL[v.name] || v.name}: ${v.value}${v.value_2 != null ? `/${v.value_2}` : ""} ${v.unit} (${new Date(v.captured_at).toLocaleString()}, ${v.source})`
+                      `${VITAL_LABEL[v.name] || v.name}: ${v.value}${v.value_2 != null ? `/${v.value_2}` : ""} ${v.unit} (${formatDateTime(v.captured_at)}, ${v.source})`
                     }
                   />
                   {st.vitals_not_recorded.length ? (
@@ -234,33 +315,64 @@ export default function HistorySummary() {
                     render={(f: any) => `${f.system === "ent" ? "ENT" : cap(f.system)}: ${f.text}`}
                   />
                 </Card>
+                {st.neurology ? (
+                  <Card style={{ gap: spacing.md }} testID="summary-neurology">
+                    <Text style={styles.title}>Neurology</Text>
+                    <View style={{ gap: 4 }}>
+                      <Text style={styles.h}>Findings</Text>
+                      {st.neurology.findings ? (
+                        <Text style={styles.li}>{st.neurology.findings}</Text>
+                      ) : (
+                        <Text style={styles.muted}>No findings recorded</Text>
+                      )}
+                      {st.neurology.exam_steps_done ? (
+                        <Text style={styles.muted}>Examination steps done: {st.neurology.exam_steps_done}</Text>
+                      ) : null}
+                    </View>
+                    {supportLines.length ? (
+                      <List
+                        title="Decision support, not a diagnosis"
+                        items={supportLines}
+                        render={(line: string) => line}
+                      />
+                    ) : null}
+                  </Card>
+                ) : null}
               </>
             )}
           </ScrollView>
         </KeyboardAvoidingView>
       )}
-      <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
-        <Button
-          title={s ? "Regenerate" : "Generate summary"}
-          variant={s ? "secondary" : "primary"}
-          icon="refresh-cw"
-          onPress={() => gen.mutate()}
-          loading={gen.isPending}
-          style={{ flex: 1 }}
-          testID="summary-generate"
-        />
-        {s ? (
+      {locked || enc.isLoading || !q.data ? null : (
+        <View style={[styles.footer, { paddingBottom: insets.bottom + spacing.md }]}>
+          {/* A new version replaces the text above, so an edit has to be saved first. An edit of an older version is not
+              saved before the doctor has seen the newer one and chosen. */}
           <Button
-            title="Save reviewed"
-            icon="check"
-            onPress={() => save.mutate()}
-            loading={save.isPending}
-            disabled={!edit.trim() || edit.trim() === current.trim()}
+            title={s ? "Regenerate" : "Generate summary"}
+            variant={s ? "secondary" : "primary"}
+            icon="refresh-cw"
+            onPress={() => {
+              setDraft(null);
+              gen.mutate();
+            }}
+            loading={gen.isPending}
+            disabled={unsaved}
             style={{ flex: 1 }}
-            testID="summary-save"
+            testID="summary-generate"
           />
-        ) : null}
-      </View>
+          {s ? (
+            <Button
+              title="Save reviewed"
+              icon="check"
+              onPress={() => draft && save.mutate(draft)}
+              loading={save.isPending}
+              disabled={!edit.trim() || !unsaved || newer}
+              style={{ flex: 1 }}
+              testID="summary-save"
+            />
+          ) : null}
+        </View>
+      )}
     </View>
   );
 }

@@ -7,7 +7,14 @@ import { makeStyles } from "@/theme";
 import { spacing, fs } from "@/theme/tokens";
 import { apiFetch } from "@/lib/api";
 import { AppHeader, Badge, Button, Card, Chip, Field, Loading } from "@/components/ui";
+import { AskBeforeLeaving } from "@/components/AskBeforeLeaving";
 import { useToast } from "@/components/toast";
+import { mayBeStored } from "@/features/encounters/format";
+import { LoadError } from "@/features/encounters/LoadError";
+import { UnsavedNotice } from "@/features/history";
+import { backOrHub } from "@/features/history/back";
+import { isLockedStatus, LockNotice } from "@/features/history/lock";
+import { currentSession } from "@/features/history/saves";
 
 const SYSTEMS = [
   ["general", "General"],
@@ -31,6 +38,8 @@ export default function ExamFindings() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const [system, setSystem] = useState("general");
   const [text, setText] = useState("");
+  const [maybeStored, setMaybeStored] = useState<{ system: string; text: string } | null>(null); // sent, but there was no clear answer
+  const [session] = useState(currentSession);
   const q = useQuery({
     queryKey: ["clinical-findings", id],
     queryFn: () => apiFetch<any>(`/clinical/encounters/${id}/findings`),
@@ -39,20 +48,31 @@ export default function ExamFindings() {
     queryKey: ["clinical-encounter", id],
     queryFn: () => apiFetch<any>(`/clinical/encounters/${id}`),
   });
-  const locked = ["completed", "closed"].includes(enc.data?.encounter?.status);
+  const locked = isLockedStatus(enc.data?.encounter?.status);
   const done = () => {
     qc.invalidateQueries({ queryKey: ["clinical-findings", id] });
     qc.invalidateQueries({ queryKey: ["clinical-encounter", id] });
   };
   const add = useMutation({
-    mutationFn: () =>
-      apiFetch(`/clinical/encounters/${id}/findings`, { method: "POST", body: { system, text: text.trim() } }),
-    onSuccess: () => {
-      setText("");
+    mutationFn: (body: { system: string; text: string }) =>
+      apiFetch(`/clinical/encounters/${id}/findings`, { method: "POST", body }),
+    onSuccess: (_, body) => {
+      setText((t) => (t.trim() === body.text ? "" : t)); // not what was typed while this was saved
+      setMaybeStored(null);
       done();
       toast.show("Finding saved", "success");
     },
-    onError: (e: any) => toast.show(e.message, "error"),
+    onError: (e: any, body) => {
+      // Signed out: the sign-in page says enough, and the next doctor must not read it.
+      if (e?.status === 401 || session !== currentSession()) return;
+      if (!mayBeStored(e)) return toast.show(e.message, "error");
+      setMaybeStored(body);
+      done();
+      toast.show(
+        "No clear answer: the finding may already be saved. Check the list before you save it again.",
+        "error",
+      );
+    },
   });
   const retract = useMutation({
     mutationFn: (fid: string) =>
@@ -64,23 +84,36 @@ export default function ExamFindings() {
     onError: (e: any) => toast.show(e.message, "error"),
   });
 
+  const read = q.isSuccess && !q.isPaused; // the newest list arrived, so an empty one means that nothing is recorded
+  const rows = q.data?.findings || [];
+  const unclear = text.trim() === maybeStored?.text && system === maybeStored.system;
   return (
     <View style={styles.container}>
       <AppHeader
         title="Examination findings"
         subtitle="Free text, stored exactly as written"
-        onBack={() => router.back()}
+        onBack={() => backOrHub(router, id)}
         testID="exam-header"
+      />
+      <AskBeforeLeaving
+        when={!locked && !!text.trim()}
+        text={
+          unclear
+            ? "It is not clear whether the finding you typed was saved. Check the list."
+            : "The finding you typed is not saved."
+        }
+        unclear={unclear}
       />
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ padding: spacing.lg, gap: spacing.md, paddingBottom: insets.bottom + 40 }}
         >
-          {locked ? (
-            <Card>
-              <Text style={styles.muted}>This encounter is locked. Reopen it to add findings.</Text>
-            </Card>
+          {enc.isLoading ? null : locked ? (
+            <>
+              <LockNotice status={enc.data.encounter.status} />
+              {text.trim() ? <UnsavedNotice text={text} /> : null}
+            </>
           ) : (
             <Card style={{ gap: spacing.md }}>
               <View style={styles.wrap}>
@@ -106,7 +139,7 @@ export default function ExamFindings() {
               <Button
                 title="Save finding"
                 icon="plus"
-                onPress={() => add.mutate()}
+                onPress={() => add.mutate({ system, text: text.trim() })}
                 disabled={!text.trim()}
                 loading={add.isPending}
                 testID="exam-save"
@@ -115,31 +148,32 @@ export default function ExamFindings() {
           )}
           {q.isLoading ? (
             <Loading />
-          ) : (q.data?.findings || []).length === 0 ? (
+          ) : !read ? (
+            <LoadError what="the examination findings" error={q.error} onRetry={q.refetch} retrying={q.isFetching} />
+          ) : rows.length === 0 ? (
             <Text style={styles.muted}>No examination findings recorded — not the same as a normal examination.</Text>
-          ) : (
-            q.data.findings.map((f: any) => (
-              <Card key={f.id} testID={`exam-row-${f.id}`}>
-                <View style={styles.rowBetween}>
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={styles.sys}>{label(f.key)}</Text>
-                    <Text style={[styles.body, f.status !== "active" && styles.strike]}>{f.detail}</Text>
-                  </View>
-                  {f.status !== "active" ? (
-                    <Badge label="Entered in error" tone="danger" />
-                  ) : !locked ? (
-                    <Button
-                      title="Mark error"
-                      variant="ghost"
-                      style={{ height: 44 }}
-                      onPress={() => retract.mutate(f.id)}
-                      testID={`exam-retract-${f.id}`}
-                    />
-                  ) : null}
+          ) : null}
+          {rows.map((f: any) => (
+            <Card key={f.id} testID={`exam-row-${f.id}`}>
+              <View style={styles.rowBetween}>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={styles.sys}>{label(f.key)}</Text>
+                  <Text style={[styles.body, f.status !== "active" && styles.strike]}>{f.detail}</Text>
                 </View>
-              </Card>
-            ))
-          )}
+                {f.status !== "active" ? (
+                  <Badge label="Entered in error" tone="danger" />
+                ) : !locked ? (
+                  <Button
+                    title="Mark error"
+                    variant="ghost"
+                    style={{ height: 44 }}
+                    onPress={() => retract.mutate(f.id)}
+                    testID={`exam-retract-${f.id}`}
+                  />
+                ) : null}
+              </View>
+            </Card>
+          ))}
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

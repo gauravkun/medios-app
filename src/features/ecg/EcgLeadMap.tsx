@@ -15,6 +15,18 @@ const TERRITORIES: { key: string; label: string; leads: string[] }[] = [
 ];
 const ALL_LEADS = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"];
 
+const CHANGE: Record<string, string> = { STE: "ST elevation", STD: "ST depression", TINV: "T inversion" };
+
+/** What the AI read reports. A key can also be its own words, such as "inferior leads", when it named no lead. */
+export function aiStGrid(ischemia: any): StGrid {
+  const grid: StGrid = {};
+  const add = (leads: string[] | undefined, status: Status) => leads?.forEach((l) => (grid[l] ??= status));
+  add(ischemia?.st_elevation_leads, "STE");
+  add(ischemia?.st_depression_leads, "STD");
+  add(ischemia?.t_inversion_leads, "TINV");
+  return grid;
+}
+
 function territoryStatus(grid: StGrid, leads: string[]): Status {
   const vals = leads.map((l) => grid[l]);
   if (vals.includes("STE")) return "STE";
@@ -34,7 +46,8 @@ export function EcgLeadMap({ stGrid, title = "ST / T territory map" }: { stGrid:
 
   const terrStatus: Record<string, Status> = {};
   TERRITORIES.forEach((t) => (terrStatus[t.key] = territoryStatus(stGrid, t.leads)));
-  const anyFinding = Object.values(terrStatus).some((s) => s !== "ISO");
+  const marked = Object.entries(stGrid).filter(([, s]) => s && s !== "ISO");
+  const inWords = marked.filter(([lead]) => !ALL_LEADS.includes(lead));
 
   // heart region centres on a 160x150 viewbox
   const regions: Record<string, { cx: number; cy: number }> = {
@@ -114,7 +127,12 @@ export function EcgLeadMap({ stGrid, title = "ST / T territory map" }: { stGrid:
         })}
       </View>
 
-      {!anyFinding ? <Text style={styles.none}>No ST/T changes recorded.</Text> : null}
+      {inWords.map(([where, s]) => (
+        <Text key={where} style={[styles.inWords, { color: tone(s as Status) }]}>
+          {`${CHANGE[s]}: ${where}`}
+        </Text>
+      ))}
+      {!marked.length ? <Text style={styles.none}>No lead marked. This does not mean the ECG is normal.</Text> : null}
       <View style={styles.legend}>
         <LegendDot color={colors.error} label="ST elevation" />
         <LegendDot color={colors.warning} label="ST depression" />
@@ -155,6 +173,7 @@ const useStyles = makeStyles((colors) => ({
   leadName: { color: colors.onSurface, fontSize: fs.sm, fontWeight: "800" },
   leadTag: { color: colors.onBrandPrimary, fontSize: fs.sm, fontWeight: "800" },
   none: { color: colors.muted, fontSize: fs.base },
+  inWords: { fontSize: fs.base, fontWeight: "700" },
   legend: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md },
   legendItem: { flexDirection: "row", alignItems: "center", gap: 6 },
   legendText: { color: colors.muted, fontSize: fs.sm },

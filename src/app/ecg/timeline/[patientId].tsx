@@ -7,6 +7,7 @@ import { spacing, fs, radius } from "@/theme/tokens";
 import { apiFetch } from "@/lib/api";
 import { AppHeader, Loading, Badge, EmptyState } from "@/components/ui";
 import { Icon } from "@/components/Icon";
+import { formatDate, formatDateTime } from "@/features/encounters/format";
 
 const LEADS = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"];
 
@@ -136,8 +137,8 @@ export default function EcgTimeline() {
                   testID={`timeline-ecg-${s.id}`}
                 >
                   <View style={[styles.headCell, styles.colHead]}>
-                    <Text style={styles.colDate}>{(s.created_at || "").slice(0, 10)}</Text>
-                    <Text style={styles.colTime}>{(s.created_at || "").slice(11, 16)}</Text>
+                    <Text style={styles.colDate}>{formatDate(s.created_at)}</Text>
+                    <Text style={styles.colTime}>{formatDateTime(s.created_at).split(", ")[1]}</Text>
                     <Badge
                       label={statusLabel(s)}
                       tone={

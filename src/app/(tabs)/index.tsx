@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { View, Text, ScrollView, RefreshControl, Pressable } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
@@ -16,11 +16,22 @@ import { LoadError } from "@/features/encounters/LoadError";
 import { RemoveEncounterDialog } from "@/features/encounters/RemoveEncounterDialog";
 import { EarlierEncounterRow, EncounterRow } from "@/features/encounters/rows";
 
+// Device local time. Before 05:00 still counts as the evening before.
 function greeting() {
   const h = new Date().getHours();
-  if (h < 12) return "Good morning";
-  if (h < 17) return "Good afternoon";
+  if (h >= 5 && h < 12) return "Good morning";
+  if (h >= 12 && h < 17) return "Good afternoon";
   return "Good evening";
+}
+
+// Checked every minute so it flips on time; React skips the re-render while the text is unchanged.
+function useGreeting() {
+  const [text, setText] = useState(greeting);
+  useEffect(() => {
+    const id = setInterval(() => setText(greeting()), 60_000);
+    return () => clearInterval(id);
+  }, []);
+  return text;
 }
 
 const QUICK = [
@@ -47,6 +58,7 @@ export default function Home() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { user } = useAuth();
+  const hello = useGreeting();
 
   const [removing, setRemoving] = useState<HubEncounter | null>(null);
 
@@ -70,7 +82,7 @@ export default function Home() {
     >
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
-          <Text style={styles.greeting}>{greeting()},</Text>
+          <Text style={styles.greeting}>{hello},</Text>
           <Text style={styles.name} testID="home-doctor-name">
             {user?.name || "Doctor"}
           </Text>

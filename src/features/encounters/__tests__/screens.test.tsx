@@ -94,6 +94,13 @@ beforeEach(() => {
 });
 
 describe("Home", () => {
+  it("opens the profile page from the doctor's icon", async () => {
+    routes["GET /dashboard"] = [200, dashboard];
+    await open(Home);
+    await fireEvent.press(await screen.findByRole("button", { name: "Open profile" }));
+    expect(mockRouter.push).toHaveBeenCalledWith("/(tabs)/profile");
+  });
+
   it("shows an error with retry, not an empty workspace, when the dashboard fails", async () => {
     routes["GET /dashboard"] = [500, { detail: "Database is down" }];
     await open(Home);

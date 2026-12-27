@@ -75,7 +75,15 @@ export default function Home() {
             {user?.name || "Doctor"}
           </Text>
         </View>
-        <Avatar name={user?.name} size={46} />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open profile"
+          onPress={() => router.push("/(tabs)/profile")}
+          style={({ pressed }) => [styles.profile, pressed && { opacity: 0.7 }]}
+          testID="home-profile"
+        >
+          <Avatar name={user?.name} size={46} />
+        </Pressable>
       </View>
 
       {data ? (
@@ -183,6 +191,7 @@ const useStyles = makeStyles((colors) => ({
   },
   greeting: { color: colors.muted, fontSize: fs.lg },
   name: { color: colors.onSurface, fontSize: fs.xxxl, fontWeight: "800", letterSpacing: -0.5 },
+  profile: { borderRadius: radius.pill }, // so the keyboard focus ring is round, like the icon
 
   statsRow: { flexDirection: "row", gap: spacing.sm, paddingHorizontal: spacing.lg, marginBottom: spacing.xl },
   statCard: {

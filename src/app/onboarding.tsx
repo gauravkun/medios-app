@@ -133,7 +133,7 @@ export default function Onboarding() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
   title: { color: colors.onSurface, fontSize: fs.xxxl, fontWeight: "800", letterSpacing: -0.5 },
   sub: { color: colors.muted, fontSize: fs.lg, marginTop: spacing.xs },
   label: { color: colors.onSurfaceSecondary, fontSize: fs.base, fontWeight: "600" },
@@ -143,6 +143,6 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
   },
 }));

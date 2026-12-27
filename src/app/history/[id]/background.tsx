@@ -249,7 +249,7 @@ export default function BackgroundHistory() {
 
 const useStyles = makeStyles((colors) => ({
   container: { flex: 1, backgroundColor: colors.surfaceSecondary },
-  tabs: { flexGrow: 0, backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.divider },
+  tabs: { flexGrow: 0, backgroundColor: colors.bar, borderBottomWidth: 1, borderBottomColor: colors.divider },
   title: { color: colors.onSurface, fontSize: fs.lg, fontWeight: "700" },
   body: { flex: 1, color: colors.onSurface, fontSize: fs.base, fontWeight: "600" },
   muted: { color: colors.muted, fontSize: fs.sm },

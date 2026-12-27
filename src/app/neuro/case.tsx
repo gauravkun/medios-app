@@ -315,7 +315,7 @@ const useStyles = makeStyles((colors) => ({
     minHeight: 160,
     backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.inputBorder,
     borderRadius: radius.md,
     padding: spacing.md,
     fontSize: fs.base,

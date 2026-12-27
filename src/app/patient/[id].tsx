@@ -173,7 +173,7 @@ export default function PatientProfile() {
                 onPress={() => router.push(`/ecg/${data.ischemia_alert.ecg_id}`)}
                 testID="ischemia-alert"
               >
-                <Icon name="alert-octagon" size={20} color={colors.onBrandPrimary} />
+                <Icon name="alert-octagon" size={20} color={colors.onErrorSolid} />
                 <View style={{ flex: 1 }}>
                   <Text style={styles.ischemiaTitle}>Active ST elevation — follow-up needed</Text>
                   <Text style={styles.ischemiaBody}>
@@ -181,7 +181,7 @@ export default function PatientProfile() {
                     {data.ischemia_alert.territory ? ` (${data.ischemia_alert.territory})` : ""}. Tap to review.
                   </Text>
                 </View>
-                <Icon name="chevron-right" size={18} color={colors.onBrandPrimary} />
+                <Icon name="chevron-right" size={18} color={colors.onErrorSolid} />
               </Pressable>
             ) : null}
 
@@ -246,12 +246,12 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.sm,
-    backgroundColor: colors.error,
+    backgroundColor: colors.errorSolid,
     borderRadius: radius.md,
     padding: spacing.md,
   },
-  ischemiaTitle: { color: colors.onBrandPrimary, fontSize: fs.base, fontWeight: "800" },
-  ischemiaBody: { color: colors.onBrandPrimary, fontSize: fs.sm, marginTop: 2, opacity: 0.95 },
+  ischemiaTitle: { color: colors.onErrorSolid, fontSize: fs.base, fontWeight: "800" },
+  ischemiaBody: { color: colors.onErrorSolid, fontSize: fs.sm, marginTop: 2, opacity: 0.95 },
   name: { color: colors.onSurface, fontSize: fs.xxl, fontWeight: "800" },
   meta: { color: colors.muted, fontSize: fs.base, marginTop: 2 },
   cardTitle: { color: colors.onSurface, fontSize: fs.lg, fontWeight: "700", marginBottom: spacing.sm },
@@ -263,7 +263,7 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "#FEE2E2",
+    backgroundColor: colors.errorSoft,
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
     borderRadius: radius.pill,
@@ -278,6 +278,6 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
   },
 }));

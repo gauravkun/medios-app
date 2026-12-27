@@ -1,6 +1,6 @@
 import "@/lib/browser-back"; // first: its Back listener must be there before the router's
 import { useEffect } from "react";
-import { View, ActivityIndicator, Text, StyleSheet } from "react-native";
+import { View, ActivityIndicator, Text } from "react-native";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
@@ -16,15 +16,18 @@ import { forgetUnsaved } from "@/features/history/saves";
 import { caseStore } from "@/features/neuro/caseStore";
 import { ToastProvider } from "@/components/toast";
 import { WakeBanner } from "@/components/WakeBanner";
+import { makeStyles, useTheme } from "@/theme";
 
 function Splash() {
+  const splashStyles = useSplashStyles();
+  const { colors } = useTheme();
   return (
     <View style={splashStyles.container}>
       <View style={splashStyles.logo}>
         <Text style={splashStyles.logoText}>M</Text>
       </View>
       <Text style={splashStyles.brand}>MediOS</Text>
-      <ActivityIndicator color="#0A192F" style={{ marginTop: 24 }} />
+      <ActivityIndicator color={colors.brandPrimary} style={{ marginTop: 24 }} />
     </View>
   );
 }
@@ -75,6 +78,7 @@ function AuthGate() {
   const { user, loading } = useAuth();
   const segments = useSegments();
   const router = useRouter();
+  const { colors } = useTheme();
 
   useEffect(() => {
     if (loading) return;
@@ -102,7 +106,7 @@ function AuthGate() {
   if (loading) return <Splash />;
 
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: "#FFFFFF" } }}>
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bar } }}>
       {/* First, so it is what remains when a guard changes; the effect above then opens the right page. */}
       <Stack.Screen name="index" />
       {/* A closed guard removes its pages from the history, so Back never leads into the session before. */}
@@ -148,16 +152,16 @@ export default function RootLayout() {
   );
 }
 
-const splashStyles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#FFFFFF", alignItems: "center", justifyContent: "center" },
+const useSplashStyles = makeStyles((colors) => ({
+  container: { flex: 1, backgroundColor: colors.bar, alignItems: "center", justifyContent: "center" },
   logo: {
     width: 76,
     height: 76,
     borderRadius: 20,
-    backgroundColor: "#0A192F",
+    backgroundColor: colors.brandPrimary,
     alignItems: "center",
     justifyContent: "center",
   },
-  logoText: { color: "#FFFFFF", fontSize: 40, fontWeight: "800" },
-  brand: { marginTop: 16, fontSize: 26, fontWeight: "800", color: "#0A192F", letterSpacing: -0.5 },
-});
+  logoText: { color: colors.onBrandPrimary, fontSize: 40, fontWeight: "800" },
+  brand: { marginTop: 16, fontSize: 26, fontWeight: "800", color: colors.brandPrimary, letterSpacing: -0.5 },
+}));

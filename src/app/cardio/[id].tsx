@@ -299,7 +299,7 @@ export default function CardioScreen() {
             return (
               <Card key={s.id} onPress={() => router.push(`/ecg/${s.id}`)} testID={`ecg-item-${s.id}`}>
                 <View style={styles.ecgRow}>
-                  <View style={[styles.ecgIcon, urgent && { backgroundColor: "#FEE2E2" }]}>
+                  <View style={[styles.ecgIcon, urgent && { backgroundColor: colors.errorSoft }]}>
                     <Icon name="activity" size={18} color={urgent ? colors.error : colors.brandPrimary} />
                   </View>
                   <View style={{ flex: 1 }}>
@@ -370,7 +370,7 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.sm,
-    backgroundColor: "#FEE2E2",
+    backgroundColor: colors.errorSoft,
     borderRadius: radius.md,
     padding: spacing.md,
   },
@@ -391,6 +391,6 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
   },
 }));

@@ -48,7 +48,7 @@ export function AppHeader({
 
 const useStyles = makeStyles((colors) => ({
   header: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
     paddingHorizontal: spacing.lg,
     paddingBottom: spacing.md,
     borderBottomWidth: 1,

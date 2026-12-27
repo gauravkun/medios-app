@@ -647,9 +647,9 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
   },
-  backdrop: { flex: 1, backgroundColor: "rgba(15,23,42,0.45)", justifyContent: "center", padding: spacing.lg },
+  backdrop: { flex: 1, backgroundColor: colors.backdrop, justifyContent: "center", padding: spacing.lg },
   modal: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,

@@ -460,13 +460,13 @@ export default function EncounterScreen() {
         {/* Cardiovascular workstation entry */}
         <Pressable style={styles.cardioEntry} onPress={() => router.push(`/cardio/${id}`)} testID="open-cardio">
           <View style={styles.cardioIcon}>
-            <Icon name="heart" size={22} color={colors.onBrandPrimary} />
+            <Icon name="heart" size={22} color={colors.onSurfaceInverse} />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.cardioTitle}>Cardiovascular workup</Text>
             <Text style={styles.cardioSub}>Adaptive history + ECG analysis</Text>
           </View>
-          <Icon name="chevron-right" size={22} color={colors.onBrandPrimary} />
+          <Icon name="chevron-right" size={22} color={colors.onSurfaceInverse} />
         </Pressable>
 
         {/* Vitals */}
@@ -1092,7 +1092,7 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
   },
 
   sheetBg: { backgroundColor: colors.surface },
@@ -1203,7 +1203,7 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.md,
-    backgroundColor: colors.brandPrimary,
+    backgroundColor: colors.surfaceInverse,
     borderRadius: radius.lg,
     padding: spacing.lg,
   },
@@ -1211,10 +1211,10 @@ const useStyles = makeStyles((colors) => ({
     width: 44,
     height: 44,
     borderRadius: radius.md,
-    backgroundColor: "rgba(255,255,255,0.15)",
+    backgroundColor: colors.surfaceInverseRaised,
     alignItems: "center",
     justifyContent: "center",
   },
-  cardioTitle: { color: colors.onBrandPrimary, fontSize: fs.lg, fontWeight: "800" },
-  cardioSub: { color: "#CBD5E1", fontSize: fs.base, marginTop: 1 },
+  cardioTitle: { color: colors.onSurfaceInverse, fontSize: fs.lg, fontWeight: "800" },
+  cardioSub: { color: colors.onSurfaceInverseMuted, fontSize: fs.base, marginTop: 1 },
 }));

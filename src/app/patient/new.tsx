@@ -150,7 +150,7 @@ export default function NewPatient() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
   rowGap: { flexDirection: "row", gap: spacing.md },
   label: { color: colors.onSurfaceSecondary, fontSize: fs.base, fontWeight: "600" },
   error: { color: colors.error, fontSize: fs.base, fontWeight: "600", marginBottom: spacing.md },
@@ -159,6 +159,6 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
   },
 }));

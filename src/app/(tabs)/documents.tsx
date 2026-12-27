@@ -108,7 +108,7 @@ export default function Documents() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
   chipRow: { height: 56, justifyContent: "center", borderBottomWidth: 1, borderBottomColor: colors.divider },
   row: { flexDirection: "row", alignItems: "center", gap: spacing.md },
   docIcon: {

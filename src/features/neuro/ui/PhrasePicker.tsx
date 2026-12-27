@@ -212,7 +212,7 @@ const useStyles = makeStyles((colors) => ({
   input: {
     minHeight: 44,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.inputBorder,
     borderRadius: radius.md,
     paddingHorizontal: spacing.md,
     color: colors.onSurface,

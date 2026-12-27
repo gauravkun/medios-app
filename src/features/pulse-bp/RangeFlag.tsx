@@ -43,6 +43,7 @@ export function RangeFlag({ flag, testID }: { flag?: RangeFlagT; testID?: string
 }
 
 export function RefHint({ text }: { text?: string }) {
+  const { colors } = useTheme();
   if (!text) return null;
-  return <Text style={{ fontSize: 12, opacity: 0.7 }}>{text}</Text>;
+  return <Text style={{ fontSize: 12, color: colors.muted }}>{text}</Text>;
 }

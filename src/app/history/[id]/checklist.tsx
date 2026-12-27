@@ -543,9 +543,9 @@ function Question({
 const useStyles = makeStyles((colors) => ({
   container: { flex: 1, backgroundColor: colors.surfaceSecondary },
   err: { color: colors.error, fontSize: fs.sm, marginTop: spacing.xs, paddingHorizontal: 2 },
-  progressWrap: { backgroundColor: colors.surface, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, gap: 6 },
+  progressWrap: { backgroundColor: colors.bar, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm, gap: 6 },
   progressText: { color: colors.onSurface, fontSize: fs.base, fontWeight: "700" },
-  tabs: { flexGrow: 0, backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.divider },
+  tabs: { flexGrow: 0, backgroundColor: colors.bar, borderBottomWidth: 1, borderBottomColor: colors.divider },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: spacing.sm },
   qText: { flex: 1, color: colors.onSurface, fontSize: fs.lg, fontWeight: "600" },
   hintSm: { color: colors.muted, fontSize: fs.sm, marginTop: 2 },
@@ -579,6 +579,6 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
   },
 }));

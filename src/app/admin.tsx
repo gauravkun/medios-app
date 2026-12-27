@@ -115,7 +115,7 @@ export default function AdminDashboard() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
   cardTitle: { color: colors.onSurface, fontSize: fs.lg, fontWeight: "700", marginBottom: spacing.md },
   statGrid: { flexDirection: "row", flexWrap: "wrap", gap: spacing.sm },
   stat: {

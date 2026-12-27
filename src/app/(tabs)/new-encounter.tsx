@@ -23,5 +23,5 @@ export default function NewEncounter() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
 }));

@@ -96,7 +96,7 @@ export default function Patients() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
   searchWrap: { paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
   searchBox: {
     flexDirection: "row",

@@ -120,7 +120,7 @@ export function EcgLeadMap({ stGrid, title = "ST / T territory map" }: { stGrid:
                 { backgroundColor: on ? tone(s) : colors.surfaceSecondary, borderColor: on ? tone(s) : colors.border },
               ]}
             >
-              <Text style={[styles.leadName, on ? { color: colors.onBrandPrimary } : null]}>{l}</Text>
+              <Text style={[styles.leadName, on ? { color: colors.onError } : null]}>{l}</Text>
               {on ? <Text style={styles.leadTag}>{s === "STE" ? "↑" : s === "STD" ? "↓" : "T"}</Text> : null}
             </View>
           );
@@ -171,7 +171,7 @@ const useStyles = makeStyles((colors) => ({
     alignItems: "center",
   },
   leadName: { color: colors.onSurface, fontSize: fs.sm, fontWeight: "800" },
-  leadTag: { color: colors.onBrandPrimary, fontSize: fs.sm, fontWeight: "800" },
+  leadTag: { color: colors.onError, fontSize: fs.sm, fontWeight: "800" },
   none: { color: colors.muted, fontSize: fs.base },
   inWords: { fontSize: fs.base, fontWeight: "700" },
   legend: { flexDirection: "row", flexWrap: "wrap", gap: spacing.md },

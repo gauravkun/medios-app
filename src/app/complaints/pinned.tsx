@@ -115,7 +115,7 @@ export default function PinnedComplaints() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
   hint: { color: colors.muted, fontSize: fs.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.md },
   row: {
     flexDirection: "row",

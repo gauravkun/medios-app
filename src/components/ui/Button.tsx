@@ -30,16 +30,18 @@ export function Button({
     variant === "primary"
       ? colors.brandPrimary
       : variant === "danger"
-        ? colors.error
+        ? colors.errorSolid
         : variant === "secondary"
           ? colors.brandSecondary
           : "transparent";
   const fg =
-    variant === "primary" || variant === "danger"
+    variant === "primary"
       ? colors.onBrandPrimary
-      : variant === "secondary"
-        ? colors.onBrandSecondary
-        : colors.brandPrimary;
+      : variant === "danger"
+        ? colors.onErrorSolid
+        : variant === "secondary"
+          ? colors.onBrandSecondary
+          : colors.brandPrimary;
   return (
     <Pressable
       testID={testID}

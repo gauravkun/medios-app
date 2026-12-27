@@ -132,7 +132,7 @@ export default function Evidence() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
   content: { padding: spacing.lg, gap: spacing.md },
   lead: { color: colors.onSurface, fontSize: fs.base, lineHeight: 22 },
   foot: { color: colors.muted, fontSize: fs.sm, lineHeight: 19 },

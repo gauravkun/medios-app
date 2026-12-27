@@ -14,10 +14,10 @@ export function Badge({
   const { colors } = useTheme();
   const map: Record<NonNullable<typeof tone>, { bg: string; fg: string }> = {
     neutral: { bg: colors.brandTertiary, fg: colors.onBrandTertiary },
-    success: { bg: "#DCFCE7", fg: colors.success },
-    warning: { bg: "#FEF3C7", fg: colors.warning },
+    success: { bg: colors.successSoft, fg: colors.success },
+    warning: { bg: colors.warningSoft, fg: colors.warning },
     info: { bg: colors.brandSecondary, fg: colors.info },
-    danger: { bg: "#FEE2E2", fg: colors.error },
+    danger: { bg: colors.errorSoft, fg: colors.error },
   };
   const c = map[tone];
   return (

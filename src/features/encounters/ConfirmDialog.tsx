@@ -58,7 +58,7 @@ export function ConfirmDialog({
 }
 
 const useStyles = makeStyles((colors) => ({
-  backdrop: { flex: 1, backgroundColor: "rgba(15,23,42,0.45)", justifyContent: "center", padding: spacing.lg },
+  backdrop: { flex: 1, backgroundColor: colors.backdrop, justifyContent: "center", padding: spacing.lg },
   dialog: {
     backgroundColor: colors.surface,
     borderRadius: radius.lg,

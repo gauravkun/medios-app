@@ -49,7 +49,7 @@ const useStyles = makeStyles((colors) => ({
   },
   segmentItem: { flex: 1, height: 44, alignItems: "center", justifyContent: "center", borderRadius: radius.sm },
   segmentItemActive: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.surfaceRaised,
     shadowColor: "#000",
     shadowOpacity: 0.06,
     shadowRadius: 3,

@@ -532,8 +532,8 @@ export default function EcgReview() {
                     { backgroundColor: on ? tone : colors.surfaceSecondary, borderColor: on ? tone : colors.border },
                   ]}
                 >
-                  <Text style={[styles.leadName, on ? { color: colors.onBrandPrimary } : null]}>{lead}</Text>
-                  <Text style={[styles.leadState, on ? { color: colors.onBrandPrimary } : null]}>
+                  <Text style={[styles.leadName, on ? { color: colors.onError } : null]}>{lead}</Text>
+                  <Text style={[styles.leadState, on ? { color: colors.onError } : null]}>
                     {ST_STATES.find((s) => s.key === st)?.label}
                   </Text>
                 </Pressable>
@@ -771,7 +771,7 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.sm,
-    backgroundColor: "#FEF3C7",
+    backgroundColor: colors.warningSoft,
     borderRadius: radius.md,
     padding: spacing.md,
   },
@@ -779,7 +779,7 @@ const useStyles = makeStyles((colors) => ({
   urgent: {
     flexDirection: "row",
     gap: spacing.sm,
-    backgroundColor: "#FEE2E2",
+    backgroundColor: colors.errorSoft,
     borderRadius: radius.md,
     padding: spacing.md,
   },
@@ -823,7 +823,7 @@ const useStyles = makeStyles((colors) => ({
     backgroundColor: colors.surface,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.inputBorder,
     padding: spacing.md,
     minHeight: 100,
     color: colors.onSurface,
@@ -837,13 +837,13 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
   },
   disagree: {
     flexDirection: "row",
     gap: spacing.sm,
     alignItems: "flex-start",
-    backgroundColor: "#FEF2F2",
+    backgroundColor: colors.errorSoft,
     borderWidth: 1,
     borderColor: colors.error,
     borderRadius: radius.md,
@@ -868,7 +868,7 @@ const useStyles = makeStyles((colors) => ({
     backgroundColor: colors.surfaceSecondary,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.inputBorder,
     paddingHorizontal: spacing.sm,
     paddingVertical: spacing.sm,
     minHeight: 44,
@@ -891,7 +891,7 @@ const useStyles = makeStyles((colors) => ({
     backgroundColor: colors.surfaceSecondary,
     borderRadius: radius.md,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.inputBorder,
     padding: spacing.md,
     minHeight: 56,
     color: colors.onSurface,

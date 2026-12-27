@@ -2,7 +2,6 @@ import { useState } from "react";
 import { View, Text, StyleSheet, Pressable, Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
-import { makeStyles, useTheme } from "@/theme";
 import { spacing, fs, radius } from "@/theme/tokens";
 import { useAuth } from "@/features/auth";
 import { Icon } from "@/components/Icon";
@@ -16,8 +15,6 @@ const FEATURES = [
 ] as const;
 
 export default function Login() {
-  const styles = useStyles();
-  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { signInWithIdToken, sessionEnded } = useAuth();
   const toast = useToast();
@@ -52,7 +49,7 @@ export default function Login() {
           {FEATURES.map((f) => (
             <View key={f.title} style={styles.feature}>
               <View style={styles.featureIcon}>
-                <Icon name={f.icon} size={20} color={colors.onBrandPrimary} />
+                <Icon name={f.icon} size={20} color="#FFFFFF" />
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.featureTitle}>{f.title}</Text>
@@ -78,7 +75,7 @@ export default function Login() {
               onPress={() => toast.show("Mobile sign-in is coming soon. Please use the web app.", "error")}
               style={({ pressed }) => [styles.googleBtn, pressed && { opacity: 0.9 }]}
             >
-              <Icon name="log-in" size={20} color={colors.onSurface} />
+              <Icon name="log-in" size={20} color="#0F172A" />
               <Text style={styles.googleText}>Continue with Google</Text>
             </Pressable>
           )}
@@ -91,8 +88,9 @@ export default function Login() {
   );
 }
 
-const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.brandPrimary },
+// Fixed colours: this page is navy in every theme.
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: "#0A192F" },
   content: { flex: 1, paddingHorizontal: spacing.xl, justifyContent: "space-between" },
   logo: {
     width: 64,
@@ -135,6 +133,6 @@ const useStyles = makeStyles((colors) => ({
     height: 54,
     borderRadius: radius.md,
   },
-  googleText: { color: colors.onSurface, fontSize: fs.lg, fontWeight: "700" },
+  googleText: { color: "#0F172A", fontSize: fs.lg, fontWeight: "700" },
   legal: { color: "#94A3B8", fontSize: fs.sm, textAlign: "center", lineHeight: 18 },
-}));
+});

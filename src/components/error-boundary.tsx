@@ -80,7 +80,7 @@ function ErrorFallback({ error, resetError }: { error: Error; resetError: () => 
 const useStyles = makeStyles((colors) => ({
   container: {
     flex: 1,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
     justifyContent: "center",
     padding: 24,
   },

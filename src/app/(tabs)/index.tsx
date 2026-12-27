@@ -35,10 +35,16 @@ function useGreeting() {
 }
 
 const QUICK = [
-  { key: "encounter", label: "New Encounter", icon: "plus-circle", tint: "#0A192F", route: "/(tabs)/new-encounter" },
-  { key: "patient", label: "New Patient", icon: "user-plus", tint: "#0284C7", route: "/patient/new" },
-  { key: "patients", label: "Patients", icon: "users", tint: "#059669", route: "/(tabs)/patients" },
-  { key: "documents", label: "Documents", icon: "file-text", tint: "#D97706", route: "/(tabs)/documents" },
+  {
+    key: "encounter",
+    label: "New Encounter",
+    icon: "plus-circle",
+    tint: "brandPrimary",
+    route: "/(tabs)/new-encounter",
+  },
+  { key: "patient", label: "New Patient", icon: "user-plus", tint: "info", route: "/patient/new" },
+  { key: "patients", label: "Patients", icon: "users", tint: "success", route: "/(tabs)/patients" },
+  { key: "documents", label: "Documents", icon: "file-text", tint: "warning", route: "/(tabs)/documents" },
 ] as const;
 
 function StatCard({ label, value, icon, tone }: any) {
@@ -123,8 +129,8 @@ export default function Home() {
               onPress={() => router.push(q.route as any)}
               style={({ pressed }) => [styles.quickCard, pressed && { opacity: 0.85 }]}
             >
-              <View style={[styles.quickIcon, { backgroundColor: q.tint + "18" }]}>
-                <Icon name={q.icon} size={24} color={q.tint} />
+              <View style={[styles.quickIcon, { backgroundColor: colors[q.tint] + "18" }]}>
+                <Icon name={q.icon} size={24} color={colors[q.tint]} />
               </View>
               <Text style={styles.quickLabel}>{q.label}</Text>
             </Pressable>

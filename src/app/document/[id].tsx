@@ -201,7 +201,7 @@ export default function DocumentEditor() {
 }
 
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
   info: {
     flexDirection: "row",
     alignItems: "center",
@@ -218,7 +218,7 @@ const useStyles = makeStyles((colors) => ({
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.sm,
-    backgroundColor: "#FEF3C7",
+    backgroundColor: colors.warningSoft,
     borderRadius: radius.md,
     padding: spacing.md,
   },
@@ -236,7 +236,7 @@ const useStyles = makeStyles((colors) => ({
     paddingTop: spacing.md,
     borderTopWidth: 1,
     borderTopColor: colors.divider,
-    backgroundColor: colors.surface,
+    backgroundColor: colors.bar,
   },
   actionBtn: {
     flex: 1,

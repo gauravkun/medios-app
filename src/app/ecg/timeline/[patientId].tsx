@@ -196,7 +196,7 @@ export default function EcgTimeline() {
 
 const ROW_H = 60;
 const useStyles = makeStyles((colors) => ({
-  container: { flex: 1, backgroundColor: colors.surface },
+  container: { flex: 1, backgroundColor: colors.bar },
   hint: { color: colors.muted, fontSize: fs.sm, marginBottom: spacing.md },
   table: {
     flexDirection: "row",

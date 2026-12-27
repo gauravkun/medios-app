@@ -44,6 +44,11 @@ const light = {
   onSurfaceTertiary: "#334155",
   surfaceInverse: "#0A192F",
   onSurfaceInverse: "#FFFFFF",
+  onSurfaceInverseMuted: "#CBD5E1",
+  surfaceInverseRaised: "rgba(255,255,255,0.15)", // an icon tile on surfaceInverse
+  surfaceRaised: "#FFFFFF", // the chosen option in a segmented control
+  bar: "#FFFFFF", // headers, footers, tab bars and full white pages; cards use surface
+  backdrop: "rgba(15,23,42,0.45)", // behind a dialog
   muted: "#64748B",
 
   brand: "#0A192F",
@@ -63,9 +68,15 @@ const light = {
   onError: "#FFFFFF",
   info: "#0284C7",
   onInfo: "#FFFFFF",
+  successSoft: "#DCFCE7",
+  warningSoft: "#FEF3C7",
+  errorSoft: "#FEE2E2",
+  errorSolid: "#DC2626", // urgent banners and delete buttons: stays this red in every scheme
+  onErrorSolid: "#FFFFFF",
 
   border: "#E2E8F0",
   borderStrong: "#CBD5E1",
+  inputBorder: "#E2E8F0",
   divider: "#F1F5F9",
 };
 
